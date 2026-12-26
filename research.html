@@ -47,7 +47,7 @@
       <div>
         <h1>回测研究</h1>
         <div class="sub">
-          <span>5 个回测模块</span><i></i><span>信号盘后全量重建</span><i></i><span>口径写在每张图下方</span>
+          <span>3 个回测模块</span><i></i><span>信号盘后全量重建</span><i></i><span>口径写在每张图下方</span>
         </div>
       </div>
     </div>
@@ -68,93 +68,13 @@
   </div>
 
   
-<h2 id="sec-bt">回测中心 <span class="cnt">红利 ETF · 创业板指 · 创业板 ETF 趋势 · 银行股 · 创业红利比 —— 图与说明一起切换</span></h2>
+<h2 id="sec-bt">回测中心 <span class="cnt">创业板指 · 创业板 ETF 趋势 · 创业红利比 —— 图与说明一起切换</span></h2>
   <div class="bt-tabs" id="btTabs">
-    <button data-t="div">红利 ETF</button>
     <button data-t="cy">创业板指</button>
     <button data-t="etf">ETF 趋势策略</button>
-    <button data-t="bk">银行股</button>
     <button data-t="dr">创业红利比</button>
   </div>
   <div class="bt-stamp" id="btStamp"></div>
-  <div class="bt-pane" id="bt-div">
-  <h2>红利ETF 买点回测 <span class="cnt" id="dvinfo"></span>
-    <span class="dv-per" id="dvAx" style="display:none"><button data-a="pv" class="on">价格</button><button data-a="yv">股息率</button></span><span class="dv-note" id="dvAxNote" style="display:none"></span>
-    <span class="dv-per" id="dvPer"><button data-p="5" class="on">近 5 年</button><button data-p="3">近 3 年</button><button data-p="2">近 2 年</button><button data-p="1">近 1 年</button></span>
-  </h2>
-  <div class="dv">
-    <div class="dv-top" id="dvTabs"></div>
-    <div class="dv-wrap">
-      <div class="dv-chart" id="dvChart"><div class="dv-tip" id="dvTip"></div></div>
-      <div class="dv-side" id="dvSide"></div>
-    </div>
-    <div class="dv-cap" id="dvCap"></div>
-  </div>
-  <div class="calc">
-    <div class="calc-h">回测用的锚：便宜看价格分位、过热看年线偏离
-      <span class="q">买点价 = 价格五年分位 P20　·　重仓 = P10　·　卖点 = 年线偏离 P80　·　清仓 = P92　·　线随窗口滚动，图上是阶梯线</span>
-    </div>
-    <div class="calc-b">
-      <div class="stags">
-        <span class="stag">买点＝价格跌到五年 P20 以下；卖点＝比年线贵过年线偏离 P80 的位置——买看便宜、卖看过热，两把尺子</span>
-        <span class="stag">两条线都每 10 个交易日重算一次，随窗口滚动，不是固定价格</span>
-        <span class="stag">「TTM 分红」列由复权价差反推，与基金公告有 ±10% 误差，<b>仅参考、不参与买点计算</b></span>
-        <span class="stag warn">512890 成立至今从未分红、159691 四年只派过 0.023 元——这两只是累计型，收益在净值里，分位锚正好覆盖它们</span>
-        <span class="stag warn">原方案用「股息率 ≥ 4.5%」作买点，但分红数据有假事件（2024-10-09、2025-04-07 多只同日跳变）且除息日 TTM 会尖刺，已弃用</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="calc">
-    <div class="calc-h">卖点是怎么算的（年线偏离口径）
-      <span class="q">卖点价 = MA250 ×（1 + 年线偏离 P80）　·　比年线贵出历史 80 分位，就算过热</span>
-    </div>
-    <div class="calc-b">
-      <div class="frow">
-        <div class="fcard">
-          <div class="fk">为什么不用股息率当卖点</div>
-          <div class="ff">分红数据本身不可信</div>
-          <div class="fe">复权价差反推的分红有假事件（多只同日跳变），<br>除息日 TTM 还会尖刺——<b>锚歪了，线全是错的</b></div>
-        </div>
-        <div class="fcard">
-          <div class="fk">改用年线偏离分位</div>
-          <div class="ff">卖点 = 年线偏离 P80</div>
-          <div class="fe">「比年线贵多少」会来回摆，才分得出短期过热<br>直接用价格 P80 在单边上涨里会<b>长期亮着</b>（512890 有 79% 交易日在上方）</div>
-        </div>
-        <div class="fcard">
-          <div class="fk">三档，别一次清光</div>
-          <div class="ff">P70 警戒　P80 减半　P92 清仓</div>
-          <div class="fe">到警戒就停止加仓，不是等到卖点才动<br>分位线随窗口滚动，图上是阶梯线</div>
-        </div>
-      </div>
-
-      <div class="stags">
-        <span class="stag">卖点价 = MA250 ×（1 + 年线偏离 P80）（每 10 日重算）；距卖点 =（卖点价 − 现价）÷ 现价</span>
-        <span class="stag warn">线段变红 = 当日已站上卖点，减到半仓；红圈 = 触发日</span>
-        <span class="stag">线段变淡红 = 警戒区（年线偏离 P70~P80），停止加仓</span>
-        <span class="stag">触发日带 20 交易日冷却：水位每 10 日重算，微抖不重复报信号</span>
-      </div>
-
-      <div class="note" style="margin-top:12px">
-        <b>五年回测：P80 这条线 2024 年下半年起陆续被站上。</b>
-        红利低波 512890 从 2025-06 起长期在卖点区上方；红利低波50 515450 与上证红利 510880 也在 2026 年内越过 P80——
-        触发之后不是马上跌，而是<b>高位钝化</b>：继续磨顶，但性价比已经消失。
-        <br><b style="color:var(--up)">分位锚的读法</b>：它不是预测顶底，而是回答「现在比过去五年里多少时候贵」——
-        站上 P80 意味着五年里只有 20% 的时间比现在更贵，<b>继续追的赔率已经很差</b>。
-        规则的价值不在触发频率，而在「亮了就该动」。
-      </div>
-    </div>
-  </div>
-
-  <div class="note">
-    横轴为 <span id="dvNoteSpan">近五年 1217 个交易日（2021-11-01 → 2026-11-06）</span>，可切「近 5 年 / 近 1 年」。五只统一口径：绿色阶梯虚线＝买点（价格五年 P20）、绿色空心圆环＝买点信号日；淡红点线＝警戒（年线偏离 P70）、红色阶梯虚线＝卖点（年线偏离 P80），圆环为每段首日（触发日）；全部对比模式画的是「现价距各自买点价的偏离度」，0 线以下＝比买点便宜。
-    <b>为什么改成价格分位锚</b>：原方案是「TTM 股息率 ≥ 4.5%」作买点，但复核发现分红事件表混有假事件（2024-10-09、2025-04-07 多只同日跳变，实为复权因子重算，已删除），且除息日 TTM 会叠加新旧两次分红形成尖刺（510880 曾冲到买点 8.04）——锚不可靠。价格分位只看价格，五只口径统一。
-    <b>股息率仅作参考</b>：分红事件已逐笔对齐基金公告（2026-11 复核时删掉 510880 的 4 笔假事件与两天全市场假跳变，并按公告金额校正了全部派现额，原先反推值普遍高 1%–11%）；512890 成立至今从未分红、159691 四年只派过两次共 0.023 元（不足 2%），这两只是累计型，收益在净值里，股息率既不能当锚也不能当现金流预期。
-    <br><b>价格线与净值不是一个口径</b>：图上价格是<b>不复权市价</b>（除息日会自然回落，那是真实可成交价，信号按它判定）；下方「按信号执行 vs 买入持有」的净值则<b>已把每次公告派现按前收盘价再投回去</b>。若把除息当下跌，五年总回报会被低估 24%–42%（515450 最甚），且空仓期「躲过除息」会凭空多报 20–45pp 超额——这个偏差足以让结论反向。
-    <b>分位线严格无未来函数</b>：每 10 个交易日重算一次，只用该块开始之前已收盘的样本；年线满 250 天、且偏离样本满 60 个之后才出卖点线，所以每只上市首年没有卖点线（159691 上市晚，到 2024-05 才有）。
-    <br><b>样本内局限</b>：P20 / P80 / 20 日冷却 / 10 日重算都是在 <span id="dvNoteWin">2021-11 → 2026-11 这同一段 1217 天</span>上调出来的，没有样本外验证；只有 5 只标的、一个下跌段加一个上涨段。页面能证明「按规则算得对」，不能证明「规则有效」。回测为事后统计，不构成投资建议。
-  </div>
-  </div>
   <div class="bt-pane" id="bt-cy" hidden>
   <h2>创业板指 买卖点回测 <span class="cnt" id="cyinfo">近 5 年 · 1212 个交易日 · 指数级择时，不是个股买卖建议</span>
     <span class="dv-per" id="cyPer"><button data-p="0">成立以来</button><button data-p="5" class="on">近 5 年</button><button data-p="3">近 3 年</button><button data-p="2">近 2 年</button><button data-p="1">近 1 年</button></span>
@@ -334,83 +254,6 @@
 
   <div class="note" id="etfNote"></div>
   </div>
-  <div class="bt-pane" id="bt-bk" hidden>
-  <h2>银行股 买卖点回测 <span class="cnt" id="bkinfo">近 5 年 · 1212 个交易日 · 大行看股息率，城商行看 PB 分位</span>
-    <span class="dv-per" id="bkPer"><button data-p="5" class="on">近 5 年</button><button data-p="3">近 3 年</button><button data-p="2">近 2 年</button></span>
-  </h2>
-  <div class="dv">
-    <div class="dv-top" id="bkTabs"></div>
-    <div class="cy-legend">
-      <span><em style="background:#0f9d58"></em>买点信号（每段区间首日）</span>
-      <span><em style="background:#d9363e"></em>卖点信号</span>
-      <span><em style="background:#8b92a1"></em>收盘价</span>
-      <span><em style="background:#0f9d58;opacity:.4"></em>绿底＝达标区（股息率够 / PB 分位低）</span>
-      <span><em style="background:#d9363e;opacity:.35"></em>红底＝警戒及以上</span>
-    </div>
-    <div class="dv-wrap">
-      <div class="dv-chart" id="bkChart"><div class="dv-tip" id="bkTip"></div></div>
-      <div class="dv-side" id="bkSide"></div>
-    </div>
-    <div class="dv-cap" id="bkCap"></div>
-  </div>
-  <div class="calc">
-    <div class="calc-h">三类银行、三套锚
-      <span class="q">同一个 PB，在 ROE 10% 和 ROE 13% 的银行身上完全不是一回事</span>
-    </div>
-    <div class="calc-b">
-      <div class="frow">
-        <div class="fcard">
-          <div class="fk">国有大行 · 股息率锚</div>
-          <div class="ff">每股分红 ÷ 股息率门槛 = 买点价</div>
-          <div class="fe">工行：<b>0.3103 ÷ 5.0% = 6.21</b> 买点<br>卖点 3.3% → 9.40；警戒 3.8% → 8.17</div>
-        </div>
-        <div class="fcard">
-          <div class="fk">股份行 · 股息率锚</div>
-          <div class="ff">同样的算法，门槛更高</div>
-          <div class="fe">招行：<b>2.016 ÷ 5.5% = 36.65</b> 买点<br>卖点 3.5% → 57.60（PE 7.07、ROE 12.9%）</div>
-        </div>
-        <div class="fcard">
-          <div class="fk">城商行 · PB 分位锚</div>
-          <div class="ff">PB 在过去 5 年序列里的百分位</div>
-          <div class="fe">宁波：≤20% 买入、≥75% 减仓<br><b>但回测超额很小</b>，见下方实时结论</div>
-        </div>
-      </div>
-
-      <div class="stags">
-        <span class="stag">买点只标每段区间首日，20 个交易日内不重复</span>
-        <span class="stag">股息率 = 最近一个完整财年每股分红 ÷ 当日收盘</span>
-        <span class="stag">PB = 收盘 ÷ 每股净资产（季报按公告日生效，分红从净资产里扣）</span>
-        <span class="stag warn">「买点」是估值到位，不是「明天会涨」</span>
-      </div>
-    </div>
-  </div>
-  <div class="note">
-    <b>锚是同一份数据挑出来的，这也是它的局限。</b>
-    当初拿「PB 分位 ≤20% 买、≥85% 卖」<b>（探索参数，页面现用 ≥75%）</b>，在 <span id="bkNoteDays">1212</span> 个交易日上对四只各跑一遍，250 日超额：
-    中证银行 <b>+12.3%</b>、工行 <b>+7.2%</b>、宁波 <b>+0.1%</b>、招行 <b>−9.9%</b>。
-    换成「股息率 ≥5%（招行 5.5%）买入」，工行 <b>+4.9%</b>、招行 <b>+17.0%</b>。
-    这些数字<b>全是样本内</b>：阈值、窗口、买卖倍数都在同一段五年行情上看着结果定的，<b>没有样本外验证</b>，只有四只标的、一个下跌段加一个上涨段，别当稳定 alpha。
-    <br>所以页面上的锚这样定：<b>指数用 PB 分位（周频十年）、宁波用 PB 分位（日频五年）、大行和股份行用股息率</b>——选股息率不是因为它回测数字最高，
-    而是因为它<b>直接给一个价格</b>（工行 6.21 买、9.40 卖），PB 分位只能告诉你「相对历史便宜」，落不到「到底多少钱买」。
-    两把分位尺子的窗口不同：指数是蛋卷周频 500 周，个股是季报 BPS 构造的日频序列，右栏「锚用分位」标了窗口。
-    图上三条买卖线按<b>当年分红逐年变</b>（阶梯线），与历史信号同源；右栏价位是按最新年度分红折算的当前值。
-    <br><b>招行是「分位失效」的典型：</b>PB 从 1.9 一路掉到 0.92，历史 20% 分位在一条持续下移的线上会一直亮，买进去只是接跌；
-    换成股息率就对了——它五年里有四年股息率在 4%~6.5%，这个绝对水平才真正对应「便宜」。
-    <br><b>宁波更直接：两套锚的超额都在 0 附近。</b>它 PB 从 1.6 跌到 0.93 的同时 ROE 从 16% 掉到 13%，中枢跟着一起下移。
-    城商行得看区域信贷增速、营收增速、不良生成率，这三个拿不到日频数据——所以我宁可在图上标一个「不准」，也不编一个好看的阈值。
-    <br><b>卖点五年几乎没亮过，这是结论不是 bug，也意味着规则没被真正检验。</b>工行股息率从 2021 年的 7.2% 一路降到 3.53%~3.68%，<b>最低也没碰到 3.3%</b>——
-    也就是说这五年它从没贵到该减仓。现在 3.68% 已跌破 3.8% 警戒线，距卖点价 9.40 还有 11.4%，属于「别再加」的位置。
-    招行 2021-11 触发过一次（当时股息率被压到 3% 以下），之后 250 日 <b>−37%</b>，方向上避对了；<b>但那次卖点发生在空仓期，回测里没有执行</b>，不构成策略收益。
-    <br><b>口径四件事：</b>①股息率用<b>完整财年</b>分红，不用 TTM——工行改成「中期＋年度」两次派息后，TTM 会把 12 个月里落地的三笔算成一年，虚高 1.8 个百分点；
-    ②每股净资产按<b>公告日</b>生效而不是报告期，避免用到还没披露的财报；③除权当天把已派分红从净资产里扣掉，否则每次分红都会造出一个假的「变便宜」；
-    ④<b>图上价格是不复权市价，回测净值与「买点后 N 日」已把公告派现按前收盘价再投回去</b>——银行股五年累计少算 16%~32% 的分红；
-    中证银行是价格指数、没有个股派现事件，成分股分红约 4.7%/年仍不在价格里，绝对收益低估、但策略与持有同口径故超额不受影响。
-    股息率按完整财年合计，年报预案公告后到除息前那段时间用的是「预期」而非已到账现金。
-    <br><b>还有一件容易误读的事</b>：四只合计 29 个买卖点信号，因为卖点全落在首次买点之前或压根没亮，<b>回测实际只成交 4 次</b>（每只 1 次买入），
-    其余信号被状态机忽略。所以「按信号执行 vs 买入持有」本质是<b>「首次进场时点 vs 第一天买入」的一次性对比</b>，不是 7 次买点规则的战绩；具体成交次数看每个视图的说明行。
-    回测为事后统计，不构成投资建议。
-  </div>
-  </div>
 
   <div class="bt-pane" id="bt-dr" hidden>
   <h2>创业红利比 <span class="cnt" id="drinfo"></span>
@@ -452,7 +295,7 @@
     <br><b>两个口径上的坑：</b>①中证红利取的是 000922 价格指数，不含分红再投，而红利每年派 4%~5%，
     所以真实的全收益比值比图上更低，越往长期越明显；②创业板指成分里权重集中在少数几家，
     指数点位本身就比红利指数波动大，比值的大起大落未必等于「风格切换」，可能只是权重股在动。
-    <br><b>和本页其他模块的区别：</b>红利 ETF、银行那几块给的是<b>单只品种</b>的买卖点；
+    <br><b>和本页其他模块的区别：</b>单只品种那几块给的是<b>单只品种</b>的买卖点；
     这一块只给<b>两者之间的相对位置</b>——它不说「该不该买」，只说「如果只能选一边，现在选哪边更划算」。
     真要执行，落到 ETF 上还要看费率、规模、跟踪误差，这些不在这里。
     <br><b>阈值是可以换的：</b>0.35 在八年里命中 16.5% 的交易日、0.62 命中 13.0%，两头都不算罕见，

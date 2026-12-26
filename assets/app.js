@@ -3742,10 +3742,8 @@ function posTemps(){
 }
 /* ── 回测中心数据新鲜度：逐模块末端交易日 + 是否落后 ── */
 var BT_MODS = [
-  {t: 'div', nm: '红利 ETF', get: function(){ return DV5.dates[DV5.dates.length - 1]; }},
   {t: 'cy',  nm: '创业板',   get: function(){ return CYB.d[CYB.d.length - 1]; }},
   {t: 'etf', nm: '创业板 ETF', get: function(){ return typeof ETF_TR === 'undefined' ? null : ETF_TR.d[ETF_TR.d.length - 1]; }},
-  {t: 'bk',  nm: '银行股',   get: function(){ return BANK.d[BANK.d.length - 1]; }},
   {t: 'dr',  nm: '创业红利比', get: function(){ return DR.d[DR.d.length - 1]; }}
 ];
 function btModDate(t){
@@ -5031,20 +5029,19 @@ function renderBkRules(){
 /* ── 回测中心 Tab：红利 / 创业板 / 银行 ── */
 var btTab = 'etf';
 (function(){
-  var m = /[?&]tab=(div|cy|bk|dr|etf)/.exec(location.search);
+  var m = /[?&]tab=(cy|dr|etf)/.exec(location.search);
   if (m){ btTab = m[1]; }
-  else if (/[?&]bk=/.test(location.search)){ btTab = 'bk'; }
   else if (/[?&]cy=/.test(location.search)){ btTab = 'cy'; }
   else {
     try {
       var sv = localStorage.getItem('btTab');
-      if (/^(div|cy|bk|dr|etf)$/.test(sv || '')) btTab = sv;
+      if (/^(cy|dr|etf)$/.test(sv || '')) btTab = sv;
     } catch(e){}
   }
 })();
 function btShow(t, save){
   btTab = t;
-  ['div','cy','bk','dr','etf'].forEach(function(x){
+  ['cy','dr','etf'].forEach(function(x){
     var pane = document.getElementById('bt-' + x);
     if (pane) pane.hidden = (x !== t);
   });
