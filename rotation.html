@@ -112,6 +112,17 @@ footer a{color:var(--ink2)}
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.json">
+<style>
+.card .lbl .b18{display:inline-block;margin-left:5px;padding:0 5px;border-radius:8px;border:1px solid var(--line);font-size:10px;line-height:15px;color:var(--ink3);vertical-align:1px;white-space:nowrap}
+@media (min-width:760px){
+  .cards{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+  .card{padding:14px 13px}
+  .card .val{font-size:22px}
+  .card .foot{font-size:11px}
+}
+.br-mid{display:none}
+@media (min-width:760px) and (max-width:930px){.br-mid{display:inline}}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -136,7 +147,8 @@ footer a{color:var(--ink2)}
   <div class="card"><p class="lbl">复利年化（CAGR）</p><p class="val">25.82%</p><p class="foot">244 交易日 / 年</p></div>
   <div class="card"><p class="lbl">期末账户</p><p class="val">47.58 万</p><p class="foot">净值 4.7578×</p></div>
   <div class="card"><p class="lbl">净收益</p><p class="val">37.58 万</p><p class="foot">总收益率 +375.78%</p></div>
-  <div class="card"><p class="lbl">最大回撤</p><p class="val" style="color:var(--down)">27.39%</p><p class="foot">2024-10-08 → 2025-04-07</p></div>
+  <div class="card"><p class="lbl">最大回撤</p><p class="val" style="color:var(--down)">27.39%</p><p class="foot">2024-10-08 → <br class="br-mid">2025-04-07</p></div>
+  <div class="card" title="按持仓 515450 红利低波50 当日收盘涨跌（1.521 → 1.533，2026-12-25）折算账户 475,780 元；每个交易日 18:00 收盘数据刷新后更新"><p class="lbl">今日收益<span class="b18">18:00 后</span></p><p class="val" style="color:var(--up)">+0.79%</p><p class="foot">+3,724 元 · 12-25 收盘</p></div>
 </div>
 
 <section id="logic">
