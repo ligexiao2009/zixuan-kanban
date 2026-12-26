@@ -33,7 +33,6 @@
   <nav id="snav">
     <a href="index.html" title="回到手机版首页">← 首页</a>
     <a href="#sec-bt">回测中心</a>
-    <a href="#sec-all">全部标的</a>
     <!-- 组合回测入口暂不展示（2026-12-07 按用户要求隐藏，文件保留：assets/portfolio.html） -->
     <a href="rotation.html" title="创业板×红利低波50 切换方案可视化总览">创业红利轮动总览 →</a>
   </nav>
@@ -647,30 +646,7 @@
   </div>
   </div>
 
-<h2 id="sec-all">全部标的 <span class="cnt" id="tcount"></span></h2>
-  <div class="panel">
-    <div class="toolbar" id="chips"></div>
-    <div class="tscroll">
-      <table>
-        <thead><tr>
-          <th data-k="n">名称<span class="ar"></span></th>
-          <th data-k="an" title="买点线来源：股息率/PB/PE 分位、五年 P20、三条件信号。无锚 = 成长/主题/债券类，没有可用估值锚，不适用买点线">买入锚<span class="ar"></span></th>
-          <th data-k="tr" title="无锚组的买点判据：MACD 金叉 + DIF 在零轴上 + 价在 MA20 上方且 MA20 上翘 + 距 MA20 不超 8%。四闸全过且金叉 10 日内 = 刚翻上">趋势<span class="ar"></span></th>
-          <th data-k="p">价格<span class="ar"></span></th>
-          <th data-k="d">今日<span class="ar"></span></th>
-          <th data-k="d20">20日<span class="ar"></span></th>
-          <th data-k="y">年初至今<span class="ar"></span></th>
-          <th data-k="pe">PE<span class="ar"></span></th>
-          <th data-k="pb">PB<span class="ar"></span></th>
-          <th data-k="dy">股息率<span class="ar"></span></th>
-          <th data-k="mc" title="DIF 与 DEA 的交叉状态，按距交叉天数排序；「刚」= 3 日内；「将死叉/将金叉」= 柱（DIF−DEA）已连缩 2 日以上、且只剩近 20 日均值 30% 以内，交叉还没翻但在翻转边缘">MACD<span class="ar"></span></th>
-          <th data-k="dv" title="价格创新高/新低但动能没跟上，极值在最近 10 个交易日内才算">背离<span class="ar"></span></th>
-          <th data-k="g">分组<span class="ar"></span></th>
-        </tr></thead>
-        <tbody id="tb"></tbody>
-      </table>
-    </div>
-  </div>
+
 
   
   <footer>
