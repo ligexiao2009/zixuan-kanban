@@ -3746,8 +3746,6 @@ var BT_MODS = [
   {t: 'cy',  nm: '创业板',   get: function(){ return CYB.d[CYB.d.length - 1]; }},
   {t: 'etf', nm: '创业板 ETF', get: function(){ return typeof ETF_TR === 'undefined' ? null : ETF_TR.d[ETF_TR.d.length - 1]; }},
   {t: 'bk',  nm: '银行股',   get: function(){ return BANK.d[BANK.d.length - 1]; }},
-  {t: 'kc',  nm: '科创 50',  get: function(){ return SC50.d[SC50.d.length - 1]; }},
-  {t: 'ht',  nm: '恒生科技', get: function(){ return HT.d[HT.d.length - 1]; }},
   {t: 'dr',  nm: '创业红利比', get: function(){ return DR.d[DR.d.length - 1]; }}
 ];
 function btModDate(t){
@@ -5033,22 +5031,20 @@ function renderBkRules(){
 /* ── 回测中心 Tab：红利 / 创业板 / 银行 ── */
 var btTab = 'etf';
 (function(){
-  var m = /[?&]tab=(div|cy|bk|kc|ht|dr|etf)/.exec(location.search);
+  var m = /[?&]tab=(div|cy|bk|dr|etf)/.exec(location.search);
   if (m){ btTab = m[1]; }
-  else if (/[?&]kc=/.test(location.search)){ btTab = 'kc'; }
-  else if (/[?&]ht=/.test(location.search)){ btTab = 'ht'; }
   else if (/[?&]bk=/.test(location.search)){ btTab = 'bk'; }
   else if (/[?&]cy=/.test(location.search)){ btTab = 'cy'; }
   else {
     try {
       var sv = localStorage.getItem('btTab');
-      if (/^(div|cy|bk|kc|ht|dr|etf)$/.test(sv || '')) btTab = sv;
+      if (/^(div|cy|bk|dr|etf)$/.test(sv || '')) btTab = sv;
     } catch(e){}
   }
 })();
 function btShow(t, save){
   btTab = t;
-  ['div','cy','bk','kc','ht','dr','etf'].forEach(function(x){
+  ['div','cy','bk','dr','etf'].forEach(function(x){
     var pane = document.getElementById('bt-' + x);
     if (pane) pane.hidden = (x !== t);
   });

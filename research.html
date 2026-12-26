@@ -47,7 +47,7 @@
       <div>
         <h1>回测研究</h1>
         <div class="sub">
-          <span>7 个回测模块</span><i></i><span>信号盘后全量重建</span><i></i><span>口径写在每张图下方</span>
+          <span>5 个回测模块</span><i></i><span>信号盘后全量重建</span><i></i><span>口径写在每张图下方</span>
         </div>
       </div>
     </div>
@@ -68,25 +68,15 @@
   </div>
 
   
-<h2 id="sec-bt">回测中心 <span class="cnt">红利 ETF · 创业板指 · 创业板 ETF 趋势 · 银行股 · 科创 50 · 恒生科技 · 创业红利比 —— 图、规则、说明一起切换</span></h2>
+<h2 id="sec-bt">回测中心 <span class="cnt">红利 ETF · 创业板指 · 创业板 ETF 趋势 · 银行股 · 创业红利比 —— 图与说明一起切换</span></h2>
   <div class="bt-tabs" id="btTabs">
     <button data-t="div">红利 ETF</button>
     <button data-t="cy">创业板指</button>
     <button data-t="etf">ETF 趋势策略</button>
     <button data-t="bk">银行股</button>
-    <button data-t="kc">科创 50</button>
-    <button data-t="ht">恒生科技</button>
     <button data-t="dr">创业红利比</button>
   </div>
   <div class="bt-stamp" id="btStamp"></div>
-  <div class="bt-cmp" id="btCmp" title="温度 0~100：各自口径下的当前位置，越高越贵。点击切换"></div>
-  <div class="bt-legend">
-    <span class="cap"><em>冷</em>0</span>
-    <span class="ramp"></span>
-    <span class="cap">100<em>热</em></span>
-    <span class="sep"></span>
-    <span>刻度只表示「贵不贵」，与涨跌无关；同一位置下各 tab 口径不同，横向比较看相对高低</span>
-  </div>
   <div class="bt-pane" id="bt-div">
   <h2>红利ETF 买点回测 <span class="cnt" id="dvinfo"></span>
     <span class="dv-per" id="dvAx" style="display:none"><button data-a="pv" class="on">价格</button><button data-a="yv">股息率</button></span><span class="dv-note" id="dvAxNote" style="display:none"></span>
@@ -105,16 +95,6 @@
       <span class="q">买点价 = 价格五年分位 P20　·　重仓 = P10　·　卖点 = 年线偏离 P80　·　清仓 = P92　·　线随窗口滚动，图上是阶梯线</span>
     </div>
     <div class="calc-b">
-      <div class="rscroll">
-        <table class="rtab" style="min-width:640px">
-          <colgroup><col style="width:170px"><col><col><col><col><col><col><col></colgroup>
-          <thead><tr>
-            <th>ETF</th><th class="r">TTM 分红(公告)</th><th class="r">建仓线</th><th class="r">买点价(价格P20)</th>
-            <th class="r">重仓线</th><th class="r">重仓价(价格P10)</th><th class="r">现价</th><th class="r">距买点</th>
-          </tr></thead>
-          <tbody id="dvRuleBody"></tbody>
-        </table>
-      </div>
       <div class="stags">
         <span class="stag">买点＝价格跌到五年 P20 以下；卖点＝比年线贵过年线偏离 P80 的位置——买看便宜、卖看过热，两把尺子</span>
         <span class="stag">两条线都每 10 个交易日重算一次，随窗口滚动，不是固定价格</span>
@@ -146,17 +126,6 @@
           <div class="ff">P70 警戒　P80 减半　P92 清仓</div>
           <div class="fe">到警戒就停止加仓，不是等到卖点才动<br>分位线随窗口滚动，图上是阶梯线</div>
         </div>
-      </div>
-
-      <div class="rscroll">
-        <table class="rtab" style="min-width:700px">
-          <colgroup><col style="width:170px"><col><col><col><col><col><col></colgroup>
-          <thead><tr>
-            <th>ETF</th><th class="r">卖点口径</th><th class="r">卖点价</th><th class="r">现价</th>
-            <th class="r">距卖点</th><th class="r">进卖点天数</th><th class="r">首次触发后至今</th>
-          </tr></thead>
-          <tbody id="dvSellBody"></tbody>
-        </table>
       </div>
 
       <div class="stags">
@@ -407,17 +376,6 @@
         </div>
       </div>
 
-      <div class="rscroll">
-        <table class="rtab" style="min-width:700px">
-          <colgroup><col style="width:120px"><col style="width:100px"><col><col><col><col><col><col><col></colgroup>
-          <thead><tr>
-            <th>标的</th><th>类型</th><th class="r">锚</th><th class="r">买点</th><th class="r">买点价</th>
-            <th class="r">卖点</th><th class="r">卖点价</th><th class="r">现价</th><th class="r">距卖点</th>
-          </tr></thead>
-          <tbody id="bkRuleBody"></tbody>
-        </table>
-      </div>
-
       <div class="stags">
         <span class="stag">买点只标每段区间首日，20 个交易日内不重复</span>
         <span class="stag">股息率 = 最近一个完整财年每股分红 ÷ 当日收盘</span>
@@ -454,140 +412,6 @@
   </div>
   </div>
 
-
-  <div class="bt-pane" id="bt-kc" hidden>
-  <h2>科创50 买卖点回测 <span class="cnt" id="kcinfo">成立以来 · 指数级择时</span>
-    <span class="dv-per" id="kcPer"><button data-p="0" class="on">成立以来</button><button data-p="5">近 5 年</button><button data-p="3">近 3 年</button><button data-p="2">近 2 年</button><button data-p="1">近 1 年</button></span>
-  </h2>
-  <div class="dv">
-    <div class="cy-legend">
-      <span><em style="background:#0f9d58"></em>买点信号（三条全满足）</span>
-      <span><em style="background:#d9363e"></em>卖点信号</span>
-      <span><em style="background:#8b92a1"></em>科创50 收盘</span>
-      <span><em style="background:#0f9d58;opacity:.35"></em>下方副图＝PB 全历史分位（绿区便宜 / 红区昂贵）</span>
-      <span><em style="background:#d9363e;opacity:.14"></em>浅红底带＝卖点条件连续成立区（红点每 20 日敲一次钟，区内高点不逐个标记）</span>
-      <span><em style="background:repeating-linear-gradient(45deg,#8b92a1 0 1px,transparent 1px 4px);opacity:.55"></em>斜纹＝无分位数据，不出信号</span>
-    </div>
-    <div class="dv-wrap">
-      <div class="dv-chart" id="kcChart"><div class="dv-tip" id="kcTip"></div></div>
-      <div class="dv-side" id="kcSide"></div>
-    </div>
-    <div class="dv-cap" id="kcCap"></div>
-  </div>
-  <div class="calc">
-    <div class="calc-h">三个指标怎么算的（科创 50 版）
-      <span class="q">与创业板同一套框架：估值锚从 PE 换成 PB，分位窗口用全历史</span>
-    </div>
-    <div class="calc-b">
-      <div class="frow">
-        <div class="fcard">
-          <div class="fk">① 估值分位（PB 口径）</div>
-          <div class="ff">PB 在全部历史（2019-12 起）周频序列中的百分位</div>
-          <div class="fe">≤25% 算便宜、≥85% 算贵<br>不用 PE：成分股大量未盈利，PE 分位 2024-11 后常亮失效</div>
-        </div>
-        <div class="fcard">
-          <div class="fk">② 情绪分位</div>
-          <div class="ff">当日换手率在过去 500 个交易日中的百分位</div>
-          <div class="fe">≤30% 是地量；≥80% 即触发卖点条件<br>科创板换手波动大，情绪信号比主板更有效</div>
-        </div>
-        <div class="fcard">
-          <div class="fk">③ 趋势位置</div>
-          <div class="ff">收盘 ÷ 250 日均线 − 1</div>
-          <div class="fe">≤−15% 才算深度超跌<br>对照组 −20%：信号 15→4 次，20/60 日胜率 33%→75%</div>
-        </div>
-      </div>
-      <div class="stags">
-        <span class="stag">买点＝三条同时满足</span>
-        <span class="stag">卖点＝PB 分位 ≥85% 且（情绪 ≥80% 或 跌破 60 日线），20 日冷却</span>
-        <span class="stag warn">科创 50 日波动 20% 涨跌停、年化波动约 35%，信号是「区域」不是「点位」</span>
-      </div>
-    </div>
-  </div>
-  <div class="note">
-    <b>为什么估值锚用 PB 不用 PE：</b>科创 50 成分股大量未盈利或微利，PE-TTM 常年在 40~100+ 摆动；
-    2024-11 行情启动后 PE 分位长期 ≥85%，按同一规则会连报 23 次「卖点」、之后 60 日反而 <b>+7.5%</b>（胜率 64%）——明显失效。
-    PB 全历史分位在同一时期的卖点（2026-05 起 6 次）60 日均 <b>−12.8%、胜率 0%</b>，正好抓到 2208 点大顶下来的那一波（顶到现在 −43%）。
-    <br><b>买点的诚实结论：</b>三条全满足的买点 15 次，20 日均 +1.3%（胜率 60%）、<b>60 日胜率只有 33%</b>、120 日均 +5.7%（胜率 40%）——
-    超跌之后还会继续超跌（2022-2023 一路阴跌），买点信号适合<b>分批建仓</b>、持有周期至少拉到半年。
-    2024-09 大底 643 点没有单独标记，是因为 19 天前（08-27，674 点）刚标过买点、20 日间隔规则拦住了重复标记。
-    <br><b>数据边界：</b>指数 2020-07-23 才发布，之前的点位按基日回填（无成交、无换手）；PB 分位要攒满 52 周（约 1 年），
-    所以第一个能判定的日子在 2021 年初 —— 图上斜纹区不是漏画。当前 PB 分位 56%、PE 分位 74%、年线偏离 −18.5%：估值中性、趋势偏弱。
-    <br><b>为什么更高的顶没有单独标红点：</b>卖点信号带 20 日冷却，报的是「区域」不是「点位」——2026-05-06 在 1657 点首报后，
-    卖出条件一直成立到 2208 大顶（全程在冷却窗内），07-02 冷却结束才敲第二次钟（1987 点，已在顶后 2 天）。
-    图上浅红底带标出了每一段条件连续成立的卖出状态区，带内所有高点都视为卖点区。2021-07 顶 1611（PB 分位 87.3% 已达标）
-    因换手率数据 2021-07-07 才开始、情绪分位无法计算而判不了；2025-10 与 2026-01 两个 1539/1556 的顶
-    是 PB 分位 82.6%/79.9%，差 2~5 个百分点没到 85 线——阈值刻意不放宽，放宽到 80% 会引入假卖点。
-    <br>全部是指数层面的择时，<b>不构成个股买卖建议</b>。估值数据来自蛋卷（SH000688 全历史周频），日线与换手来自行情接口。
-  </div>
-  </div>
-
-
-  <div class="bt-pane" id="bt-ht" hidden>
-  <h2>恒生科技指数 位置对照 <span class="cnt" id="htinfo">成立以来 · 只看位置，不给买卖点</span>
-    <span class="dv-per" id="htPer"><button data-p="0" class="on">成立以来</button><button data-p="5">近 5 年</button><button data-p="3">近 3 年</button><button data-p="2">近 2 年</button><button data-p="1">近 1 年</button></span>
-  </h2>
-  <div class="dv">
-    <div class="cy-legend">
-      <span><em style="background:#8b92a1"></em>恒生科技收盘</span>
-      <span><em style="background:#2f6fdb"></em>250 日均线（年线）</span>
-      <span><em style="background:rgba(217,54,62,.12)"></em>浅红底带＝回撤 ≤ −45% 的极端区</span>
-      <span><em style="background:rgba(217,54,62,.5)"></em>副图一＝距 250 日高点的回撤</span>
-      <span><em style="background:rgba(15,157,88,.5)"></em>副图二＝年线偏离</span>
-      <span><em style="background:#8b92a1"></em>圆点＝历史阶段低点</span>
-      <span><em style="background:#b8791a"></em>黄点＝年线偏离 ≥ +25% 的过热日（历史仅 6 次，参考）</span>
-    </div>
-    <div class="dv-wrap">
-      <div class="dv-chart" id="htChart"><div class="dv-tip" id="htTip"></div></div>
-      <div class="dv-side" id="htSide"></div>
-    </div>
-    <div class="dv-cap" id="htCap"></div>
-  </div>
-
-  <div class="calc">
-    <div class="calc-h">这块为什么没有买卖点
-      <span class="q">恒生科技拿不到日频估值分位，只有价格和成交额 —— 所以只画「位置」，不出信号</span>
-    </div>
-    <div class="calc-b">
-      <div class="frow">
-        <div class="fcard">
-          <div class="fk">① 距 250 日高点回撤</div>
-          <div class="ff">收盘 ÷ 过去 250 个交易日最高收盘 − 1</div>
-          <div class="fe">≤ −45% 记为极端区（图上浅红底带）<br>全历史只有 2021-08-20 ~ 2022-11-28 这 161 个交易日在区内</div>
-        </div>
-        <div class="fcard">
-          <div class="fk">② 年线偏离</div>
-          <div class="ff">收盘 ÷ 250 日均线 − 1</div>
-          <div class="fe">负得越多＝离一年平均成本越远<br>≥ +25% 记为过热（图上黄点，历史仅 6 次）</div>
-        </div>
-        <div class="fcard">
-          <div class="fk">③ 成交额温度</div>
-          <div class="ff">20 日平均成交额 ÷ 250 日平均成交额</div>
-          <div class="fe">&lt;0.8 冷清、&gt;1.5 拥挤<br>底部常出现在「放量恐慌」之后，不在缩量阴跌里</div>
-        </div>
-      </div>
-      <div class="stags">
-        <span class="stag">数据：腾讯港股日线，2020-07-27（指数发布日）起 <span id="htNoteDays">1547</span> 个交易日</span>
-        <span class="stag">没有 PB / PE 分位：恒生科技无免费日频估值序列，成分含大量未盈利公司，PB 本身失真</span>
-        <span class="stag warn">位置低 ≠ 该买：2021-02 的 10945 跌到 2022-10 的 2802，−74%，一路「便宜」了 20 个月</span>
-        <span class="stag warn">黄点是参考不是卖点：年线偏离 ≥ +25% 全历史只触发 6 次，且全在 2024-09~2025-10 同一段行情</span>
-      </div>
-    </div>
-  </div>
-  <div class="note">
-    <b>为什么只画位置、不给买卖点：</b>回测中心前四块都有可以辩护的锚 —— 股息的现金流（红利 ETF）、净资产（银行）、
-    全历史 PB 分位（科创 50）。恒生科技这三样都不成立：指数没有日频 PB/PE 公开序列，成分里大量公司还在亏损，
-    用 PB 排分位会把「亏损扩大」误读成「变贵」。只剩价格和成交额，而单靠价格做出来的阈值，本质是在描述过去 6 年的行情。
-    <br><b>试过的规则和结果：</b>「250 日回撤 ≥45% 就买」这套左侧规则，2021-08 ~ 2022-06 一共触发 9 次，
-    7 次在 60 日后还在跌；收紧成「深跌 + 站上 60 日线确认」，全周期只剩 3 次信号 —— 样本少到没法给阈值背书。
-    <br><b>黄点是折中方案：</b>把卖出侧唯一勉强站得住的口径「年线偏离 ≥ +25%」标出来，20 日冷却合并后全历史只有 6 次，
-    全在 2024-09-30 ~ 2025-09-17 这一波上涨里，之后 60 日中位 −3.5%、只有 33% 还在涨。数字看着能用，
-    但 6 个样本撑不起一条规则，所以画成黄点写「参考」，而不是画成卖点。
-    所以这块当温度计用：告诉你现在离一年高点有多远、离历史极端区还有多少空间，<b>不告诉你今天该不该买</b>。
-    <br><b>要更贴交易的观察窗口：</b>用 513130 / 513180 这类恒生科技 ETF 看溢价率、份额和折价收敛，
-    比在指数层面凑规则更靠谱。所有内容是指数层面的位置描述，<b>不构成买卖建议</b>。
-  </div>
-  </div>
-
   <div class="bt-pane" id="bt-dr" hidden>
   <h2>创业红利比 <span class="cnt" id="drinfo"></span>
     <span class="dv-per" id="drPer"><button data-p="0" class="on">全历史</button><button data-p="5">近 5 年</button><button data-p="3">近 3 年</button><button data-p="1">近 1 年</button></span>
@@ -611,19 +435,9 @@
 
   <div class="calc">
     <div class="calc-h">三档阈值放回八年里验一遍
-      <span class="q">≤0.35 分批买成长　·　0.35–0.62 均衡定投　·　≥0.62 偏红利　—— 下表是各档实际停留天数，以及站进去之后 60 日两条腿各自走了多少</span>
+      <span class="q">≤0.35 分批买成长　·　0.35–0.62 均衡定投　·　≥0.62 偏红利</span>
     </div>
     <div class="calc-b">
-      <div class="rscroll">
-        <table class="rtab" style="min-width:700px">
-          <colgroup><col style="width:120px"><col><col style="width:64px"><col style="width:56px"><col style="width:100px"><col style="width:100px"><col style="width:78px"></colgroup>
-          <thead><tr>
-            <th>区间</th><th>怎么用</th><th class="r">占比</th><th class="r">天数</th>
-            <th class="r">之后 60 日·创业板</th><th class="r">之后 60 日·红利</th><th class="r">差</th>
-          </tr></thead>
-          <tbody id="drBandBody"></tbody>
-        </table>
-      </div>
       <div class="stags">
         <span class="stag">比值只用价格：中证红利是<b>价格指数</b>，每年 4%~5% 的股息不在点位里，所以这个比值长期<b>偏低看红利、偏高看成长</b></span>
         <span class="stag">0.35 / 0.62 不是回测出来的最优切点，是「给定阈值、拿数据验一遍」；换成比值自身的 P20/P80 分位会得到另一组边界</span>
@@ -638,7 +452,7 @@
     <br><b>两个口径上的坑：</b>①中证红利取的是 000922 价格指数，不含分红再投，而红利每年派 4%~5%，
     所以真实的全收益比值比图上更低，越往长期越明显；②创业板指成分里权重集中在少数几家，
     指数点位本身就比红利指数波动大，比值的大起大落未必等于「风格切换」，可能只是权重股在动。
-    <br><b>和本页其他模块的区别：</b>红利 ETF、银行、科创 50 那几块给的是<b>单只品种</b>的买卖点；
+    <br><b>和本页其他模块的区别：</b>红利 ETF、银行那几块给的是<b>单只品种</b>的买卖点；
     这一块只给<b>两者之间的相对位置</b>——它不说「该不该买」，只说「如果只能选一边，现在选哪边更划算」。
     真要执行，落到 ETF 上还要看费率、规模、跟踪误差，这些不在这里。
     <br><b>阈值是可以换的：</b>0.35 在八年里命中 16.5% 的交易日、0.62 命中 13.0%，两头都不算罕见，
