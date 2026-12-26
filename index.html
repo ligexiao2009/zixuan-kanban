@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>自选监控台 · 手机版</title>
+<link rel="icon" type="image/x-icon" href="assets/favicon.ico">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<link rel="apple-touch-icon" sizes="167x167" href="assets/apple-touch-icon-167.png">
+<link rel="apple-touch-icon" sizes="152x152" href="assets/apple-touch-icon-152.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.json">
+<meta name="apple-mobile-web-app-title" content="自选监控台">
+<meta name="theme-color" content="#2f4fd8">
+<link rel="stylesheet" href="assets/app.css">
+<script>
+  // 主题在页面渲染前先定好，避免闪一下白
+  (function () {
+    try {
+      var m = /[?&]theme=(dark|light)/.exec(location.search);
+      var t = m ? m[1] : localStorage.getItem('wb-theme');
+      if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  })();
+</script>
+<style>
+
+  .page-extra{max-width:860px}
+  @media (max-width:560px){ .page-extra{padding:20px 15px 44px} }
+  .backrow{margin:0 0 4px}
+  .back{display:inline-flex;align-items:center;min-height:34px;padding:0 11px;border-radius:8px;
+    border:1px solid var(--line);background:var(--card);color:var(--ink-2);text-decoration:none;
+    font-size:12.5px;box-shadow:var(--shadow)}
+  .back:hover{color:var(--ink);border-color:var(--ink-3)}
+  .mgrid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:10px}
+  @media (min-width:900px){ .mgrid{grid-template-columns:repeat(3,1fr);gap:14px} }
+  .mcard{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;
+    background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 17px 14px;
+    box-shadow:var(--shadow);transition:.16s;position:relative;overflow:hidden}
+  .mcard:hover{border-color:var(--accent-line);transform:translateY(-2px);box-shadow:var(--shadow-hi)}
+  .mtag{align-self:flex-start;font-size:11px;font-weight:500;color:var(--accent);
+    background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:6px;padding:1px 7px}
+  .mcard h3{font-size:17px;font-weight:650;letter-spacing:-.3px;color:var(--ink)}
+  .mcard p{font-size:12.5px;color:var(--ink-2);line-height:1.65;flex:1;margin:0}
+  .mgo{font-size:12.5px;font-weight:550;color:var(--accent)}
+  .mnote{margin-top:18px;font-size:11.5px;color:var(--ink-3);line-height:1.75}
+  .ro .ac .ah{padding-right:0}
+  .ro .alert{padding:14px}
+  @media (max-width:560px){ .ro .alert{grid-template-columns:1fr;padding:12px} }
+  .rofoot{margin-top:14px;font-size:11.5px;color:var(--ink-3);line-height:1.75}
+  .rofoot a{color:var(--accent);text-decoration:none}
+  .rofoot a:hover{text-decoration:underline}
+
+</style>
+</head>
+<body>
+<div class="wrap page-extra">
+  <div class="top">
+    <div class="brand">
+      <div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16.5l5.2-6.2 4.1 3.1L21 4.5"/><path d="M3 21h18"/></svg></div>
+      <div>
+        <h1>自选监控台</h1>
+        <div class="sub"><span>手机版</span><i></i><span>收盘数据 2026-12-25 18:00</span></div>
+      </div>
+    </div>
+    <div class="tools"><span class="tag live">每日 18:00 收盘后更新</span></div>
+  </div>
+  <div class="mgrid">
+    <a class="mcard" href="rotation.html">
+      <span class="mtag">轮动</span>
+      <h3>创业红利轮动总览</h3>
+      <p>创业板指 × 红利低波 50 切换方案：当前该拿哪一边、买卖点、账户曲线、逐年收益与交易明细。</p>
+      <span class="mgo">查看总览 →</span>
+    </a>
+    <a class="mcard" href="research.html?tab=etf">
+      <span class="mtag">策略</span>
+      <h3>ETF 趋势策略</h3>
+      <p>创业板 ETF 159915 的趋势择时回测：收盘价与三条线、买卖点标记、净值与最新信号。</p>
+      <span class="mgo">查看策略 →</span>
+    </a>
+    <a class="mcard" href="alerts.html">
+      <span class="mtag">提醒</span>
+      <h3>到价提醒</h3>
+      <p>共 7 条提醒线：收盘价、离触发还差多少、是否已到线，按接近程度排列。</p>
+      <span class="mgo">查看提醒 →</span>
+    </a>
+  </div>
+  <div class="mnote">页面由电脑上的看板在收盘数据刷新后自动生成并发布，手机上只看不改。实时行情、增删到价提醒线、仓位管理等完整功能仍在电脑上的看板里。<br>生成时间 2026-12-26 23:29</div>
+</div>
+</body>
+</html>

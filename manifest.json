@@ -1,0 +1,25 @@
+{
+  "name": "自选监控台",
+  "short_name": "自选监控台",
+  "description": "自选看板手机版：创业红利轮动、ETF 趋势策略与到价提醒（每日收盘后更新）。",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f6f8",
+  "theme_color": "#2f4fd8",
+  "icons": [
+    {
+      "src": "assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
