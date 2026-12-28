@@ -48,6 +48,7 @@ nav.topnav .crumb{margin-left:auto;color:var(--ink3);font-size:12px}
 }
 .br-mid{display:none}
 @media (min-width:760px) and (max-width:930px){.br-mid{display:inline}}
+.nw{white-space:nowrap}
 section{margin:0 0 40px;scroll-margin-top:20px}
 h2{font-size:17px;font-weight:600;margin:0 0 6px}
 .desc{color:var(--ink2);font-size:13px;margin:0 0 16px}
@@ -112,6 +113,14 @@ tr.hi td:first-child{font-weight:600}
 footer{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);font-size:12px;color:var(--ink3)}
 footer a{color:var(--ink2)}
 @media(max-width:640px){.wrap{padding:24px 14px 48px}h1{font-size:20px}.card .val{font-size:21px}}
+/* 手机端指标卡一行两列（第 5 张「今日收益」占满一行），不再一行一列 */
+@media (max-width:759px){
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .cards>.card{padding:14px 12px}
+  .cards>.card .val{font-size:20px}
+  .cards>.card .foot{font-size:11px}
+  .cards>.card:last-child:nth-child(odd){grid-column:1/-1}
+}
 </style>
 <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
@@ -145,7 +154,7 @@ footer a{color:var(--ink2)}
   <div class="card"><p class="lbl">复利年化（CAGR）</p><p class="val">25.88%</p><p class="foot">244 交易日 / 年</p></div>
   <div class="card"><p class="lbl">期末账户</p><p class="val">47.76 万</p><p class="foot">净值 4.7764×</p></div>
   <div class="card"><p class="lbl">净收益</p><p class="val">37.76 万</p><p class="foot">总收益率 +377.64%</p></div>
-  <div class="card"><p class="lbl">最大回撤</p><p class="val" style="color:var(--down)">27.39%</p><p class="foot">2024-10-08 → <br class="br-mid">2025-04-07</p></div>
+  <div class="card"><p class="lbl">最大回撤</p><p class="val" style="color:var(--down)">27.39%</p><p class="foot"><span class="nw">2024-10-08</span> → <br class="br-mid"><span class="nw">2025-04-07</span></p></div>
   <div class="card" title="按持仓 515450 红利低波50 当日收盘涨跌（1.533 → 1.539，2026-12-28）折算账户 477,640 元；每个交易日 18:00 收盘数据刷新后更新"><p class="lbl">今日收益<span class="b18">18:00 后</span></p><p class="val" style="color:var(--up)">+0.39%</p><p class="foot">+1,862 元 · 12-28 收盘</p></div>
 </div>
 
@@ -652,7 +661,7 @@ footer a{color:var(--ink2)}
 </section>
 
 <footer>
-  生成时间 2026-12-28 18:00 ｜ 由 scripts/build_b_report.py 生成，工作日 19:30 随收盘刷新自动重算 ｜
+  生成时间 2026-12-28 18:10 ｜ 由 scripts/build_b_report.py 生成，工作日 19:30 随收盘刷新自动重算 ｜
   <a href="index.html">今日页</a> · <a href="research.html">回测研究</a> · </footer>
 </div>
 <script>
