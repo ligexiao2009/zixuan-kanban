@@ -638,7 +638,7 @@
     .grid{grid-template-columns:repeat(4,1fr)}
   }
   @media(max-width:900px){
-    .wrap{padding:24px 16px 60px}
+    .wrap{padding:24px 22px 60px}
     .kpis{grid-template-columns:repeat(2,1fr)}
     .grid{grid-template-columns:repeat(2,1fr)}
     .strip{flex-wrap:wrap}
@@ -654,6 +654,7 @@
     tbody td:first-child{position:sticky;left:0;background:var(--card);z-index:1}
     tbody tr:hover td:first-child{background:var(--card-soft)}
   }
+  @media(max-width:650px){ .wrap{padding:24px 14px 48px} }
   @media(max-width:560px){
     .kpis{grid-template-columns:1fr 1fr;gap:9px}
     .kpi{padding:13px 13px 12px}
