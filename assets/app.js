@@ -120,7 +120,7 @@ const IDX = [
   {n:'创业板指',p:2465.23,d:-3.96,y:-23.04},
   {n:'科创50',p:1253.20,d:-2.60,y:-6.77},
   {n:'中证2000',p:2718.86,d:-2.39,y:-15.12},
-  {n:'恒生指数',p:24481.86,d:-1.27,y:-4.48},
+  {n:'红利低波50',p:1.533,d:0.79,y:13.47,tip:'515450 红利低波50ETF（南方）'},
   {n:'恒生科技',p:4078.23,d:-1.83,y:-26.07},
   {n:'纳斯达克',p:24579.42,d:1.09,y:5.75}
 ];
@@ -952,14 +952,70 @@ function renderShare(d) {
   }).join('')}</div>`;
 }
 
+const _stripAnim = {};   // 每张指数卡的动画状态：当前显示值 / 目标值 / rAF 句柄
+function stripPx(v){
+  const dec = Math.abs(v) < 10 ? 3 : 2;
+  return v.toLocaleString('zh-CN',{minimumFractionDigits:dec,maximumFractionDigits:dec});
+}
 function renderStrip(){
-  if (!document.getElementById('strip')) return;
-  $('#strip').innerHTML = IDX.map(i=>`
-    <div class="pill">
+  const box = document.getElementById('strip');
+  if (!box) return;
+  const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  // 首次渲染：建卡片骨架，后续只改数字，不再重建 innerHTML（否则动画和悬停都会被打断）
+  if (!box.querySelector('.pill')) {
+    box.innerHTML = IDX.map((i,k)=>`
+    <div class="pill" data-k="${k}"${i.tip ? ` title="${i.tip}"` : ''}>
       <div class="n">${i.n}</div>
-      <div class="p">${i.p.toLocaleString('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2})}</div>
+      <div class="p">${stripPx(i.p)}</div>
       <div class="c ${cls(i.d)}">${pct(i.d)}</div>
     </div>`).join('');
+    IDX.forEach((i,k)=>{ _stripAnim[k] = { p: i.p, d: i.d, tp: i.p, td: i.d, raf: 0, flashT: 0 }; });
+    return;
+  }
+
+  IDX.forEach((i,k)=>{
+    const el = box.querySelector(`.pill[data-k="${k}"]`);
+    const st = _stripAnim[k];
+    if (!el || !st) return;
+    const pEl = el.querySelector('.p'), cEl = el.querySelector('.c');
+    const tp = i.p, td = i.d;
+    if (tp === st.tp && td === st.td) {          // 目标值没变：不重排、不重放动画
+      if (!st.raf) { pEl.textContent = stripPx(tp); cEl.textContent = pct(td); cEl.className = 'c ' + cls(td); }
+      return;
+    }
+    const fromP = st.p, fromD = st.d;
+    st.tp = tp; st.td = td;
+    if (reduce) {                                // 减少动效偏好：直接落值
+      st.p = tp; st.d = td;
+      pEl.textContent = stripPx(tp); cEl.textContent = pct(td); cEl.className = 'c ' + cls(td);
+      return;
+    }
+    if (st.raf) cancelAnimationFrame(st.raf);
+
+    // 边框与数字闪一下涨/跌色
+    const dir = tp !== fromP ? (tp > fromP ? 'up' : 'dn') : (td > fromD ? 'up' : 'dn');
+    el.classList.remove('flash-up', 'flash-dn');
+    void el.offsetWidth;                         // 强制重排以重放 CSS 动画
+    el.classList.add('flash-' + dir);
+    clearTimeout(st.flashT);
+    st.flashT = setTimeout(()=>el.classList.remove('flash-up', 'flash-dn'), 950);
+
+    // 数字 0.65s 缓出过渡
+    const t0 = performance.now(), dur = 650;
+    const step = now => {
+      const t = Math.min(1, (now - t0) / dur);
+      const e = 1 - Math.pow(1 - t, 3);
+      const cp = t < 1 ? fromP + (tp - fromP) * e : tp;
+      const cd = t < 1 ? fromD + (td - fromD) * e : td;
+      st.p = cp; st.d = cd;
+      pEl.textContent = stripPx(cp);
+      cEl.textContent = pct(cd);
+      cEl.className = 'c ' + cls(cd);
+      st.raf = t < 1 ? requestAnimationFrame(step) : 0;
+    };
+    st.raf = requestAnimationFrame(step);
+  });
 }
 
 function renderGrid(){

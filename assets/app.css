@@ -144,6 +144,16 @@
   .pill .n{font-size:11px;color:var(--ink-3);white-space:nowrap;letter-spacing:.2px}
   .pill .p{font-size:14.5px;font-weight:600;font-variant-numeric:tabular-nums;margin-top:3px;letter-spacing:-.3px}
   .pill .c{font-size:11.5px;font-variant-numeric:tabular-nums;margin-top:1px;font-weight:500}
+  .pill .p,.pill .c{will-change:transform}
+  .pill.flash-up{border-color:var(--up)}
+  .pill.flash-dn{border-color:var(--dn)}
+  .pill.flash-up .p,.pill.flash-up .c{animation:pillUp .9s ease-out}
+  .pill.flash-dn .p,.pill.flash-dn .c{animation:pillDn .9s ease-out}
+  @keyframes pillUp{0%{color:var(--up);transform:translateY(3px)}55%{color:var(--up)}100%{transform:none}}
+  @keyframes pillDn{0%{color:var(--dn);transform:translateY(-3px)}55%{color:var(--dn)}100%{transform:none}}
+  @media (prefers-reduced-motion:reduce){
+    .pill.flash-up .p,.pill.flash-up .c,.pill.flash-dn .p,.pill.flash-dn .c{animation:none}
+  }
 
   /* ---------- 区块标题 ---------- */
   h2{
