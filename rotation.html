@@ -32,8 +32,15 @@ h1{font-size:24px;font-weight:600;margin:0 0 8px;letter-spacing:-.3px}
 nav{display:flex;flex-wrap:wrap;gap:16px;margin:0 0 28px;font-size:13px}
 nav a{color:var(--ink2);text-decoration:none;border-bottom:1px solid transparent}
 nav a:hover{color:var(--ink);border-bottom-color:var(--ink)}
-nav.topnav{margin:0 0 22px;padding-bottom:12px;border-bottom:1px solid var(--line2);gap:14px;align-items:center}
-nav.topnav .crumb{margin-left:auto;color:var(--ink3);font-size:12px}
+nav.topnav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 22px;padding:0 0 14px;
+  border-bottom:1px solid var(--line2);font-size:12.5px}
+nav.topnav a{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border:1px solid var(--line2);border-radius:999px;
+  background:var(--card);color:var(--ink2);text-decoration:none;line-height:1.4;white-space:nowrap;
+  transition:color .15s,border-color .15s,background .15s,transform .15s}
+nav.topnav a:hover{color:var(--ink);border-color:var(--ink3);transform:translateY(-1px)}
+nav.topnav a.alt{color:var(--ink);border-color:var(--line)}
+nav.topnav a.alt::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--kc);flex:none}
+nav.topnav .crumb{margin-left:auto;color:var(--ink3);font-size:12px;white-space:nowrap}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:36px}
 .card{background:var(--card);border-radius:12px;padding:16px 18px}
 .card .lbl{font-size:12px;color:var(--ink2);margin:0 0 6px}
@@ -112,7 +119,7 @@ tr.hi td:first-child{font-weight:600}
 .note li{margin:4px 0}
 footer{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);font-size:12px;color:var(--ink3)}
 footer a{color:var(--ink2)}
-@media(max-width:640px){.wrap{padding:24px 14px 48px}h1{font-size:20px}.card .val{font-size:21px}}
+@media(max-width:640px){nav.topnav{gap:6px}nav.topnav a{padding:5px 10px;font-size:12px}nav.topnav .crumb{flex-basis:100%;margin-left:0;padding-top:2px;white-space:normal}.wrap{padding:24px 14px 48px}h1{font-size:20px}.card .val{font-size:21px}}
 /* 手机端指标卡一行两列（第 5 张「今日收益」占满一行），不再一行一列 */
 @media (max-width:759px){
   .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -135,7 +142,8 @@ footer a{color:var(--ink2)}
 <div class="wrap">
 <nav class="topnav">
   <a href="index.html">← 首页</a><a href="research.html">← 回测研究</a>
-  <span class="crumb">当前：创业红利轮动可视化总览</span>
+  <a class="alt" href="rotation-kc.html" title="带科创板双进攻的版本：创业板 159915 + 科创板50 588080 各 50%，防守同为 515450 红利低波50">双创版：创业科创红利轮动 →</a>
+  <span class="crumb">当前：创业红利轮动</span>
 </nav>
 <header>
   <h1>创业红利轮动 · 创业板 × 红利低波50 切换</h1>
@@ -661,7 +669,7 @@ footer a{color:var(--ink2)}
 </section>
 
 <footer>
-  生成时间 2026-12-28 18:10 ｜ 由 scripts/build_b_report.py 生成，工作日 19:30 随收盘刷新自动重算 ｜
+  生成时间 2026-12-28 20:01 ｜ 由 scripts/build_b_report.py 生成，工作日 19:30 随收盘刷新自动重算 ｜
   <a href="index.html">今日页</a> · <a href="research.html">回测研究</a> · </footer>
 </div>
 <script>
