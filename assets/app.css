@@ -78,7 +78,7 @@
   .wrap{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:34px 22px 72px}
 
   /* ---------- 顶部 ---------- */
-  body.pg-index .top .brand .mark{display:none}
+  body.pg-index .top .brand .mark,body.pg-research .top .brand .mark{display:none}
   .top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap;margin-bottom:22px}
   .brand{display:flex;gap:13px;align-items:flex-start}
   .mark{
