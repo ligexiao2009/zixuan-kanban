@@ -987,7 +987,9 @@
   .yb{position:absolute;top:2px;height:8px;border-radius:2px}
   .etf-side-n{font-size:10px;color:var(--ink-3);padding:0 8px 5px}
   .yb.up{background:var(--up)} .yb.dn{background:var(--dn)}
-  .etf-side-h{font-size:10.5px;color:var(--ink-3);letter-spacing:.4px;padding:9px 8px 3px;font-weight:600}
+  .etf-grp{display:flex;flex-direction:column;gap:4px;min-width:0}
+  .etf-side-h{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:10.5px;color:var(--ink-3);letter-spacing:.4px;padding:9px 8px 3px;font-weight:600}
+  .etf-side-h .cy-badge{flex:0 0 auto;padding:1px 8px;border-radius:999px;font-size:10px;line-height:1.6;letter-spacing:0}
   .etf-b{color:var(--accent)}
   .etf-badge-on{background:var(--accent-soft);color:var(--accent);border-color:var(--accent-line)}
   .etf-badge-off{background:var(--card-soft);color:var(--ink-2)}
@@ -997,6 +999,24 @@
   .etf-mdd-btn{margin-left:6px;padding:1px 9px;font-size:11px;line-height:1.6;border:1px solid var(--ink-3);border-radius:4px;background:transparent;color:var(--ink-2);cursor:pointer;vertical-align:1px}
   .etf-mdd-btn:hover{border-color:var(--ink-2);color:var(--ink)}
   .etf-mdd-btn[data-on="1"]{border-color:#d9363e;color:#d9363e;background:rgba(217,54,62,.08)}
+  /* ── ETF 趋势策略：手机端（≤860px）数据区改成两列指标卡 ── */
+  @media(max-width:860px){
+    #bt-etf #etfSym{display:none}          /* 只有一个标的，别和标题重复占一行 */
+    #etfSide{display:flex;flex-direction:column;gap:14px;padding:12px 11px 13px;border-top:1px solid var(--line-soft)}
+    #etfSide .etf-grp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:stretch}
+    #etfSide .etf-side-h{grid-column:1/-1;padding:0 2px;font-size:11px;letter-spacing:.2px}
+    #etfSide .etf-side-n{grid-column:1/-1;padding:0 2px;font-size:10.5px;line-height:1.5}
+    #etfSide .cy-row{flex-direction:column;align-items:stretch;justify-content:center;gap:3px;padding:9px 10px 8px;min-height:54px;border-radius:10px}
+    #etfSide .cy-row i{white-space:normal;overflow:visible;text-overflow:clip;font-size:11px;line-height:1.35;letter-spacing:.1px}
+    #etfSide .cy-row b{text-align:left;font-size:14.5px;line-height:1.25;white-space:nowrap}
+    #etfSide .cy-row.is-wide{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;gap:8px;min-height:0;padding:10px 11px}
+    #etfSide .cy-row.is-wide i{white-space:nowrap}
+    .etf-mdd-btn{margin:8px 0 0;padding:5px 14px;min-height:32px;display:flex;width:fit-content;align-items:center;font-size:12px;border-radius:6px}
+  }
+  @media(max-width:340px){
+    #etfSide .cy-row{padding:8px 8px 7px}
+    #etfSide .cy-row b{font-size:13.5px}
+  }
 
   /* 数据体检角标与详情面板（顶栏 #healthTag，读 const HEALTH） */
   .health-pop{position:fixed;top:62px;right:16px;width:min(420px,92vw);max-height:62vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow-hi);padding:12px 14px;z-index:1200;font-size:12px;line-height:1.6}

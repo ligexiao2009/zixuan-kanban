@@ -5269,7 +5269,9 @@ function drawEtf(){
   var oldSvg = host.querySelector('svg');
   if (oldSvg) oldSvg.parentNode.removeChild(oldSvg);
 
-  var W = Math.max(420, host.clientWidth || 900), L = 56, R = 64;
+  /* 手机端按容器实际宽度画（不再强行 420 再缩小），左右留白收窄给曲线更多空间 */
+  var W = Math.max(280, host.clientWidth || 900), narrow = W < 520;
+  var L = narrow ? 42 : 56, R = narrow ? 46 : 64;
   var P1 = [24, 252], P2 = [304, 450], P3 = [496, 586], XB = 616;
   var s0 = etfStart(etfPeriod, D), n = D.d.length, m = n - s0, plotW = W - L - R;
   var sx = function(i){ return L + (i - s0) * plotW / Math.max(1, m - 1); };
@@ -5331,16 +5333,23 @@ function drawEtf(){
     var dk = per === 'y' ? D.d[i].slice(0, 4) : D.d[i].slice(0, 7);
     if (dk !== lastKey){ xt.push(i); lastKey = dk; }
   }
-  if (per === 'm'){
-    var every = Math.max(1, Math.ceil(xt.length / 10));
-    xt = xt.filter(function(v, q){ return q % every === 0; });
+  /* 刻度太密就抽稀：按可用像素给每个标签留够宽度，从最新一端往前取，保证最新年份/月份一定在
+     间距按平均每个刻度多少像素算，不用相邻两刻度的距离（区间起点落在月中时第一个「月」只有几天） */
+  if (xt.length > 1){
+    var gapPx = plotW / (xt.length - 1);
+    var needPx = per === 'y' ? 34 : 48;
+    var stepX = Math.max(1, Math.ceil(needPx / gapPx));
+    xt = xt.filter(function(v, q){ return (xt.length - 1 - q) % stepX === 0; });
+    /* 区间从月中/年中开始的话，第一个刻度会紧贴下一个（例如 5 年期的 2021 与 2022），去掉它更整洁 */
+    var closeX = needPx * 0.7;
+    while (xt.length > 1 && Math.abs(sx(xt[1]) - sx(xt[0])) < closeX) xt.shift();
   }
 
   /* ---- 面板 1：价格 ---- */
   s += txt(L, 15, D.isCh
     ? '价格 · MA' + D.n + ' ×' + (1 + D.band).toFixed(2) + ' 买 · 纯吊灯卖 · 持仓期底色'
     : '价格 · MA' + D.n + ' ±' + Math.round(D.band * 100) + '% 带 · 持仓期底色', k.ink3, 11);
-  var st1 = etfNice(hi - lo, 5);
+  var st1 = etfNice(hi - lo, narrow ? 4 : 5);
   for (var v = Math.ceil(lo / st1) * st1; v <= hi; v += st1){
     var yv = sy(v);
     s += line(L, yv, W - R, yv, k.grid);
@@ -5408,18 +5417,20 @@ function drawEtf(){
   s += txt(W - R + 8, sy(D.c[n - 1]) + 3.5, D.c[n - 1].toFixed(3), k.ink, 10.5, 'start', 600);
 
   /* ---- 面板 2：净值 ---- */
-  s += txt(L, P2[0] - 10, '净值 · 对数轴 · 起点＝1', k.ink3, 11);
-  var lx = 228;
-  s += '<line x1="' + lx + '" y1="' + (P2[0] - 14) + '" x2="' + (lx + 20) + '" y2="' + (P2[0] - 14) + '" stroke="' + acc + '" stroke-width="1.8"/>' +
-       txt(lx + 25, P2[0] - 10, 'MA' + D.n, k.ink2, 10.5);
-  lx += 74;
-  if (O){
-    s += '<line x1="' + lx + '" y1="' + (P2[0] - 14) + '" x2="' + (lx + 20) + '" y2="' + (P2[0] - 14) + '" stroke="' + acc2 + '" stroke-width="1.5"/>' +
-         txt(lx + 25, P2[0] - 10, 'MA' + D.othN, k.ink2, 10.5);
-    lx += 74;
+  /* 宽屏标题与图例同一行；窄屏标题单独一行、图例从左边起排，避免图例被右边界截断 */
+  var lgTitleY = narrow ? P2[0] - 24 : P2[0] - 10;
+  var lgTextY = narrow ? P2[0] - 8 : P2[0] - 10;
+  var lgLineY = lgTextY - 3.5;
+  s += txt(L, lgTitleY, '净值 · 对数轴 · 起点＝1', k.ink3, 11);
+  var lx = narrow ? L : 228;
+  function lg2(color, text, width, dash){
+    s += '<line x1="' + lx + '" y1="' + lgLineY + '" x2="' + (lx + 20) + '" y2="' + lgLineY + '" stroke="' + color + '" stroke-width="' + width + '"' + (dash ? ' stroke-dasharray="' + dash + '"' : '') + '/>' +
+         txt(lx + 25, lgTextY, text, k.ink2, 10.5);
+    lx += narrow ? (25 + text.length * 10.5 + 12) : 74;
   }
-  s += '<line x1="' + lx + '" y1="' + (P2[0] - 14) + '" x2="' + (lx + 20) + '" y2="' + (P2[0] - 14) + '" stroke="' + k.ink3 + '" stroke-width="1.3" stroke-dasharray="4 3"/>' +
-       txt(lx + 25, P2[0] - 10, '买入持有', k.ink2, 10.5);
+  lg2(acc, 'MA' + D.n, 1.8, '');
+  if (O) lg2(acc2, 'MA' + D.othN, 1.5, '');
+  lg2(k.ink3, '买入持有', 1.3, '4 3');
   [0.1, 0.2, 0.3, 0.5, 0.7, 1, 1.5, 2, 3, 4, 6, 8, 12, 16, 24, 32, 48, 64].forEach(function(v){
     var lg = Math.log(v) / Math.LN10;
     if (lg < lg0 || lg > lg1) return;
@@ -5474,9 +5485,13 @@ function drawEtf(){
   host.appendChild(svg);
   var cross = svg.querySelector('#etfCross'), dot = svg.querySelector('#etfDot'), tip = document.getElementById('etfTip');
 
-  svg.addEventListener('mousemove', function(ev){
+  var hideTipTimer = 0;
+  function hideEtfTip(){
+    tip.style.opacity = 0; cross.setAttribute('opacity', '0'); dot.setAttribute('opacity', '0');
+  }
+  function showEtfTip(cx, cy){
     var rc = svg.getBoundingClientRect(), sc = W / rc.width;
-    var x = (ev.clientX - rc.left) * sc, py = (ev.clientY - rc.top);
+    var x = (cx - rc.left) * sc, py = cy - rc.top;
     var q = s0 + Math.round((x - L) / plotW * (m - 1));
     q = Math.max(s0, Math.min(n - 1, q));
     cross.setAttribute('x1', sx(q)); cross.setAttribute('x2', sx(q)); cross.setAttribute('opacity', '.75');
@@ -5501,10 +5516,21 @@ function drawEtf(){
     if (left + tw > rc.width) left = Math.max(0, rc.width - tw - 4);
     tip.style.left = left.toFixed(0) + 'px';
     tip.style.top = Math.max(6, Math.min(py - 30, rc.height * (XB + 14) / W - th - 6)).toFixed(0) + 'px';
-  });
-  svg.addEventListener('mouseleave', function(){
-    tip.style.opacity = 0; cross.setAttribute('opacity', '0'); dot.setAttribute('opacity', '0');
-  });
+  }
+  svg.addEventListener('mousemove', function(ev){ showEtfTip(ev.clientX, ev.clientY); });
+  svg.addEventListener('mouseleave', hideEtfTip);
+  /* 手机没有 hover：手指点按或滑动也能出十字线和浮层，松手后停留两秒再收起；不拦截页面滚动 */
+  function touchEtf(ev){
+    if (!ev.touches || !ev.touches.length) return;
+    clearTimeout(hideTipTimer);
+    showEtfTip(ev.touches[0].clientX, ev.touches[0].clientY);
+  }
+  svg.addEventListener('touchstart', touchEtf, { passive: true });
+  svg.addEventListener('touchmove', touchEtf, { passive: true });
+  svg.addEventListener('touchend', function(){
+    clearTimeout(hideTipTimer);
+    hideTipTimer = setTimeout(hideEtfTip, 2400);
+  }, { passive: true });
   renderEtfCap(s0);
 }
 
@@ -5515,7 +5541,7 @@ function renderEtfCap(s0){
   var h = '横轴 <b>' + D.d[s0 || 0] + ' → ' + D.d[n - 1] + '</b>（' + (n - (s0 || 0)) + ' 个交易日）。';
   h += full ? '净值从 ' + D.d[0].slice(0, 7) + ' 起算；回撤相对各自历史高点。' : '所选区间内净值重新从 1 起算、回撤只看区间内高点，和右侧「全区间」数字不是一回事。';
   h += '<br><b>最大回撤 ' + g.depth.toFixed(1) + '%</b>：' + g.peak.slice(0, 7) + ' 净值高点 → ' + g.trough.slice(0, 7) + ' 谷底' +
-       (g.recover ? '，' + g.recover.slice(0, 7) + ' 才回本' : '') + '。鼠标放上去看每一天的价格、三条线和净值。' +
+       (g.recover ? '，' + g.recover.slice(0, 7) + ' 才回本' : '') + '。在图上移动或点按，可看每一天的价格、三条线和净值。' +
        ' <button class="etf-mdd-btn" id="etfMddBtn" data-on="' + (etfMddMark ? 1 : 0) + '">' +
        (etfMddMark ? '取消图上标注' : '在图上标出') + '</button>';
   el.innerHTML = h;
@@ -5527,19 +5553,22 @@ function renderEtfSide(){
   var el = document.getElementById('etfSide'), D = etfView();
   if (!el || !D) return;
   var w = D.now, S = D.s, B = D.b, T = D.tstat;
-  function row(a, b, cls){ return '<div class="cy-row"><i>' + a + '</i><b class="' + (cls || '') + '">' + b + '</b></div>'; }
+  function row(a, b, cls, wide){ return '<div class="cy-row' + (wide ? ' is-wide' : '') + '"><i>' + a + '</i><b class="' + (cls || '') + '">' + b + '</b></div>'; }
   function pct(v){ return (v > 0 ? '+' : '') + v.toFixed(1) + '%'; }
-  var h = '<div class="etf-side-h">当前 · ' + w.d.slice(5) + ' 收盘 · MA' + D.n + '</div>';
-  h += '<div class="cy-badge ' + (w.hold ? 'etf-badge-on' : 'etf-badge-off') + '">' + (w.hold ? '持仓中' : '空仓') + '</div>';
+  /* 分成「当前」「回测」两组：桌面端是一列，手机端每组各自排两列数据卡，组标题和空仓徽标单独一行 */
+  var h = '<div class="etf-grp">';
+  h += '<div class="etf-side-h"><span>当前 · ' + w.d.slice(5) + ' 收盘 · MA' + D.n + '</span>' +
+       '<span class="cy-badge ' + (w.hold ? 'etf-badge-on' : 'etf-badge-off') + '">' + (w.hold ? '持仓中' : '空仓') + '</span></div>';
   h += row('现价', w.c.toFixed(3));
   h += row('买入线', w.buy.toFixed(3), 'etf-b');
-  h += row('　还差', pct(w.need), 'etf-b');
+  h += row('还差', pct(w.need), 'etf-b');
   h += row('破位线', w.brk.toFixed(3));
   h += row('MA' + D.n + ' 日均（5 日）', (w.slope5 > 0 ? '+' : '') + w.slope5.toFixed(2) + '%');
   h += row('年线偏离', pct(w.dev));
   if (w.last) h += row('上一笔', w.last[3] != null
     ? w.last[1].toFixed(3) + ' → ' + w.last[3].toFixed(3)
-    : w.last[1].toFixed(3) + ' → 持仓中');
+    : w.last[1].toFixed(3) + ' → 持仓中', '', true);
+  h += '</div><div class="etf-grp">';
   h += '<div class="etf-side-h">回测 · ' + D.d[0].slice(0, 4) + ' 起全区间</div><div class="etf-side-n">斜杠前后＝策略 / 买入持有</div>';
   h += row('年化', S.cagr.toFixed(1) + '% / ' + B.cagr.toFixed(1) + '%');
   h += row('最大回撤', S.mdd.toFixed(1) + '% / ' + B.mdd.toFixed(1) + '%');
@@ -5547,7 +5576,8 @@ function renderEtfSide(){
   h += row('累计', S.final.toFixed(2) + '× / ' + B.final.toFixed(2) + '×');
   h += row('交易 / 胜率', T.n + ' 笔 / ' + T.win + '%');
   h += row('均笔 / 最差', pct(T.avg) + ' / ' + pct(T.worst));
-  h += row('平均仓位', S.expo.toFixed(0) + '%');
+  h += row('平均仓位', S.expo.toFixed(0) + '%', '', true);
+  h += '</div>';
   el.innerHTML = h;
 }
 
