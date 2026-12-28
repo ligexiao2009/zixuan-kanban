@@ -5735,37 +5735,6 @@ document.querySelectorAll('#btTabs button').forEach(function(b){
 });
 if (document.getElementById('btTabs')) btShow(btTab, false);   // 初始套用 URL / localStorage 记住的板块
 
-/* ── 吸顶目录：点击平滑跳转 + 滚动高亮 ── */
-(function(){
-  var nav = document.getElementById('snav');
-  if (!nav) return;
-  var links = [].slice.call(nav.querySelectorAll('a[href^="#"]'));
-  var secs = links.map(function(a){ return document.getElementById(a.getAttribute('href').slice(1)); });
-  function spy(){
-    var y = window.scrollY + 100, cur = 0;
-    for (var i = 0; i < secs.length; i++){
-      if (secs[i] && secs[i].offsetTop <= y) cur = i;
-    }
-    links.forEach(function(a, i){ a.classList.toggle('on', i === cur); });
-  }
-  window.addEventListener('scroll', spy, { passive: true });
-  window.addEventListener('resize', spy);
-  links.forEach(function(a){
-    a.onclick = function(e){
-      var href = a.getAttribute('href') || '';
-      if (href.charAt(0) !== '#') return;    // 跨页链接（index / research）交给浏览器
-      e.preventDefault();
-      var el = document.getElementById(href.slice(1));
-      if (el) window.scrollTo({ top: Math.max(0, el.offsetTop - 58), behavior: 'smooth' });
-    };
-  });
-  var more = nav.querySelector('.nav-more');
-  if (more) document.addEventListener('click', function(e){
-    if (!more.contains(e.target)) more.open = false;
-  });
-  spy();
-})();
-
    // refresh_data.py 每次成功写盘后等长更新
 function renderFreshStamp(){
   var el = document.getElementById('freshStamp');

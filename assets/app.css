@@ -78,6 +78,7 @@
   .wrap{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:34px 22px 72px}
 
   /* ---------- 顶部 ---------- */
+  body.pg-index .top .brand .mark{display:none}
   .top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap;margin-bottom:22px}
   .brand{display:flex;gap:13px;align-items:flex-start}
   .mark{
@@ -491,7 +492,7 @@
   .bhead{
     font-size:11.5px;color:var(--ink-2);letter-spacing:.2px;
     background:var(--card-soft);border-bottom:1px solid var(--line);
-    position:sticky;top:46px;z-index:25;
+    position:sticky;top:var(--ptoc-h, 46px);z-index:25;
     border-radius:var(--r) var(--r) 0 0;
   }
   .bhead div:nth-child(n+2){text-align:right}
@@ -662,7 +663,7 @@
     .gcard .gv{font-size:18px}
     .mark{display:none}
     .pill{flex:1 1 30%}
-    .bhead{top:52px}    .bt-legend{margin:-4px 0 14px;gap:8px}
+    .bhead{top:var(--ptoc-h, 46px)}    .bt-legend{margin:-4px 0 14px;gap:8px}
     .bt-legend .ramp{width:96px}
   }
 
@@ -777,50 +778,6 @@
   .nav-row:last-child{border-bottom:none}
   .nav-row i{font-style:normal;color:var(--ink-3);white-space:nowrap}
   .nav-row b{font-weight:600;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
-
-  /* 吸顶目录导航：统一「胶囊」风格（与轮动总览页一致，2026-12-28） */
-  #snav{position:sticky;top:0;z-index:60;display:flex;flex-wrap:wrap;align-items:center;gap:8px;
-    margin:-6px 0 16px;padding:8px 2px 12px;border-radius:0;
-    border-bottom:1px solid var(--line-soft);
-    background:color-mix(in srgb, var(--bg) 88%, transparent);
-    backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-  #snav a{display:inline-flex;align-items:center;min-height:30px;padding:5px 12px;
-    border:1px solid var(--line-soft);border-radius:999px;
-    background:var(--card);color:var(--ink-2);font-size:12.5px;font-weight:400;line-height:1.4;
-    text-decoration:none;white-space:nowrap;
-    transition:color .15s,border-color .15s,background .15s,transform .15s}
-  #snav a:hover{color:var(--ink);border-color:var(--ink-3);background:var(--card);transform:translateY(-1px)}
-  #snav a.on{color:var(--bg);background:var(--ink);border-color:var(--ink);font-weight:600;box-shadow:none}
-  #snav a.on:hover{transform:none}
-  #snav .nav-sep{display:none}
-  #snav a.ext{color:var(--ink-2)}
-  #snav a.ext::after{content:'→';font-size:11px;margin-left:2px;opacity:.55}
-  #snav a.ext:hover{color:var(--ink)}
-  /* 「更多」下拉：details 原生开合，不依赖脚本 */
-  #snav .nav-more{position:relative;margin-left:auto;flex:0 0 auto}
-  #snav .nav-more summary{display:inline-flex;align-items:center;gap:4px;min-height:30px;padding:5px 12px;
-    border:1px solid var(--line-soft);border-radius:999px;background:var(--card);
-    font-size:12.5px;font-weight:400;color:var(--ink-2);line-height:1.4;
-    cursor:pointer;list-style:none;user-select:none;white-space:nowrap;
-    transition:color .15s,border-color .15s,background .15s,transform .15s}
-  #snav .nav-more summary::-webkit-details-marker{display:none}
-  #snav .nav-more summary:hover,#snav .nav-more[open] summary{color:var(--ink);border-color:var(--ink-3)}
-  #snav .nav-more summary .caret{font-size:9px;opacity:.7;transition:transform .15s}
-  #snav .nav-more[open] summary .caret{transform:rotate(180deg)}
-  #snav .more-menu{position:absolute;right:0;top:calc(100% + 8px);min-width:176px;padding:6px;
-    background:var(--card);border:1px solid var(--line);border-radius:12px;
-    box-shadow:0 8px 28px rgba(0,0,0,.12);display:flex;flex-direction:column;gap:2px;z-index:80}
-  #snav .more-menu a{min-height:36px;padding:0 11px;font-size:12.5px;color:var(--ink-2);border:0;border-radius:8px;background:transparent}
-  #snav .more-menu a:hover{color:var(--ink);background:var(--bg);transform:none}
-  #snav .more-menu a.on{color:var(--ink);background:var(--bg);font-weight:600}
-  #snav .more-menu a.ext::after{content:none}
-  @media(max-width:560px){ #snav{gap:6px} #snav a,#snav .nav-more summary{min-height:34px;padding:5px 11px}
-    #snav .nav-more{margin-left:0} }
-  @media(max-width:360px){ #snav a,#snav .nav-more summary{padding:5px 9px;font-size:11.5px} }
-
-  /* 回测研究页：导航项较多，窄屏改单行横滑（无下拉菜单，不会被 overflow 裁剪） */
-  body.pg-research #snav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-  body.pg-research #snav::-webkit-scrollbar{display:none}
 
   /* ---------- 大盘分钟量能 ---------- */
   .volbox{padding:15px 17px 12px}

@@ -32,15 +32,6 @@ h1{font-size:24px;font-weight:600;margin:0 0 8px;letter-spacing:-.3px}
 nav{display:flex;flex-wrap:wrap;gap:16px;margin:0 0 28px;font-size:13px}
 nav a{color:var(--ink2);text-decoration:none;border-bottom:1px solid transparent}
 nav a:hover{color:var(--ink);border-bottom-color:var(--ink)}
-nav.topnav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 22px;padding:0 0 14px;
-  border-bottom:1px solid var(--line2);font-size:12.5px}
-nav.topnav a{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border:1px solid var(--line2);border-radius:999px;
-  background:var(--card);color:var(--ink2);text-decoration:none;line-height:1.4;white-space:nowrap;
-  transition:color .15s,border-color .15s,background .15s,transform .15s}
-nav.topnav a:hover{color:var(--ink);border-color:var(--ink3);transform:translateY(-1px)}
-nav.topnav a.alt{color:var(--ink);border-color:var(--line)}
-nav.topnav a.alt::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--kc);flex:none}
-nav.topnav .crumb{margin-left:auto;color:var(--ink3);font-size:12px;white-space:nowrap}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:36px}
 .card{background:var(--card);border-radius:12px;padding:16px 18px}
 .card .lbl{font-size:12px;color:var(--ink2);margin:0 0 6px}
@@ -56,7 +47,7 @@ nav.topnav .crumb{margin-left:auto;color:var(--ink3);font-size:12px;white-space:
 .br-mid{display:none}
 @media (min-width:760px) and (max-width:930px){.br-mid{display:inline}}
 .nw{white-space:nowrap}
-section{margin:0 0 40px;scroll-margin-top:20px}
+section{margin:0 0 40px;scroll-margin-top:58px}
 h2{font-size:17px;font-weight:600;margin:0 0 6px}
 .desc{color:var(--ink2);font-size:13px;margin:0 0 16px}
 .figure{background:var(--card);border:1px solid var(--line2);border-radius:12px;padding:14px 16px 10px;overflow:hidden}
@@ -119,7 +110,7 @@ tr.hi td:first-child{font-weight:600}
 .note li{margin:4px 0}
 footer{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);font-size:12px;color:var(--ink3)}
 footer a{color:var(--ink2)}
-@media(max-width:640px){nav.topnav{gap:6px}nav.topnav a{padding:5px 10px;font-size:12px}nav.topnav .crumb{flex-basis:100%;margin-left:0;padding-top:2px;white-space:normal}.wrap{padding:24px 14px 48px}h1{font-size:20px}.card .val{font-size:21px}}
+@media(max-width:640px){.wrap{padding:24px 14px 48px}h1{font-size:20px}.card .val{font-size:21px}}
 /* 手机端指标卡一行两列（第 5 张「今日收益」占满一行），不再一行一列 */
 @media (max-width:759px){
   .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -129,6 +120,7 @@ footer a{color:var(--ink2)}
   .cards>.card:last-child:nth-child(odd){grid-column:1/-1}
 }
 </style>
+<link rel="stylesheet" href="assets/sidenav.css">
 <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
@@ -138,13 +130,33 @@ footer a{color:var(--ink2)}
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="manifest" href="manifest.json">
 </head>
-<body>
-<div class="wrap">
-<nav class="topnav">
-  <a href="index.html">← 首页</a><a href="research.html">← 回测研究</a>
-  <a class="alt" href="rotation-kc.html" title="带科创板双进攻的版本：创业板 159915 + 科创板50 588080 各 50%，防守同为 515450 红利低波50">双创版：创业科创红利轮动 →</a>
-  <span class="crumb">当前：创业红利轮动</span>
+<body class="has-sb">
+<nav id="snav" aria-label="站内导航">
+  <div class="sb-head">
+    <a class="sb-brand" href="index.html" title="自选监控台 · 回到今日监控"><span class="sb-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16.5l5.2-6.2 4.1 3.1L21 4.5"/><path d="M3 21h18"/></svg></span><span class="sb-brandtxt">自选监控台</span></a>
+    <button class="sb-close" id="sbClose" type="button" aria-label="关闭菜单">×</button>
+  </div>
+  <div class="sb-scroll">
+    <div class="sb-grp">监控</div>
+    <a class="sb-item" href="index.html" title="今日监控 · 指数、量能、份额、分组与提醒"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="5" height="5" rx="1"/><rect x="9" y="2" width="5" height="3" rx="1"/><rect x="2" y="9" width="5" height="5" rx="1"/><rect x="9" y="7" width="5" height="7" rx="1"/></svg><span>今日监控</span></a>
+    <div class="sb-grp">策略</div>
+    <a class="sb-item on" href="rotation.html" title="单腿版：只买创业板 159915，防守用 515450 红利低波50" aria-current="page"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 11l3.6-4.2 2.8 2.1 4.6-5.4"/><path d="M10.5 3.5h2.8v2.8"/></svg><span>创业红利轮动</span></a>
+    <a class="sb-item" href="rotation-kc.html" title="双创版：创业板 159915 + 科创板50 588080 各 50%，防守同为 515450 红利低波50"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2l6 3-6 3-6-3z"/><path d="M2 8l6 3 6-3"/></svg><span>创业科创轮动</span></a>
+    <div class="sb-grp">研究</div>
+    <a class="sb-item" href="research.html" title="回测中心与全部标的"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="4.3"/><path d="M10.3 10.3l3.2 3.2"/></svg><span>回测中心</span></a>
+  </div>
+  <div class="sb-foot">
+    <span class="sb-stat"><i></i><span>盘后数据</span></span>
+    <button class="sb-collapse" id="sbCollapse" type="button" title="收起侧栏" aria-label="收起侧栏" aria-pressed="false"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5L5.5 8 10 12.5"/></svg></button>
+  </div>
 </nav>
+<div id="sbMask" aria-hidden="true"></div>
+<header id="sbtop">
+  <button id="sbBurger" type="button" aria-label="打开菜单" aria-expanded="false"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></button>
+  <a class="sbtop-brand" href="index.html">自选监控台</a>
+  <span class="sbtop-cur">创业红利轮动</span>
+</header>
+<div class="wrap">
 <header>
   <h1>创业红利轮动 · 创业板 × 红利低波50 切换</h1>
   <p class="sub">159915 创业板 ETF（进攻） × 515450 红利低波50 ETF（防守）｜历史回测可视化总览</p>
@@ -153,10 +165,10 @@ footer a{color:var(--ink2)}
     <span>30 段持仓 · 29 次切换</span><span>本金 10 万</span><span>信号日收盘成交口径</span>
   </div>
 </header>
-<nav>
+<div class="ptoc" id="ptoc">
   <a href="#logic">① 切换逻辑</a><a href="#etf">② 波段与买卖点</a>
   <a href="#curve">③ 账户曲线</a><a href="#yearly">④ 逐年收益</a><a href="#compare">⑤ 方案对照</a><a href="#detail">⑥ 交易明细</a>
-</nav>
+</div>
 
 <div class="cards">
   <div class="card"><p class="lbl">复利年化（CAGR）</p><p class="val">25.88%</p><p class="foot">244 交易日 / 年</p></div>
@@ -669,7 +681,7 @@ footer a{color:var(--ink2)}
 </section>
 
 <footer>
-  生成时间 2026-12-28 20:01 ｜ 由 scripts/build_b_report.py 生成，工作日 19:30 随收盘刷新自动重算 ｜
+  生成时间 2026-12-28 20:28 ｜ 由 scripts/build_b_report.py 生成，工作日 19:30 随收盘刷新自动重算 ｜
   <a href="index.html">今日页</a> · <a href="research.html">回测研究</a> · </footer>
 </div>
 <script>
@@ -949,5 +961,6 @@ sws.forEach(function(el){
   setCmp('ch');   // 默认高亮新策略
 })();
 </script>
+<script src="assets/sidenav.js"></script>
 </body>
 </html>
