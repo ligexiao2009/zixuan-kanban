@@ -3854,11 +3854,14 @@ function renderBtStamp(){
   var mods = BT_MODS.map(function(m){
     var d = dates[m.t];
     var lag = !d || (base && d < base);
+    // 与最新日期一致的模块只写名字（日期上面「数据截至」已经写了），落后/缺失的才把日期标出来
+    var same = d && base && d === base;
     return '<span class="m' + (lag ? ' lag' : '') + '" title="' + m.nm + ' 数据末端：' +
-      (d || '无') + (lag ? '（落后于 ' + base + '）' : '') + '">' + m.nm + ' ' +
-      (d ? d.slice(5) : '—') + '</span>';
+      (d || '无') + (lag ? '（落后于 ' + base + '）' : '') + '">' + m.nm +
+      (same ? '' : ' ' + (d ? d.slice(5) : '—')) + '</span>';
   }).join('');
-  el.innerHTML = '<span class="hd">数据截至 <b>' + base + '</b> 收盘 · 刷新于 <b>' + fresh + '</b></span>' +
+  el.innerHTML = '<span class="hd"><span class="hd1">数据截至 <b>' + base + '</b> 收盘</span>' +
+    '<span class="hd2">刷新于 <b>' + fresh + '</b></span></span>' +
     '<span class="mods">' + mods + '</span>' +
     '<span class="st ' + cls + '">' + txt + '</span>';
   el.title = '各模块末端的交易日如上；标黄表示该模块落后于最新模块。' +
@@ -5621,10 +5624,15 @@ function renderEtfTables(){
 
   var o = D.oos, info = document.getElementById('etfinfo');
   var isIdx = D.kind === '指数';
-  if (info) info.textContent = (D.isCh
-    ? 'MA' + D.n + ' ×' + (1 + D.band).toFixed(2) + ' 买 · 仅 ' + D.k_atr + '×ATR20 吊灯卖（无破位线）'
-    : 'MA' + D.n + ' ±' + Math.round(D.band * 100) + '% 带进出 · ' + D.k_atr + '×ATR20 吊灯止损') + ' · ' +
-    D.d[0].slice(0, 4) + ' 年起 ' + D.d.length + ' 个交易日 · ' + (isIdx ? '指数不可直接买卖，仅作规则检验' : 'ETF 买卖规则') + '，不构成投资建议';
+  /* 三段各包一层 inline-block：换行只发生在段与段之间，不会把「·」甩到行首 */
+  if (info){
+    var sl1 = D.isCh
+      ? 'MA' + D.n + ' ×' + (1 + D.band).toFixed(2) + ' 买 · 仅 ' + D.k_atr + '×ATR20 吊灯卖（无破位线）'
+      : 'MA' + D.n + ' ±' + Math.round(D.band * 100) + '% 带进出 · ' + D.k_atr + '×ATR20 吊灯止损';
+    var sl2 = D.d[0].slice(0, 4) + ' 年起 ' + D.d.length + ' 个交易日';
+    var sl3 = (D.kind === '指数' ? '指数不可直接买卖，仅作规则检验' : 'ETF 买卖规则') + '，不构成投资建议';
+    info.innerHTML = '<span class="sl">' + sl1 + '</span> <span class="sl">' + sl2 + '</span> <span class="sl">' + sl3 + '</span>';
+  }
   var tt = document.getElementById('etfTitle');
   if (tt) tt.textContent = D.name + ' · MA' + D.n;
   var p0 = document.getElementById('etfP0');
@@ -5716,7 +5724,8 @@ function renderEtfTables(){
 
   /* 标的说明 */
   var ne = document.getElementById('etfNotes');
-  if (ne) ne.innerHTML = (D.notes || []).map(function(x){ return '· ' + x; }).join('<br>');
+  /* 每条自成一段（悬挂缩进），换行后文字和首行对齐，不再顶到「·」下面 */
+  if (ne) ne.innerHTML = (D.notes || []).map(function(x){ return '<span class="etf-nl">' + x + '</span>'; }).join('');
 
   /* 只对 159915 成立的经验条目 */
   document.querySelectorAll('#bt-etf [data-only]').forEach(function(el){

@@ -742,6 +742,8 @@
     color:var(--ink-3);margin:0 0 12px;padding:7px 11px;border:1px solid var(--line-soft);
     border-radius:9px;background:var(--card-soft)}
   .bt-stamp .hd b{font-weight:600;color:var(--ink-2);font-variant-numeric:tabular-nums}
+  .bt-stamp .hd .hd2{margin-left:5px}
+  .bt-stamp .hd .hd2::before{content:"· "}
   .bt-stamp .mods{display:flex;gap:5px;flex-wrap:wrap}
   .bt-stamp .m{padding:0 6px;border-radius:5px;border:1px solid var(--line-soft);
     background:var(--card);font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -977,9 +979,14 @@
   #etfRule button:disabled{opacity:.4;cursor:not-allowed}
   #etfNotes{margin:8px 0 0;font-size:11.5px;line-height:1.8}
   #etfNotes:empty{display:none}
+  #etfNotes .etf-nl{display:block;position:relative;padding-left:11px}
+  #etfNotes .etf-nl::before{content:"·";position:absolute;left:2px;top:0;color:var(--ink-3)}
+  #etfNotes .etf-nl + .etf-nl{margin-top:3px}
   #etfSym{margin-left:6px}
   #bt-etf h2 > #etfTitle{white-space:nowrap}
   .etf-subline{font-size:11.5px;color:var(--ink-3);margin:2px 0 0;line-height:1.6}
+  .etf-subline .sl{display:inline-block}
+  .etf-subline .sl:not(:last-child)::after{content:" ·"}
   .ybcell{display:inline-flex;align-items:center;gap:8px}
   .ybcell b{font-weight:600;min-width:52px;text-align:right}
   .ybwrap{position:relative;display:block;width:72px;height:12px;flex:0 0 auto}
@@ -1016,6 +1023,28 @@
   @media(max-width:340px){
     #etfSide .cy-row{padding:8px 8px 7px}
     #etfSide .cy-row b{font-size:13.5px}
+  }
+  /* ── 回测中心 · 手机端顶部区块重新排版（≤560px） ── */
+  @media(max-width:560px){
+    /* 区块标题：标题独占一行，长说明另起一行与标题左对齐，别再被挤成「回测中 / 心」 */
+    h2#sec-bt{flex-wrap:wrap;row-gap:3px;align-items:flex-start}
+    h2#sec-bt > .cnt{flex:1 1 100%;margin-left:12px;line-height:1.55;padding-right:2px;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere}
+    /* tab 三等分铺满一行，右端不再剩一截空 */
+    .bt-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:0 0 12px}
+    .bt-tabs button{padding:7px 4px;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    /* 数据新鲜度卡：左两行（截至 / 刷新）+ 右侧状态徽标，模块日期另起一行铺满 */
+    .bt-stamp{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"hd st" "mods mods";
+      align-items:center;gap:7px 8px;padding:9px 11px;margin-bottom:10px}
+    .bt-stamp .hd{grid-area:hd;display:flex;flex-direction:column;min-width:0;line-height:1.55}
+    .bt-stamp .hd .hd2{display:block;margin-left:0}
+    .bt-stamp .hd .hd2::before{content:none}
+    .bt-stamp .mods{grid-area:mods}
+    .bt-stamp .st{grid-area:st;margin-left:0;align-self:center}
+    /* ETF 面板：规则 / 区间两组按钮都与标题左缘对齐（#etfRule 原先带着 6px 左外边距） */
+    #bt-etf #etfRule{margin-left:0}
+    .etf-subline{margin-top:4px}
+    #etfNotes{padding:10px 12px;line-height:1.7}
+    #etfNotes .etf-nl + .etf-nl{margin-top:5px}
   }
 
   /* 数据体检角标与详情面板（顶栏 #healthTag，读 const HEALTH） */
