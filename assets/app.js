@@ -121,8 +121,8 @@ const IDX = [
   {n:'科创50',p:1253.20,d:-2.60,y:-6.77},
   {n:'中证2000',p:2718.86,d:-2.39,y:-15.12},
   {n:'红利低波50',p:1.533,d:0.79,y:13.47,tip:'515450 红利低波50ETF（南方）'},
-  {n:'恒生科技',p:4078.23,d:-1.83,y:-26.07},
-  {n:'纳斯达克',p:24579.42,d:1.09,y:5.75}
+  {n:'恒生科技',p:4078.23,d:-1.83,y:-26.07,ov:1},
+  {n:'纳斯达克',p:24579.42,d:1.09,y:5.75,ov:1}
 ];
 
 const GROUPS = ['长期底仓','长期观察','长期回避','AI算力链','资源周期','消费医药','红利与债','港股互联网','其他ETF','其他个股'];
@@ -322,12 +322,13 @@ const trHit = (x, k) => {
 function renderKpis(){
   if (!document.getElementById('kpis')) return;   // 研究页没有这组容器
   const up = DATA.filter(x=>x.d>0).length, dn = DATA.filter(x=>x.d<0).length;
+  const flat = DATA.length - up - dn;          // 平盘（含无涨跌数据的）不再从分母里消失
   const a = avg(DATA,'d');
   const sorted = [...DATA].sort((x,y)=>y.d-x.d);
   const best = sorted[0], worst = sorted[sorted.length-1];
   $('#kpis').innerHTML = `
     <div class="kpi"><div class="l">跟踪标的</div><div class="v">${DATA.length}</div><div class="m">覆盖 ${GROUPS.length} 个分组</div></div>
-    <div class="kpi"><div class="l">今日涨跌</div><div class="v"><span class="up">${up}</span> <span style="color:var(--ink-3);font-size:16px">/</span> <span class="dn">${dn}</span></div><div class="m">下跌占比 ${(dn/DATA.length*100).toFixed(0)}%</div></div>
+    <div class="kpi"><div class="l">今日涨跌</div><div class="v"><span class="up">${up}</span> <span style="color:var(--ink-3);font-size:16px">/</span> ${flat?`<span class="flat" style="font-size:20px">${flat}平</span> <span style="color:var(--ink-3);font-size:16px">/</span> `:''}<span class="dn">${dn}</span></div><div class="m">下跌占比 ${(dn/DATA.length*100).toFixed(0)}%${flat?` · 平盘 ${flat} 只`:''}</div></div>
     <div class="kpi"><div class="l">平均涨跌</div><div class="v ${cls(a)}">${pct(a)}</div><div class="m">中位数 ${pct(median(DATA.map(x=>x.d)))}</div></div>
     <div class="kpi"><div class="l">最强 / 最弱</div><div class="v" style="font-size:15px;line-height:1.4"><span class="up">${best.n} ${pct(best.d)}</span><br><span class="dn">${worst.n} ${pct(worst.d)}</span></div></div>`;
 }
@@ -957,6 +958,17 @@ function stripPx(v){
   const dec = Math.abs(v) < 10 ? 3 : 2;
   return v.toLocaleString('zh-CN',{minimumFractionDigits:dec,maximumFractionDigits:dec});
 }
+/* 海外指数角标：行情日期不是北京时间今天 → 标「上交易日」；当日盘中（t 为今天）不标。
+   静态页没有实时 t 时退回显示「上交易日」——快照本来就不是今天盘中。 */
+function stripLag(i){
+  const dg = i.t ? String(i.t).replace(/\D/g,'') : '';
+  if (dg.length >= 8) {
+    const bj = new Date(Date.now() + 8*3600*1000).toISOString().slice(0,10).replace(/-/g,'');
+    if (dg.slice(0,8) === bj) return {txt:'', md:''};
+    return {txt:'上交易日', md:dg.slice(4,6)+'-'+dg.slice(6,8)};
+  }
+  return {txt:'上交易日', md:''};
+}
 function renderStrip(){
   const box = document.getElementById('strip');
   if (!box) return;
@@ -965,19 +977,25 @@ function renderStrip(){
   // 首次渲染：建卡片骨架，后续只改数字，不再重建 innerHTML（否则动画和悬停都会被打断）
   if (!box.querySelector('.pill')) {
     box.innerHTML = IDX.map((i,k)=>`
-    <div class="pill" data-k="${k}"${i.tip ? ` title="${i.tip}"` : ''}>
-      <div class="n">${i.n}</div>
+    <div class="pill${i.ov ? ' has-lag' : ''}" data-k="${k}"${i.tip ? ` title="${i.tip}"` : (i.ov ? ' title="海外市场，交易时段与 A 股不同"' : '')}>
+      <div class="n">${i.n}${i.ov ? '<span class="lag"></span>' : ''}</div>
       <div class="p">${stripPx(i.p)}</div>
       <div class="c ${cls(i.d)}">${pct(i.d)}</div>
     </div>`).join('');
     IDX.forEach((i,k)=>{ _stripAnim[k] = { p: i.p, d: i.d, tp: i.p, td: i.d, raf: 0, flashT: 0 }; });
-    return;
   }
 
   IDX.forEach((i,k)=>{
     const el = box.querySelector(`.pill[data-k="${k}"]`);
     const st = _stripAnim[k];
     if (!el || !st) return;
+    const lagEl = el.querySelector('.lag');
+    if (lagEl) {
+      const lg = stripLag(i);
+      lagEl.textContent = lg.txt;
+      lagEl.style.display = lg.txt ? '' : 'none';
+      lagEl.title = lg.txt ? ('该市场行情日期 ' + (lg.md ? lg.md + '，' : '') + '为上一交易日收盘') : '';
+    }
     const pEl = el.querySelector('.p'), cEl = el.querySelector('.c');
     const tp = i.p, td = i.d;
     if (tp === st.tp && td === st.td) {          // 目标值没变：不重排、不重放动画
@@ -1837,7 +1855,8 @@ function dvAnc(e){ return e.anc || 'dy'; }
    但算收益时每次除息的现金必须加回去，否则「买入持有」被系统性压低，
    而空仓期「躲过除息」的策略反而被抬高 —— 超额会凭空多出 20~35pp。
    单位净值法：nav[i] = nav[i-1] × (p[i] + 当日每份派现) / p[i-1]。
-   分红事件已按基金公告的除息日与每份派现录入（2026-11 用公告逐笔核对，删掉 6 笔假事件）。 */
+   分红事件已按基金公告的除息日与每份派现录入（2026-11 用公告逐笔核对，删掉 6 笔假事件；
+   515450 于 2026-11-10 除息 0.025 元，净值在该序列里 2026-11-09 回落，事件记 2026-11-09）。 */
 function dvTr(e){
   if (e._tr) return e._tr;                       // 缓存挂当前周期对象，切周期各自独立
   var b = dvBase(e), off = dvOff(e), dates = DV5.dates, p = e.p, n = p.length;

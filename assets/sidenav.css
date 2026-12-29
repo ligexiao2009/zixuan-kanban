@@ -3,7 +3,7 @@
    平板 768–1023：自动 60px 图标栏；
    手机 <768：顶栏汉堡 + 左侧抽屉。
    颜色全部走各页既有变量（兼容 --ink-2/--ink2、--line-soft/--line2 两套命名）。 */
-:root{--sb-w:212px;--ptoc-h:46px}
+:root{--sb-w:212px;--ptoc-h:46px;--col-w:1080px}   /* 正文列宽：全站唯一口径，改这里即可 */
 #snav{
   position:fixed;left:0;top:0;bottom:0;z-index:90;width:212px;margin:0;
   display:flex;flex-direction:column;gap:0;
