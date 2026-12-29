@@ -75,7 +75,7 @@
       radial-gradient(760px 340px at 12% -6%, rgba(90,120,255,.12), transparent 62%),
       radial-gradient(620px 300px at 92% 0%, rgba(240,97,107,.08), transparent 60%);
   }
-  .wrap{position:relative;z-index:1;max-width:1240px;margin:0 auto;padding:34px 22px 72px}
+  .wrap{position:relative;z-index:1;max-width:1160px;margin:0 auto;padding:34px 22px 72px}
 
   /* ---------- 顶部 ---------- */
   body.pg-index .top .brand .mark,body.pg-research .top .brand .mark{display:none}
