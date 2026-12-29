@@ -92,8 +92,8 @@ h2::before{content:"";flex:none;width:3px;height:13px;border-radius:3px;backgrou
 
 /* 图表卡 */
 .figure{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:16px 18px 12px;overflow:hidden}
-.figwrap{position:relative}
-.fig-hint{display:none}
+.fig-m{display:none}
+.fig-notes{display:none}
 .th-s{display:none}
 .hintbox{display:flex;align-items:flex-start;gap:8px;margin-top:4px;padding:9px 12px;background:var(--card-soft);border:1px solid var(--line);border-radius:10px;font-size:11.5px;color:var(--ink3);line-height:1.6}
 .hintbox svg{flex:none;width:14px;height:14px;margin-top:2px}
@@ -180,16 +180,18 @@ footer a:hover{color:var(--ink)}
   .cards{gap:10px}
   .cards>.card{padding:13px 13px 12px}
   .cards>.card .val{font-size:20px}
-  .figure{padding:12px 12px 10px;overflow-x:auto;-webkit-overflow-scrolling:touch}
-  /* 窄屏图表改为可横向滑动，保证示意图与坐标文字可读 */
-  .figure > svg{min-width:640px}
-  /* 短标题 + 滑动提示 + 右缘渐隐（只在手机端） */
+  .figure{padding:12px 12px 10px}
+  /* 手机端整幅显示图表（不横向滑动）：放大 SVG 内字号、换短标题，长注释改成卡片下方 HTML 文字 */
+  .fig-d{display:none}
+  .fig-m{display:block}
   .th-l{display:none}
   .th-s{display:inline}
-  .fig-hint.scrollable{display:flex;align-items:center;justify-content:center;gap:8px;margin:4px 2px 6px;font-size:11px;color:var(--ink3);letter-spacing:.02em}
-  .fig-hint.scrollable::before,.fig-hint.scrollable::after{content:"";flex:1;height:1px;background:var(--line)}
-  .figwrap.scrollable::after{content:"";position:absolute;top:1px;right:1px;bottom:1px;width:30px;border-radius:0 13px 13px 0;background:linear-gradient(90deg,rgba(255,255,255,0),var(--card) 78%);pointer-events:none;transition:opacity .18s}
-  .figwrap.at-end::after{opacity:0}
+  .figure > svg .ts{font-size:18px}
+  .figure > svg .th{font-size:20px}
+  .figure > svg .rbnum{font-size:13px}
+  .figure > svg .endv{font-size:18px}
+  .figure > svg .note-l,.figure > svg .yend-hide,.figure > svg .base-l,.figure > svg .mdd-l,.figure > svg .endlab{display:none}
+  .fig-notes{display:block;margin:10px 2px 2px;font-size:11px;line-height:1.7;color:var(--ink2)}
   .cmpcards{gap:10px}
   .tabs{display:flex}
   .tabs button{flex:1}
@@ -260,7 +262,7 @@ footer a:hover{color:var(--ink)}
 <section id="logic">
   <h2>① 切换逻辑</h2>
   <p class="desc">每天收盘后只判定一次，信号只由创业板 159915 的 MA40 规则产生。有信号：总资金按 50% / 50% 同时买入 159915 与 588080（双进攻）；无信号：总资金全部买入 515450（防守）。每次切换都按当时总资金重新 50/50 分配。</p>
-  <div class="figure"><svg viewBox="0 0 960 232" width="100%" role="img" xmlns="http://www.w3.org/2000/svg">
+  <div class="figure"><svg class="fig-d" viewBox="0 0 960 232" width="100%" role="img" xmlns="http://www.w3.org/2000/svg">
 <title>切换逻辑</title><desc>每日收盘后用创业板 159915 的 MA40 规则判定信号：有信号时总资金 50% 买 159915、50% 买 588080，每次切换按 50/50 再平衡；无信号时全部买 515450 红利低波50。</desc>
 <defs>
   <marker id="kcAb" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9z" fill="#2f6fd0"/></marker>
@@ -293,6 +295,25 @@ footer a:hover{color:var(--ink)}
 <line x1="502" y1="196" x2="458" y2="196" stroke="#9aa2b1" stroke-width="1.4" marker-end="url(#kcAm2)"/>
 <rect x="444" y="176" width="72" height="16" rx="8" style="fill:var(--card)"/>
 <text x="480" y="188" font-size="10.5" text-anchor="middle" style="fill:var(--ink3)">26 次切换</text>
+</svg><svg class="fig-m" viewBox="0 0 360 256" width="100%" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>切换逻辑</title><desc>每日收盘后用创业板 159915 的 MA40 规则判定信号：有信号时总资金 50% 买 159915、50% 买 588080，每次切换按 50/50 再平衡；无信号时全部买 515450 红利低波50。</desc>
+<rect x="8" y="6" width="344" height="64" rx="12" style="fill:var(--card-soft);stroke:var(--line)"/>
+<circle cx="27" cy="27" r="9" style="fill:var(--accent)"/>
+<text x="27" y="30.5" font-size="10" font-weight="700" text-anchor="middle" style="fill:#fff">1</text>
+<text x="44" y="32" font-size="13.5" font-weight="650" style="fill:var(--ink)">每日收盘后判定一次</text>
+<text x="180" y="54.5" font-size="10.5" text-anchor="middle" style="fill:var(--ink3)">只看 159915：收盘 vs MA40×1.03 / ×0.97 / 吊灯线</text>
+<line x1="180" y1="71" x2="180" y2="78" stroke="#9aa2b1" stroke-width="1.4"/>
+<path d="M175.5 78 L184.5 78 L180 85.5 Z" fill="#9aa2b1"/>
+<rect x="8" y="90" width="344" height="74" rx="12" style="fill:var(--up-soft);stroke:var(--line)"/>
+<rect x="8" y="90" width="4" height="74" rx="2" style="fill:var(--up)" opacity=".7"/>
+<text x="180" y="111" font-size="11.5" font-weight="600" text-anchor="middle" style="fill:var(--up)">有信号 · 收盘 &gt; MA40×1.03</text>
+<text x="180" y="136" font-size="15.5" font-weight="700" text-anchor="middle" style="fill:var(--ink)">50% 159915 ＋ 50% 588080</text>
+<text x="180" y="155" font-size="10.5" text-anchor="middle" style="fill:var(--ink3)">信号打开 · 双进攻（创业板 ＋ 科创板50，各 5 万）</text>
+<rect x="8" y="174" width="344" height="74" rx="12" style="fill:var(--accent-2);stroke:var(--accent-3)"/>
+<rect x="8" y="174" width="4" height="74" rx="2" style="fill:var(--accent)" opacity=".7"/>
+<text x="180" y="195" font-size="11.5" font-weight="600" text-anchor="middle" style="fill:var(--blue)">无信号 · 破趋势线 / 吊灯线</text>
+<text x="180" y="220" font-size="15.5" font-weight="700" text-anchor="middle" style="fill:var(--ink)">100% 515450</text>
+<text x="180" y="239" font-size="10.5" text-anchor="middle" style="fill:var(--ink3)">信号关闭 · 防守（红利低波50，10 万全部买红利）</text>
 </svg>
     <div class="hintbox"><svg viewBox="0 0 16 16" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="5.6"/><path d="M8 7.2V11M8 5.2v.2"/></svg>
       每次切换按总资金重新 50 / 50 分配；其余交易日维持原持仓，不做再平衡、不加杠杆。</div>
@@ -605,10 +626,10 @@ footer a:hover{color:var(--ink)}
 <line x1="456.5" y1="60" x2="456.5" y2="240" class="axis dash"/>
 <text class="ts" x="456.5" y="256" text-anchor="middle" style="fill:var(--ink2)">2025</text>
 <line x1="548.6" y1="60" x2="548.6" y2="240" class="axis dash"/>
-<text class="ts" x="548.6" y="256" text-anchor="middle" style="fill:var(--ink2)">2026</text>
+<text class="ts yend-hide" x="548.6" y="256" text-anchor="middle" style="fill:var(--ink2)">2026</text>
 <text class="ts" x="640" y="256" text-anchor="end" style="fill:var(--ink2)">2026-12</text>
 <line x1="76" y1="210.0" x2="640" y2="210.0" stroke="#888780" stroke-width="1" stroke-dasharray="5 4"/>
-<text class="ts" x="80" y="204.0" style="fill:var(--ink3)">本金 10 万</text>
+<text class="ts base-l" x="80" y="204.0" style="fill:var(--ink3)">本金 10 万</text>
 <polyline points="76.0,210.0 81.6,209.6 87.1,209.6 92.9,205.8 101.0,208.2 106.5,206.1 112.4,206.2 119.2,205.8 124.7,203.5 131.0,201.4 136.6,199.6 142.1,201.0 147.7,202.6 154.3,195.3 161.6,197.9 167.1,196.9 173.2,197.6 178.8,199.0 184.6,197.3 191.9,197.0 197.9,201.7 204.0,198.2 209.6,200.1 216.4,201.0 222.7,199.2 228.2,200.0 233.8,199.7 239.3,197.8 245.7,198.2 253.0,198.6 258.5,200.3 264.1,196.0 269.6,197.2 275.9,194.8 283.3,194.3 288.8,192.3 294.4,190.7 300.7,186.5 307.5,187.1 313.1,186.0 319.1,185.9 325.2,182.6 330.7,184.8 336.3,184.1 343.9,184.7 349.9,187.2 355.5,187.1 361.0,189.3 366.8,187.1 372.9,184.0 380.5,180.7 386.0,182.9 392.6,183.0 399.4,184.0 405.2,186.4 410.8,186.0 416.3,187.0 422.4,186.4 427.9,189.9 430.0,190.2 430.2,190.0 430.5,189.9 431.2,189.4 431.5,187.4 431.7,186.5 432.0,184.1 432.2,179.2 433.0,167.0 435.0,152.2 435.3,162.4 435.5,165.5 435.8,169.5 441.8,165.9 447.4,166.6 452.9,163.5 458.7,168.3 466.8,167.4 472.4,165.4 477.9,168.1 484.2,167.8 490.5,167.8 496.9,168.1 502.4,166.4 508.0,160.6 513.5,154.7 519.6,141.6 525.1,127.4 532.7,128.2 538.3,140.8 544.3,144.3 550.4,136.8 555.9,134.1 564.0,140.3 569.6,140.3 575.4,136.1 582.2,121.0 587.7,122.8 594.1,97.2 599.6,103.2 605.2,105.4 610.7,102.8 617.0,104.3 624.3,99.1 629.9,90.7 635.5,89.7 640.0,87.7" fill="none" style="stroke:var(--red);stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round"/>
 <circle cx="179.5" cy="198.2" r="2.6" style="fill:var(--red)"/>
 <text class="ts" x="179.5" y="189.2" text-anchor="middle" style="fill:var(--ink2)">13.9万</text>
@@ -622,14 +643,14 @@ footer a:hover{color:var(--ink)}
 <text class="ts" x="548.4" y="133.3" text-anchor="middle" style="fill:var(--ink2)">32.6万</text>
 <circle cx="435.0" cy="152.2" r="3" style="fill:var(--red)"/>
 <circle cx="437.0" cy="171.5" r="3" style="fill:var(--blue)"/>
-<text class="ts" x="435.0" y="144.2" text-anchor="middle" style="fill:var(--ink2)">29.3万</text>
-<text class="ts" x="437.0" y="186.5" text-anchor="middle" style="fill:var(--ink2)">22.8万</text>
+<text class="ts mdd-l" x="435.0" y="144.2" text-anchor="middle" style="fill:var(--ink2)">29.3万</text>
+<text class="ts mdd-l" x="437.0" y="186.5" text-anchor="middle" style="fill:var(--ink2)">22.8万</text>
 <circle cx="640.0" cy="87.7" r="4" style="fill:var(--red)"/>
-<text x="636" y="66" text-anchor="end" font-size="14" font-weight="500" style="fill:var(--red)">50.77 万</text>
+<text class="endv" x="636" y="66" text-anchor="end" font-size="14" font-weight="500" style="fill:var(--red)">50.77 万</text>
 <text class="th" x="40" y="30" style="fill:var(--ink)"><tspan class="th-l">10 万本金 · 创业科创红利轮动账户曲线（2020-11-16 → 2026-12-29）</tspan><tspan class="th-s">10 万本金 · 创业科创红利轮动账户曲线</tspan></text>
-<text class="ts" x="40" y="278" style="fill:var(--ink2)">浅红带＝最大回撤：2024-10-08 峰值 29.25 万 → 2024-10-16 谷底 22.83 万（−21.94%，缩水 6.42 万）</text>
-<text class="ts" x="40" y="296" style="fill:var(--ink2)">复利年化 30.65%（244 交易日/年）｜含单边成本 0.03%、27 次换仓｜期末净收益 40.77 万</text>
-</svg></div>
+<text class="ts note-l" x="40" y="278" style="fill:var(--ink2)">浅红带＝最大回撤：2024-10-08 峰值 29.25 万 → 2024-10-16 谷底 22.83 万（−21.94%，缩水 6.42 万）</text>
+<text class="ts note-l" x="40" y="296" style="fill:var(--ink2)">复利年化 30.65%（244 交易日/年）｜含单边成本 0.03%、27 次换仓｜期末净收益 40.77 万</text>
+</svg><div class="fig-notes">浅红带＝最大回撤：2024-10-08 峰值 29.25 万 → 2024-10-16 谷底 22.83 万（−21.94%，缩水 6.42 万）<br>复利年化 30.65%（244 交易日/年）｜含单边成本 0.03%、27 次换仓｜期末净收益 40.77 万</div></div>
 </section>
 
 <section id="yearly">
@@ -696,18 +717,18 @@ footer a:hover{color:var(--ink)}
 <line x1="456.5" y1="60" x2="456.5" y2="240" class="axis dash"/>
 <text class="ts" x="456.5" y="256" text-anchor="middle" style="fill:var(--ink2)">2025</text>
 <line x1="548.6" y1="60" x2="548.6" y2="240" class="axis dash"/>
-<text class="ts" x="548.6" y="256" text-anchor="middle" style="fill:var(--ink2)">2026</text>
+<text class="ts yend-hide" x="548.6" y="256" text-anchor="middle" style="fill:var(--ink2)">2026</text>
 <text class="ts" x="640" y="256" text-anchor="end" style="fill:var(--ink2)">2026-12</text>
 <line x1="76" y1="210.0" x2="640" y2="210.0" stroke="#888780" stroke-width="1" stroke-dasharray="5 4"/>
-<text class="ts" x="80" y="204.0" style="fill:var(--ink3)">本金 10 万</text>
+<text class="ts base-l" x="80" y="204.0" style="fill:var(--ink3)">本金 10 万</text>
 <polyline id="cmpPolyB" points="76.0,210.0 81.6,209.6 87.1,209.6 92.9,205.8 101.0,208.2 106.5,206.1 112.4,206.2 119.2,205.8 124.7,203.5 131.0,201.4 136.6,199.6 142.1,201.0 147.7,202.6 154.3,195.3 161.6,197.9 167.1,196.9 173.2,197.6 178.8,199.0 184.6,197.3 191.9,197.0 197.9,201.7 204.0,198.2 209.6,200.1 216.4,201.0 222.7,199.2 228.2,200.0 233.8,199.7 239.3,197.8 245.7,198.2 253.0,198.6 258.5,200.3 264.1,196.0 269.6,197.2 275.9,194.8 283.3,194.3 288.8,192.3 294.4,190.7 300.7,186.5 307.5,187.1 313.1,186.0 319.1,185.9 325.2,182.6 330.7,184.8 336.3,184.1 343.9,184.7 349.9,187.2 355.5,187.1 361.0,189.3 366.8,187.1 372.9,184.0 380.5,180.7 386.0,182.9 392.6,183.0 399.4,184.0 405.2,186.4 410.8,186.0 416.3,187.0 422.4,186.4 427.9,189.9 435.8,169.5 441.8,165.9 447.4,166.6 452.9,163.5 458.7,168.3 466.8,167.4 472.4,165.4 477.9,168.1 484.2,167.8 490.5,167.8 496.9,168.1 502.4,166.4 508.0,160.6 513.5,154.7 519.6,141.6 525.1,127.4 532.7,128.2 538.3,140.8 544.3,144.3 550.4,136.8 555.9,134.1 564.0,140.3 569.6,140.3 575.4,136.1 582.2,121.0 587.7,122.8 594.1,97.2 599.6,103.2 605.2,105.4 610.7,102.8 617.0,104.3 624.3,99.1 629.9,90.7 635.5,89.7 640.0,87.7" fill="none" style="stroke:var(--ink3);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round;opacity:.75"/>
 <polyline id="cmpPolyCh" points="76.0,210.0 81.6,209.6 87.1,209.6 92.9,205.8 101.0,208.2 106.5,206.1 112.4,206.2 119.2,205.8 124.7,203.5 131.0,201.4 136.6,199.6 142.1,198.8 147.7,201.3 154.3,193.8 161.6,196.5 167.1,195.5 173.2,196.2 178.8,197.6 184.6,195.9 191.9,195.5 197.9,200.4 204.0,196.8 209.6,198.8 216.4,199.7 222.7,197.8 228.2,198.7 233.8,198.4 239.3,198.8 245.7,199.5 253.0,199.9 258.5,201.6 264.1,197.4 269.6,198.5 275.9,196.2 283.3,195.8 288.8,193.8 294.4,192.3 300.7,188.2 307.5,188.8 313.1,187.7 319.1,187.6 325.2,184.4 330.7,186.5 336.3,185.8 343.9,186.5 349.9,188.9 355.5,188.7 361.0,190.9 366.8,188.8 372.9,185.7 380.5,182.6 386.0,185.7 392.6,188.2 399.4,185.3 405.2,187.6 410.8,187.3 416.3,188.2 422.4,187.6 427.9,191.1 435.8,171.2 441.8,167.7 447.4,168.3 452.9,165.3 458.7,170.1 466.8,169.1 472.4,167.2 477.9,169.8 484.2,169.5 490.5,169.5 496.9,169.8 502.4,168.1 508.0,162.5 513.5,156.7 519.6,143.9 525.1,130.1 532.7,130.9 538.3,143.2 544.3,146.6 550.4,139.3 555.9,136.6 564.0,142.7 569.6,143.8 575.4,134.5 582.2,119.5 587.7,121.1 594.1,95.7 599.6,104.0 605.2,106.1 610.7,103.6 617.0,105.0 624.3,99.8 629.9,91.5 635.5,90.5 640.0,88.5" fill="none" style="stroke:var(--blue);stroke-width:2;stroke-linejoin:round;stroke-linecap:round"/>
 <circle cx="640.0" cy="87.7" r="3.5" style="fill:var(--ink3)"/>
-<text x="636" y="79.7" text-anchor="end" font-size="12" style="fill:var(--ink3)">默认 50.77万</text>
+<text class="endlab" x="636" y="79.7" text-anchor="end" font-size="12" style="fill:var(--ink3)">默认 50.77万</text>
 <circle cx="640.0" cy="88.5" r="3.5" style="fill:var(--blue)"/>
-<text x="636" y="80.5" text-anchor="end" font-size="12" font-weight="500" style="fill:var(--blue)">仅吊灯3.4 50.50万</text>
+<text class="endlab" x="636" y="80.5" text-anchor="end" font-size="12" font-weight="500" style="fill:var(--blue)">仅吊灯3.4 50.50万</text>
 <text class="th" x="40" y="30" style="fill:var(--ink)"><tspan class="th-l">同一框架 · 两种 159915 卖点规则（2020-11-16 → 2026-12-29）</tspan><tspan class="th-s">同一框架 · 两种 159915 卖点规则</tspan></text>
-</svg></div>
+</svg><div class="fig-notes">期末账户：默认（破位+吊灯3.5）<b>50.77 万</b>　｜　仅吊灯 3.4ATR <b>50.50 万</b></div></div>
     <p class="desc" style="margin:10px 0 0">图中灰色线＝默认（破位+吊灯3.5）、蓝色线＝仅吊灯3.4，切换按钮会高亮对应曲线、淡化另一条。两种卖点只影响 159915 的出场时点，科创板腿与红利腿随之同进同出。</p>
   </div>
 
@@ -777,7 +798,7 @@ footer a:hover{color:var(--ink)}
 </section>
 
 <footer>
-  生成时间 2026-12-29 23:59 ｜ 由 scripts/build_kc_report.py 生成，工作日 19:30 随收盘刷新自动重算 ｜
+  生成时间 2026-12-30 00:13 ｜ 由 scripts/build_kc_report.py 生成，工作日 19:30 随收盘刷新自动重算 ｜
   <a href="index.html">今日页</a> · <a href="research.html">回测研究</a> · <a href="rotation.html">创业红利轮动</a>
 </footer>
 </div>
@@ -927,7 +948,9 @@ sws.forEach(function(el){
     for(var q=0;q<ZTICKS.length;q++){
       var z=ZTICKS[q]; if(z.l>lv) continue;
       var x=xn(z.x); if(x<L+10||x>R-10) continue;
-      if(x-lastX<38) continue;
+      var nr=(svg.getBoundingClientRect().width||680)<480;   // 手机整幅显示时：少画刻度、避开两端标签
+      if(nr&&(x<L+100||x>R-100)) continue;
+      if(x-lastX<(nr?56:38)) continue;
       lastX=x;
       out.push('<line x1="'+x.toFixed(1)+'" y1="'+YT+'" x2="'+x.toFixed(1)+'" y2="'+YB+'" class="axis dash"/>');
       out.push('<text class="ts" x="'+x.toFixed(1)+'" y="398" text-anchor="middle" style="fill:var(--ink2)">'+z.s+'</text>');
@@ -1056,32 +1079,6 @@ sws.forEach(function(el){
   setCmp('base');
 })();
 
-/* 手机端图表横向滑动：提示条 + 右缘渐隐，滑到最右渐隐消失 */
-(function(){
-  var figs = document.querySelectorAll('.figure');
-  Array.prototype.forEach.call(figs, function(fig){
-    if(!fig.querySelector(':scope > svg')) return;
-    var hint = document.createElement('div');
-    hint.className = 'fig-hint';
-    hint.textContent = '← 左右滑动查看完整图表 →';
-    var wrap = document.createElement('div');
-    wrap.className = 'figwrap';
-    fig.parentNode.insertBefore(hint, fig);
-    fig.parentNode.insertBefore(wrap, fig);
-    wrap.appendChild(fig);
-    function upd(){
-      var max = fig.scrollWidth - fig.clientWidth;
-      var can = max > 2;
-      wrap.classList.toggle('scrollable', can);
-      hint.classList.toggle('scrollable', can);
-      wrap.classList.toggle('at-end', fig.scrollLeft >= max - 2);
-    }
-    fig.addEventListener('scroll', upd, {passive:true});
-    window.addEventListener('resize', upd);
-    window.addEventListener('load', upd);
-    upd();
-  });
-})();
 </script>
 <script src="assets/sidenav.js"></script>
 </body>
