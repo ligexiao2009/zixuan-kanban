@@ -3880,7 +3880,7 @@ function renderBtStamp(){
       (same ? '' : ' ' + (d ? d.slice(5) : '—')) + '</span>';
   }).join('');
   el.innerHTML = '<span class="hd"><span class="hd1">数据截至 <b>' + base + '</b> 收盘</span>' +
-    '<span class="hd2">刷新于 <b>' + fresh + '</b></span></span>' +
+    '</span>' +
     '<span class="mods">' + mods + '</span>' +
     '<span class="st ' + cls + '">' + txt + '</span>';
   el.title = '各模块末端的交易日如上；标黄表示该模块落后于最新模块。' +
