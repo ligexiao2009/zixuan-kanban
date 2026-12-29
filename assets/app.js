@@ -328,9 +328,9 @@ function renderKpis(){
   const best = sorted[0], worst = sorted[sorted.length-1];
   $('#kpis').innerHTML = `
     <div class="kpi"><div class="l">跟踪标的</div><div class="v">${DATA.length}</div><div class="m">覆盖 ${GROUPS.length} 个分组</div></div>
-    <div class="kpi"><div class="l">今日涨跌</div><div class="v"><span class="up">${up}</span> <span style="color:var(--ink-3);font-size:16px">/</span> ${flat?`<span class="flat" style="font-size:20px">${flat}平</span> <span style="color:var(--ink-3);font-size:16px">/</span> `:''}<span class="dn">${dn}</span></div><div class="m">下跌占比 ${(dn/DATA.length*100).toFixed(0)}%${flat?` · 平盘 ${flat} 只`:''}</div></div>
+    <div class="kpi"><div class="l">今日涨跌</div><div class="v"><span class="up">${up}</span> <span style="color:var(--ink-3);font-size:20px;font-weight:400">/</span> ${flat?`<span style="font-size:22px;color:var(--ink-2);font-weight:600">${flat}平</span> <span style="color:var(--ink-3);font-size:20px;font-weight:400">/</span> `:''}<span class="dn">${dn}</span></div><div class="m">下跌占比 ${(dn/DATA.length*100).toFixed(0)}%${flat?` · 平盘 ${flat} 只`:''}</div></div>
     <div class="kpi"><div class="l">平均涨跌</div><div class="v ${cls(a)}">${pct(a)}</div><div class="m">中位数 ${pct(median(DATA.map(x=>x.d)))}</div></div>
-    <div class="kpi"><div class="l">最强 / 最弱</div><div class="v" style="font-size:15px;line-height:1.4"><span class="up">${best.n} ${pct(best.d)}</span><br><span class="dn">${worst.n} ${pct(worst.d)}</span></div></div>`;
+    <div class="kpi"><div class="l">最强 / 最弱</div><div class="v" style="font-size:19px;line-height:1.32;margin-top:9px"><span class="up">${best.n} ${pct(best.d)}</span><br><span class="dn">${worst.n} ${pct(worst.d)}</span></div></div>`;
 }
 function median(a){const s=[...a].sort((x,y)=>x-y);const m=Math.floor(s.length/2);return s.length%2?s[m]:(s[m-1]+s[m])/2;}
 
@@ -393,11 +393,11 @@ function volChart(d) {
     const hot = b > 0 && a / b >= 2;
     const bx = (x + bw * 0.14).toFixed(1), bwid = Math.max(bw * 0.72, .6).toFixed(2);
     bars += `<rect data-hm="${hm}" x="${bx}" y="${(PH - h).toFixed(1)}" width="${bwid}"`
-      + ` height="${Math.max(h, .6).toFixed(1)}" fill="${hot ? 'var(--warn)' : 'var(--ink-3)'}"`
-      + ` opacity="${hot ? '.9' : '.36'}"/>`;
+      + ` height="${Math.max(h, .6).toFixed(1)}" fill="${hot ? 'var(--warn)' : 'var(--accent)'}"`
+      + ` opacity="${hot ? '.9' : '.3'}"/>`;
     // 顶到纵轴上限的柱子压一道实心边：提示「实际比看到的更高」，真实值靠悬停读
     if (a > mx) bars += `<rect x="${bx}" y="0" width="${bwid}" height="1.6"`
-      + ` fill="${hot ? 'var(--warn)' : 'var(--ink-3)'}"/>`;
+      + ` fill="${hot ? 'var(--warn)' : 'var(--accent)'}"/>`;
     // 基线高过今天的地方贴着顶画，意思是「平时这几分钟比今天还多」
     if (b) pts.push((x + bw / 2).toFixed(1) + ',' + Math.max(0, PH - b / mx * PH).toFixed(1));
   });
@@ -3917,7 +3917,7 @@ function renderBtCmp(){
       '<div class="t1"><span class="nm">' + x.name + '</span>' +
       '<span class="tv" style="color:' + c + '">' + v + '</span></div>' +
       '<div class="src">' + tempWord(x.t) + ' · ' + x.src + '</div>' +
-      '<div class="bar"><i style="left:' + pos + '%;background:' + c + '"></i></div></div>';
+      '<div class="bar"><i style="left:' + pos + '%"></i></div></div>';
   }).join('');
   el.querySelectorAll('.bt-chip').forEach(function(ch){
     ch.onclick = function(){ btShow(ch.getAttribute('data-t'), true); };

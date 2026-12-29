@@ -6,46 +6,98 @@
 <title>创业科创红利轮动 · 创业板 + 科创板 × 红利低波50 切换 | 可视化总览</title>
 <style>
 :root{
-  --bg:#ffffff;--card:#f7f7f5;--ink:#1b1b1b;--ink2:#666666;--ink3:#999999;
-  --line:rgba(0,0,0,.14);--line2:rgba(0,0,0,.07);
-  --red:#A32D2D;--blue:#185FA5;--kc:#8A5A00;--up:#D3363B;--down:#12805F;
-  --band:#FCEBEB;--hl:rgba(0,0,0,.055);
+  --bg:#f4f5f8;--card:#ffffff;--card-soft:#f8f9fb;--surface-2:#f8f9fb;
+  --ink:#0f1218;--ink2:#4b5262;--ink3:#7c8494;
+  --line:#e8eaf0;--line2:#f0f1f5;
+  --red:#d9363e;--blue:#2f4fd8;--kc:#d9731a;
+  --up:#d9363e;--down:#0f9d58;
+  --band:#fdeeee;--hl:#f1f2f6;
+  --accent:#2f4fd8;--accent-2:#eef1fe;--accent-3:#d9e0fc;
+  --up-soft:#fdeeee;--down-soft:#e9f7ef;
+  --seg-bg:#eceef3;--seg-on:#ffffff;
+  --shadow:0 1px 2px rgba(16,24,40,.03),0 10px 26px -22px rgba(16,24,40,.28);
 }
 @media (prefers-color-scheme:dark){
   :root{
-    --bg:#17171a;--card:#232326;--ink:#f2f2f2;--ink2:#a8a8ad;--ink3:#7c7c82;
-    --line:rgba(255,255,255,.15);--line2:rgba(255,255,255,.07);
-    --red:#E2635E;--blue:#5AA0E8;--kc:#E0A84F;--up:#F0706C;--down:#4CC79A;
-    --band:rgba(226,75,74,.15);--hl:rgba(255,255,255,.075);
+    --bg:#0d0f13;--card:#15181f;--card-soft:#1a1e26;--surface-2:#1a1e26;
+    --ink:#e9ebf1;--ink2:#a4abb9;--ink3:#9aa2b1;
+    --line:#262b35;--line2:#1f232c;
+    --red:#f0616b;--blue:#8ba3ff;--kc:#e0a34a;
+    --up:#f0616b;--down:#2eb37b;
+    --band:#2a1a1d;--hl:#1f232c;
+    --accent:#8ba3ff;--accent-2:#1a2033;--accent-3:#2c3654;
+    --up-soft:#2a1a1d;--down-soft:#12251c;
+    --seg-bg:#1f232c;--seg-on:#2a2f3a;
+    --shadow:0 1px 2px rgba(0,0,0,.45),0 12px 30px -18px rgba(0,0,0,.7);
   }
 }
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);
   font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
-  font-size:14px;line-height:1.65;-webkit-font-smoothing:antialiased}
-.wrap{max-width:var(--col-w);margin:0 auto;padding:40px 22px 72px}
-header{border-bottom:1px solid var(--line);padding-bottom:24px;margin-bottom:28px}
-h1{font-size:24px;font-weight:600;margin:0 0 8px;letter-spacing:-.3px}
-.sub{color:var(--ink2);font-size:13px;margin:0}
-.meta{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
-.meta span{background:var(--card);border:1px solid var(--line2);border-radius:20px;padding:3px 11px;font-size:12px;color:var(--ink2)}
-nav{display:flex;flex-wrap:wrap;gap:16px;margin:0 0 28px;font-size:13px}
-nav a{color:var(--ink2);text-decoration:none;border-bottom:1px solid transparent}
-nav a:hover{color:var(--ink);border-bottom-color:var(--ink)}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:36px}
-.card{background:var(--card);border-radius:12px;padding:16px 18px}
-.card .lbl{font-size:12px;color:var(--ink2);margin:0 0 6px}
-.card .val{font-size:25px;font-weight:600;line-height:1.2;margin:0;letter-spacing:-.5px}
-.card .foot{font-size:12px;color:var(--ink3);margin:6px 0 0}
-.card .lbl .b18{display:inline-block;margin-left:5px;padding:0 5px;border-radius:8px;border:1px solid var(--line);font-size:10px;line-height:15px;color:var(--ink3);vertical-align:1px;white-space:nowrap}
-section{margin:0 0 40px;scroll-margin-top:58px}
-h2{font-size:17px;font-weight:600;margin:0 0 6px}
-.desc{color:var(--ink2);font-size:13px;margin:0 0 16px}
-.figure{background:var(--card);border:1px solid var(--line2);border-radius:12px;padding:14px 16px 10px;overflow:hidden}
+  font-size:13px;line-height:1.6;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+.wrap{max-width:var(--col-w);margin:0 auto;padding:28px 22px 64px}
+header{margin:0 0 6px}
+h1{font-size:24px;line-height:1.3;font-weight:650;letter-spacing:-.4px;margin:0 0 6px}
+.h1sub{color:var(--ink3);font-weight:400;font-size:18px;letter-spacing:0}
+.sub{color:var(--ink3);font-size:12.5px;margin:0;line-height:1.6}
+.meta{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
+.meta span{display:inline-flex;align-items:center;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:3px 9px;font-size:11px;line-height:1.55;color:var(--ink2);white-space:nowrap}
+.meta b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+
+/* 页内目录 → 圆角分段胶囊（滚动联动仍由 sidenav.js 负责） */
+body .ptoc{
+  position:sticky;top:0;z-index:60;display:flex;align-items:center;gap:4px;
+  margin:0 0 16px;padding:9px 0;border-bottom:1px solid var(--line);
+  background:var(--bg);-webkit-backdrop-filter:none;backdrop-filter:none;
+  overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;
+}
+body .ptoc::-webkit-scrollbar{display:none}
+body .ptoc a{
+  flex:0 0 auto;display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:9px;
+  font-size:12.5px;font-weight:500;line-height:1;color:var(--ink2);text-decoration:none;white-space:nowrap;
+  border:1px solid transparent;transition:color .15s,background .15s,border-color .15s;
+}
+body .ptoc a:hover{color:var(--ink);background:var(--card)}
+body .ptoc a.on{background:var(--card);color:var(--ink);font-weight:600;border-color:var(--line);box-shadow:var(--shadow)}
+
+section{margin:0 0 32px;scroll-margin-top:64px}
+h2{display:flex;align-items:center;gap:9px;font-size:14.5px;font-weight:650;letter-spacing:.1px;line-height:1.4;margin:0 0 8px}
+h2::before{content:"";flex:none;width:3px;height:13px;border-radius:3px;background:var(--accent)}
+.desc{color:var(--ink3);font-size:12.5px;margin:0 0 14px;line-height:1.7}
+.desc b{color:var(--ink2);font-weight:600}
+
+/* 指标卡 */
+.cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin:0 0 26px}
+.card{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:14px 15px 13px}
+.card::after{content:"";position:absolute;right:-30px;top:-44px;width:140px;height:108px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side, rgba(var(--tint,120,130,150),.10), transparent 72%)}
+.cards>.card:nth-child(1),.cmpcards>.card:nth-child(1){--tint:217,54,62}
+.cards>.card:nth-child(2),.cmpcards>.card:nth-child(2){--tint:47,79,216}
+.cards>.card:nth-child(3),.cmpcards>.card:nth-child(3){--tint:217,54,62}
+.cards>.card:nth-child(4),.cmpcards>.card:nth-child(4){--tint:15,157,88}
+.card .lbl{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11.5px;color:var(--ink3);margin:0 0 7px;white-space:nowrap;line-height:1.4}
+.card .val{font-size:23px;font-weight:650;line-height:1.15;margin:0;letter-spacing:-.5px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.card .val small{font-size:13px;font-weight:500;color:var(--ink3);letter-spacing:0;margin-left:1px}
+.card .val.up small{color:currentColor}
+.card .val.down small{color:currentColor}
+.card .foot{font-size:11px;color:var(--ink3);margin:5px 0 0;line-height:1.45}
+.card .lbl .b18{display:inline-block;padding:0 4px;border-radius:5px;border:1px solid var(--line);font-size:9.5px;line-height:15px;color:var(--ink3);white-space:nowrap;font-weight:400}
+.card.today{background:linear-gradient(180deg,#f7f9ff 0%,var(--card) 70%);border-color:var(--accent-3)}
+.card.today::after{background:radial-gradient(closest-side, rgba(47,79,216,.16), transparent 72%)}
+@media (prefers-color-scheme:dark){
+  .card.today{background:linear-gradient(180deg,#1a2030 0%,var(--card) 70%)}
+}
+.br-mid{display:none}
+.nw{white-space:nowrap}
+
+/* 图表卡 */
+.figure{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:16px 18px 12px;overflow:hidden}
+.hintbox{display:flex;align-items:flex-start;gap:8px;margin-top:4px;padding:9px 12px;background:var(--card-soft);border:1px solid var(--line);border-radius:10px;font-size:11.5px;color:var(--ink3);line-height:1.6}
+.hintbox svg{flex:none;width:14px;height:14px;margin-top:2px}
 svg{display:block;width:100%;height:auto}
 svg text{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
 svg .ts{font-size:12px;fill:var(--ink2)}
-svg .th{font-size:14px;font-weight:500;fill:var(--ink)}
+svg .th{font-size:14px;font-weight:600;fill:var(--ink)}
 svg .axis{stroke:var(--line);stroke-width:.5;stroke-dasharray:3 3}
 svg .axis.dash{stroke-dasharray:2 4}
 svg .seg{cursor:pointer;transition:opacity .12s}
@@ -57,53 +109,82 @@ svg .sw:hover,svg .sw.on{fill:var(--hl)}
 svg#etfchart{cursor:grab;touch-action:none}
 svg#etfchart.drag{cursor:grabbing}
 svg#etfchart polyline,svg#etfchart line{vector-effect:non-scaling-stroke}
-.toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0 0 8px;font-size:12px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 10px;font-size:12px}
 .zbtns{display:flex;gap:6px}
-.toolbar button{font:inherit;font-size:12px;padding:4px 11px;border-radius:6px;
-  border:1px solid var(--line);background:var(--card);color:var(--ink2);cursor:pointer}
-.toolbar button:hover{color:var(--ink);border-color:var(--ink3)}
+.toolbar button{font:inherit;font-size:12px;height:28px;padding:0 11px;border-radius:8px;
+  border:1px solid var(--line);background:var(--card);color:var(--ink2);cursor:pointer;
+  display:inline-flex;align-items:center;gap:4px;transition:background .12s,color .12s}
+.toolbar button:hover{color:var(--ink);background:var(--card-soft)}
 .toolbar button:active{transform:translateY(1px)}
 .zinfo{color:var(--ink2);font-variant-numeric:tabular-nums}
 .zhint{color:var(--ink3);margin-left:auto}
 svg#navstrip{cursor:crosshair;touch-action:none;margin-top:6px}
 .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--ink2);margin:2px 0 6px}
-.legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:6px;vertical-align:-1px}
-.infobar{background:var(--card);border:1px solid var(--line2);border-radius:8px;padding:10px 14px;margin-top:10px;font-size:13px;color:var(--ink2);min-height:44px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.infobar{background:var(--card-soft);border:1px solid var(--line);border-radius:10px;padding:10px 13px;margin-top:10px;font-size:12.5px;color:var(--ink2);min-height:44px;line-height:1.6}
 .infobar b{color:var(--ink);font-weight:600}
 .infobar .u{color:var(--up)}.infobar .d{color:var(--down)}
-.swret{margin-top:8px;padding-top:7px;border-top:1px dashed var(--line2);font-size:12.5px;line-height:1.7;color:var(--ink2)}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th{text-align:left;font-weight:500;color:var(--ink2);font-size:12px;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
-td{padding:9px 10px;border-bottom:1px solid var(--line2)}
+.swret{margin-top:7px;padding-top:7px;border-top:1px dashed var(--line);font-size:12px;line-height:1.7;color:var(--ink2)}
+
+/* 表格 */
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{text-align:left;font-weight:500;color:var(--ink3);font-size:11.5px;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap;letter-spacing:.02em}
+td{padding:9px 10px;border-bottom:1px solid var(--line2);font-variant-numeric:tabular-nums}
 tbody tr:hover{background:var(--hl)}
-tr.hi{background:var(--hl)}
+tr.hi{background:var(--accent-2)}
 tr.hi td:first-child{font-weight:600}
 .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .up{color:var(--up)}.down{color:var(--down)}
 .nowrap{white-space:nowrap}
 .legs{font-size:12px;color:var(--ink2);white-space:nowrap}
 .trig{color:var(--ink2);font-size:12px;min-width:150px}
-.tag{border-radius:4px;padding:1px 7px;font-size:12px;color:#fff;white-space:nowrap}
-.tag.red{background:var(--red)}.tag.blue{background:var(--blue)}
-.live{color:var(--up)}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px}
-.tabs button{font:inherit;font-size:13px;padding:7px 14px;border-radius:8px;border:1px solid var(--line);
-  background:var(--card);color:var(--ink2);cursor:pointer;transition:all .12s}
-.tabs button:hover{border-color:var(--ink3)}
-.tabs button.on{background:var(--hl);border-color:var(--ink3);color:var(--ink);font-weight:600}
-.cmpcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:0 0 14px}
-.cmpcards .card{background:var(--card-soft,var(--card));border:1px solid var(--line2)}
+.tag{display:inline-block;border-radius:6px;padding:2px 8px;font-size:11.5px;font-weight:600;line-height:1.5;white-space:nowrap}
+.tag.red{background:var(--up-soft);color:var(--red)}
+.tag.blue{background:var(--accent-2);color:var(--blue)}
+.live{color:var(--up);font-weight:600}
+
+/* 分段控件（方案对照 tab） */
+.tabs{display:inline-flex;gap:2px;flex-wrap:wrap;margin:0 0 14px;padding:3px;border-radius:10px;background:var(--seg-bg);max-width:100%}
+.tabs button{font:inherit;font-size:12.5px;height:30px;padding:0 13px;border:0;border-radius:8px;
+  background:transparent;color:var(--ink2);cursor:pointer;font-weight:500;white-space:nowrap;transition:color .12s,background .12s}
+.tabs button:hover{color:var(--ink)}
+.tabs button.on{background:var(--seg-on);color:var(--ink);font-weight:600;
+  box-shadow:0 1px 2px rgba(16,24,40,.12),0 0 0 .5px rgba(16,24,40,.04)}
+.cmpcards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 14px}
 .bar{background:var(--line2);border-radius:3px;height:9px;width:100%;min-width:90px;overflow:hidden}
 .bar span{display:block;height:100%;border-radius:3px}
 .scroll{overflow-x:auto}
-.note{background:var(--card);border-radius:12px;padding:16px 20px;font-size:13px;color:var(--ink2)}
-.note b{color:var(--ink)}
+
+/* 说明 */
+.note{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:16px 20px;font-size:12.5px;line-height:1.75;color:var(--ink2)}
+.note b{color:var(--ink);font-weight:600}
 .note ul{margin:8px 0 0;padding-left:20px}
 .note li{margin:4px 0}
-footer{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);font-size:12px;color:var(--ink3)}
-footer a{color:var(--ink2)}
-@media(min-width:760px){.cards{grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.cards>.card{padding:14px 13px}.cards>.card .val{font-size:22px}.cards>.card .foot{font-size:11px}}
-@media(max-width:650px){.wrap{padding:24px 14px 48px}h1{font-size:20px}.card .val{font-size:21px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cards>.card{padding:14px 13px}.cards>.card .val{font-size:20px}.cards>.card .foot{font-size:11px}.cards>.card:last-child:nth-child(odd){grid-column:1/-1}}
+footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);font-size:11.5px;color:var(--ink3);line-height:1.8}
+footer a{color:var(--ink2);text-decoration:none}
+footer a:hover{color:var(--ink)}
+
+@media (max-width:900px){
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cards>.card:last-child:nth-child(odd){grid-column:1/-1}
+  .cards>.card .val{font-size:21px}
+  .cmpcards{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:650px){
+  .wrap{padding:20px 14px 48px}
+  h1{font-size:19px}
+  .h1sub{display:block;font-size:14px;margin-top:2px}
+  .cards{gap:10px}
+  .cards>.card{padding:13px 13px 12px}
+  .cards>.card .val{font-size:20px}
+  .figure{padding:12px 12px 10px;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  /* 窄屏图表改为可横向滑动，保证示意图与坐标文字可读 */
+  .figure > svg{min-width:640px}
+  .cmpcards{gap:10px}
+  .tabs{display:flex}
+  .tabs button{flex:1}
+  body .ptoc{top:44px}
+}
 </style>
 <link rel="stylesheet" href="assets/sidenav.css">
 <link rel="icon" type="image/x-icon" href="assets/favicon.ico">
@@ -131,7 +212,7 @@ footer a{color:var(--ink2)}
     <a class="sb-item" href="research.html" title="回测中心与全部标的"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="7" cy="7" r="4.3"/><path d="M10.3 10.3l3.2 3.2"/></svg><span>回测中心</span></a>
   </div>
   <div class="sb-foot">
-    <span class="sb-stat"><i></i><span>盘后数据</span></span>
+    <span class="sb-stat"><i></i><span class="sb-txt">盘后数据<small class="sb-time" id="sbFootTime"></small></span></span>
     <button class="sb-collapse" id="sbCollapse" type="button" title="收起侧栏" aria-label="收起侧栏" aria-pressed="false"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3.5L5.5 8 10 12.5"/></svg></button>
   </div>
 </nav>
@@ -142,12 +223,15 @@ footer a{color:var(--ink2)}
   <span class="sbtop-cur">创业科创轮动</span>
 </header>
 <div class="wrap">
-<header>
-  <h1>创业科创红利轮动 · 创业板 + 科创板 × 红利低波50</h1>
+<header class="hd">
+  <h1>创业科创红利轮动 <span class="h1sub">· 创业板 + 科创板 × 红利低波50</span></h1>
   <p class="sub">159915 创业板 ETF 50% + 588080 科创板50 ETF 50%（双进攻） × 515450 红利低波50 ETF（防守）｜历史回测可视化总览</p>
   <div class="meta">
-    <span>区间 2020-11-16 → 2026-12-29</span><span>1485 个交易日 · 约 6.09 年</span>
-    <span>27 段持仓 · 26 次切换</span><span>本金 10 万（双创各 5 万）</span><span>信号日收盘成交口径</span>
+    <span>区间 <b>2020-11-16 → 2026-12-29</b></span>
+    <span><b>1485</b> 个交易日 · 约 6.09 年</span>
+    <span><b>27</b> 段持仓 · <b>26</b> 次切换</span>
+    <span>本金 <b>10 万</b>（双创各 5 万）</span>
+    <span>信号日收盘成交口径</span>
   </div>
 </header>
 <div class="ptoc" id="ptoc">
@@ -156,44 +240,53 @@ footer a{color:var(--ink2)}
 </div>
 
 <div class="cards">
-  <div class="card"><p class="lbl">复利年化（CAGR）</p><p class="val">30.65%</p><p class="foot">244 交易日 / 年</p></div>
-  <div class="card"><p class="lbl">期末账户</p><p class="val">50.77 万</p><p class="foot">净值 5.0772× · 双创各 5 万起步</p></div>
-  <div class="card"><p class="lbl">净收益</p><p class="val">40.77 万</p><p class="foot">总收益率 +407.72%</p></div>
-  <div class="card"><p class="lbl">最大回撤</p><p class="val" style="color:var(--down)">21.94%</p><p class="foot">2024-10-08 → 2024-10-16</p></div>
-  <div class="card" title="按当前持仓 515450 红利低波50 当日收盘涨跌（1.539 → 1.539，2026-12-29）折算账户 507,722 元；每个交易日 18:00 收盘数据刷新后更新"><p class="lbl">今日收益<span class="b18">18:00 后</span></p><p class="val">+0.00%</p><p class="foot">+0 元 · 12-29 收盘</p></div>
+  <div class="card"><p class="lbl">复利年化 <span class="b18">CAGR</span></p><p class="val up">30.65<small>%</small></p><p class="foot">244 交易日 / 年</p></div>
+  <div class="card"><p class="lbl">期末账户</p><p class="val">50.77<small>万</small></p><p class="foot">净值 5.0772×</p></div>
+  <div class="card"><p class="lbl">净收益</p><p class="val up">40.77<small>万</small></p><p class="foot">总收益率 +407.72%</p></div>
+  <div class="card"><p class="lbl">最大回撤</p><p class="val down">21.94<small>%</small></p><p class="foot"><span class="nw">2024-10-08</span> → <span class="nw">2024-10-16</span></p></div>
+  <div class="card today" title="按当前持仓 515450 红利低波50 当日收盘涨跌（1.539 → 1.539，2026-12-29）折算账户 507,722 元；每个交易日 18:00 收盘数据刷新后更新"><p class="lbl">今日收益<span class="b18">18:00 后</span></p><p class="val" style="color:var(--ink3)">0.00%</p><p class="foot">0 元 · 12-29 收盘</p></div>
 </div>
 
 <section id="logic">
   <h2>① 切换逻辑</h2>
   <p class="desc">每天收盘后只判定一次，信号只由创业板 159915 的 MA40 规则产生。有信号：总资金按 50% / 50% 同时买入 159915 与 588080（双进攻）；无信号：总资金全部买入 515450（防守）。每次切换都按当时总资金重新 50/50 分配。</p>
-  <div class="figure"><svg viewBox="0 0 680 326" width="100%" role="img" xmlns="http://www.w3.org/2000/svg">
-<title>创业科创红利轮动切换逻辑</title><desc>每日收盘后用创业板 159915 的 MA40 规则判定信号：有信号时总资金 50% 买 159915、50% 买 588080，每次切换按 50/50 再平衡；无信号时全部买 515450 红利低波50。</desc>
-<defs><marker id="ar1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker></defs>
-<text class="th" x="40" y="36" style="fill:var(--ink)">创业科创红利轮动切换逻辑：信号只看创业板 159915</text>
-<rect x="170" y="54" width="340" height="56" rx="12" style="fill:var(--card);stroke:var(--line);stroke-width:.5"/>
-<text class="th" x="340" y="74" text-anchor="middle" dominant-baseline="central" style="fill:var(--ink)">① 每日收盘后判定一次</text>
-<text class="ts" x="340" y="94" text-anchor="middle" dominant-baseline="central" style="fill:var(--ink2)">只看 159915：收盘 vs MA40×1.03 / MA40×0.97 / 吊灯线</text>
-<path d="M270 110 C270 138 160 134 160 160" fill="none" stroke="var(--blue)" stroke-width="1.5" marker-end="url(#ar1)"/>
-<path d="M410 110 C410 138 520 134 520 160" fill="none" stroke="var(--red)" stroke-width="1.5" marker-end="url(#ar1)"/>
-<text class="ts" x="40" y="134" style="fill:var(--blue)">无信号</text>
-<text class="ts" x="40" y="150" style="fill:var(--blue)">破趋势线 / 吊灯线</text>
-<text class="ts" x="640" y="134" text-anchor="end" style="fill:var(--red)">有信号</text>
-<text class="ts" x="640" y="150" text-anchor="end" style="fill:var(--red)">收盘 ＞ MA40×1.03</text>
-<rect x="30" y="162" width="270" height="78" rx="12" style="fill:var(--card);stroke:var(--blue);stroke-width:1.2"/>
-<text class="ts" x="165" y="182" text-anchor="middle" dominant-baseline="central" style="fill:var(--ink2)">信号关闭 · 防守</text>
-<text class="th" x="165" y="205" text-anchor="middle" dominant-baseline="central" style="fill:var(--ink)">100% 515450</text>
-<text class="ts" x="165" y="225" text-anchor="middle" dominant-baseline="central" style="fill:var(--ink2)">红利低波50 · 10 万全部买红利</text>
-<rect x="380" y="162" width="270" height="78" rx="12" style="fill:var(--card);stroke:var(--red);stroke-width:1.2"/>
-<text class="ts" x="515" y="182" text-anchor="middle" dominant-baseline="central" style="fill:var(--ink2)">信号打开 · 双进攻</text>
-<text class="th" x="515" y="205" text-anchor="middle" dominant-baseline="central" style="fill:var(--ink)">50% 159915 + 50% 588080</text>
-<text class="ts" x="515" y="225" text-anchor="middle" dominant-baseline="central" style="fill:var(--ink2)">创业板 + 科创板50 · 各 5 万</text>
-<path d="M378 190 L304 190" fill="none" stroke="var(--blue)" stroke-width="1.2" marker-end="url(#ar1)"/>
-<path d="M304 212 L378 212" fill="none" stroke="var(--red)" stroke-width="1.2" marker-end="url(#ar1)"/>
-<text class="ts" x="341" y="203" text-anchor="middle" style="fill:var(--ink3)">26 次切换</text>
-<rect x="40" y="256" width="600" height="54" rx="12" style="fill:var(--card);stroke:var(--line);stroke-width:.5"/>
-<text class="ts" x="60" y="275" dominant-baseline="central" style="font-size:13px;fill:var(--ink)">③ 每次切换按当时总资金重新 50/50 分给两条腿；其余交易日维持原持仓</text>
-<text class="ts" x="60" y="295" dominant-baseline="central" style="fill:var(--ink2)">始终 100% 满仓、不留现金｜按信号日收盘成交｜2020-11-16 起共 27 段 = 1 次建仓 + 26 次切换</text>
-</svg></div>
+  <div class="figure"><svg viewBox="0 0 960 232" width="100%" role="img" xmlns="http://www.w3.org/2000/svg">
+<title>切换逻辑</title><desc>每日收盘后用创业板 159915 的 MA40 规则判定信号：有信号时总资金 50% 买 159915、50% 买 588080，每次切换按 50/50 再平衡；无信号时全部买 515450 红利低波50。</desc>
+<defs>
+  <marker id="kcAb" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9z" fill="#2f6fd0"/></marker>
+  <marker id="kcAr" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9z" fill="#d9363e"/></marker>
+  <marker id="kcAm" markerWidth="8" markerHeight="8" refX="6.5" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="#9aa2b1"/></marker>
+  <marker id="kcAm2" markerWidth="8" markerHeight="8" refX="1.5" refY="4" orient="auto"><path d="M8 0L0 4L8 8z" fill="#9aa2b1"/></marker>
+</defs>
+<rect x="300" y="10" width="360" height="72" rx="14" style="fill:var(--card-soft);stroke:var(--line)"/>
+<circle cx="338" cy="35" r="9" style="fill:var(--accent)"/>
+<text x="338" y="38.5" font-size="10" font-weight="700" text-anchor="middle" style="fill:#fff">1</text>
+<text x="354" y="39.5" font-size="13.5" font-weight="650" style="fill:var(--ink)">每日收盘后判定一次</text>
+<text x="480" y="62" font-size="11.5" text-anchor="middle" style="fill:var(--ink3)">只看 159915：收盘 vs MA40×1.03 / MA40×0.97 / 吊灯线</text>
+<path d="M330 82 C 300 106, 250 112, 222 142" fill="none" stroke="#2f6fd0" stroke-width="1.7" marker-end="url(#kcAb)"/>
+<text x="246" y="106" font-size="10.5" font-weight="600" text-anchor="end" style="fill:var(--blue)">无信号</text>
+<text x="246" y="120" font-size="10.5" text-anchor="end" style="fill:var(--blue)">破趋势线 / 吊灯线</text>
+<rect x="24" y="146" width="420" height="80" rx="14" style="fill:var(--accent-2);stroke:var(--accent-3)"/>
+<rect x="24" y="146" width="4" height="80" rx="2" style="fill:var(--accent)" opacity=".7"/>
+<text x="234" y="172" font-size="12" font-weight="600" text-anchor="middle" style="fill:var(--blue)">信号关闭 · 防守</text>
+<text x="234" y="196" font-size="15" font-weight="700" text-anchor="middle" style="fill:var(--ink)">100% 515450</text>
+<text x="234" y="215" font-size="11" text-anchor="middle" style="fill:var(--ink3)">红利低波50 · 10 万全部买红利</text>
+<path d="M630 82 C 660 106, 710 112, 738 142" fill="none" stroke="#d9363e" stroke-width="1.7" marker-end="url(#kcAr)"/>
+<text x="714" y="106" font-size="10.5" font-weight="600" style="fill:var(--up)">有信号</text>
+<text x="714" y="120" font-size="10.5" style="fill:var(--up)">收盘 &gt; MA40×1.03</text>
+<rect x="516" y="146" width="420" height="80" rx="14" style="fill:var(--up-soft);stroke:var(--line)"/>
+<rect x="932" y="146" width="4" height="80" rx="2" style="fill:var(--up)" opacity=".7"/>
+<text x="726" y="172" font-size="12" font-weight="600" text-anchor="middle" style="fill:var(--up)">信号打开 · 双进攻</text>
+<text x="726" y="196" font-size="15" font-weight="700" text-anchor="middle" style="fill:var(--ink)">50% 159915 ＋ 50% 588080</text>
+<text x="726" y="215" font-size="11" text-anchor="middle" style="fill:var(--ink3)">创业板 ＋ 科创板50 · 各 5 万</text>
+<line x1="458" y1="170" x2="502" y2="170" stroke="#9aa2b1" stroke-width="1.4" marker-end="url(#kcAm)"/>
+<line x1="502" y1="196" x2="458" y2="196" stroke="#9aa2b1" stroke-width="1.4" marker-end="url(#kcAm2)"/>
+<rect x="444" y="176" width="72" height="16" rx="8" style="fill:var(--card)"/>
+<text x="480" y="188" font-size="10.5" text-anchor="middle" style="fill:var(--ink3)">26 次切换</text>
+</svg>
+    <div class="hintbox"><svg viewBox="0 0 16 16" fill="none" stroke="var(--accent)" stroke-width="1.5" stroke-linecap="round"><circle cx="8" cy="8" r="5.6"/><path d="M8 7.2V11M8 5.2v.2"/></svg>
+      每次切换按总资金重新 50 / 50 分配；其余交易日维持原持仓，不做再平衡、不加杠杆。</div>
+  </div>
 </section>
 
 <section id="etf">
@@ -559,7 +652,7 @@ footer a{color:var(--ink2)}
   </table></div>
 
   <div style="margin-top:28px;padding-top:22px;border-top:1px solid var(--line2)">
-    <h2 style="font-size:16px">卖点规则切换 · 仅吊灯 3.4ATR</h2>
+    <h2 style="margin-top:26px">卖点规则切换 · 仅吊灯 3.4ATR</h2>
     <p class="desc">把创业板 159915 的卖点从「破位线 + 吊灯3.5」换成「仅吊灯3.4（买点不变）」，其余框架、区间、成本完全相同。点按钮切换指标卡与曲线高亮。</p>
     <div class="tabs" id="cmpTabs">
       <button type="button" data-k="base" class="on">默认 · 破位+吊灯3.5</button>
@@ -674,7 +767,7 @@ footer a{color:var(--ink2)}
 </section>
 
 <footer>
-  生成时间 2026-12-29 21:40 ｜ 由 scripts/build_kc_report.py 生成，工作日 19:30 随收盘刷新自动重算 ｜
+  生成时间 2026-12-29 23:40 ｜ 由 scripts/build_kc_report.py 生成，工作日 19:30 随收盘刷新自动重算 ｜
   <a href="index.html">今日页</a> · <a href="research.html">回测研究</a> · <a href="rotation.html">创业红利轮动</a>
 </footer>
 </div>
@@ -924,12 +1017,12 @@ sws.forEach(function(el){
   function setCmp(k){
     var d = CMPDATA[k];
     if(!d) return;
-    document.getElementById('cmpCagr').textContent  = d.cagr.toFixed(2) + '%';
-    document.getElementById('cmpEnd').textContent   = d.end.toFixed(2) + ' 万';
+    document.getElementById('cmpCagr').innerHTML    = d.cagr.toFixed(2) + '<small>%</small>';
+    document.getElementById('cmpEnd').innerHTML     = d.end.toFixed(2) + '<small>万</small>';
     document.getElementById('cmpNav').textContent   = '净值 ' + d.nav.toFixed(4) + '×';
-    document.getElementById('cmpTotal').textContent = '+' + d.total.toFixed(1) + '%';
+    document.getElementById('cmpTotal').innerHTML   = '+' + d.total.toFixed(1) + '<small>%</small>';
     document.getElementById('cmpTurns').textContent = d.turns + ' 次换仓';
-    document.getElementById('cmpMdd').textContent   = d.mdd.toFixed(2) + '%';
+    document.getElementById('cmpMdd').innerHTML     = d.mdd.toFixed(2) + '<small>%</small>';
     document.getElementById('cmpCalmar').textContent= 'Calmar ' + d.calmar.toFixed(2);
     var pb = document.getElementById('cmpPolyB');
     var pc = document.getElementById('cmpPolyCh');

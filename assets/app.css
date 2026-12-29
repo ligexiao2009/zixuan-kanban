@@ -1,22 +1,22 @@
 /* 自选监控台 · 共用样式（index.html / research.html） */
   :root{
-    --bg:#f5f6f8;
+    --bg:#f4f5f8;
     --card:#ffffff;
-    --card-soft:#fafbfc;
-    --line:#e7e9ef;
-    --line-soft:#eef0f4;
-    --ink:#111318;
-    --ink-2:#555c6a;
-    --ink-3:#6b7280;
-    --up:#d9363e;  --up-soft:#fdecec;
-    --dn:#0f9d58;  --dn-soft:#e8f6ee;
-    --flat:#6b7280;
-    --accent:#2f4fd8; --accent-soft:#eef2ff; --accent-line:#d6dffb;
+    --card-soft:#f8f9fb;
+    --line:#e8eaf0;
+    --line-soft:#f0f1f5;
+    --ink:#0f1218;
+    --ink-2:#4b5262;
+    --ink-3:#7c8494;
+    --up:#d9363e;  --up-soft:#fdeeee;
+    --dn:#0f9d58;  --dn-soft:#e9f7ef;
+    --flat:#7c8494; --flat-soft:#f1f2f6;
+    --accent:#2f4fd8; --accent-soft:#eef1fe; --accent-line:#d9e0fc;
     --warn:#b06a12; --warn-soft:#fdf4e4; --warn-line:#f0dcb8;
     /* 创业红利比图里两条指数腿：暖色＝成长、冷色＝红利，与站内温度色阶同源 */
     --dr-cy:#c2410c; --dr-dv:#2f6fd0;
-    --shadow:0 1px 2px rgba(17,24,39,.04), 0 10px 28px -18px rgba(17,24,39,.14);
-    --shadow-hi:0 2px 6px rgba(17,24,39,.06), 0 18px 40px -20px rgba(17,24,39,.22);
+    --shadow:0 1px 2px rgba(16,24,40,.03), 0 10px 26px -22px rgba(16,24,40,.28);
+    --shadow-hi:0 2px 6px rgba(16,24,40,.06), 0 16px 34px -20px rgba(16,24,40,.22);
     --r:14px;
   }
   [data-theme=dark]{
@@ -30,7 +30,7 @@
     --ink-3:#9aa2b1;
     --up:#f0616b;  --up-soft:#2a1a1d;
     --dn:#2eb37b;  --dn-soft:#12251c;
-    --flat:#9aa2b1;
+    --flat:#9aa2b1; --flat-soft:#20242d;
     --accent:#8ba3ff; --accent-soft:#1a2033; --accent-line:#2c3654;
     --warn:#e0a34a; --warn-soft:#2a2116; --warn-line:#453520;
     --dr-cy:#ff8f63; --dr-dv:#7aa7ff;
@@ -54,7 +54,6 @@
   }
   [data-theme=dark] .panel,
   [data-theme=dark] .split{background:linear-gradient(180deg,#171b22 0%,#14171d 100%)}
-  [data-theme=dark] .pill{background:linear-gradient(180deg,#191d25 0%,#15181f 100%)}
   html{-webkit-text-size-adjust:100%}
   body{
     background:var(--bg);
@@ -75,7 +74,7 @@
       radial-gradient(760px 340px at 12% -6%, rgba(90,120,255,.12), transparent 62%),
       radial-gradient(620px 300px at 92% 0%, rgba(240,97,107,.08), transparent 60%);
   }
-  .wrap{position:relative;z-index:1;max-width:var(--col-w);margin:0 auto;padding:34px 22px 72px}
+  .wrap{position:relative;z-index:1;max-width:var(--col-w);margin:0 auto;padding:28px 22px 64px}
 
   /* ---------- 顶部 ---------- */
   body.pg-index .top .brand .mark,body.pg-research .top .brand .mark{display:none}
@@ -88,7 +87,7 @@
     display:flex;align-items:center;justify-content:center;color:#fff;
   }
   .mark svg{width:19px;height:19px;display:block}
-  h1{font-size:23px;font-weight:650;letter-spacing:-.6px;line-height:1.25}
+  h1{font-size:26px;font-weight:650;letter-spacing:-.4px;line-height:1.25}
   .sub{color:var(--ink-3);font-size:12.5px;margin-top:6px;display:flex;gap:9px;align-items:center;flex-wrap:wrap}
   .sub i{width:3px;height:3px;border-radius:50%;background:var(--ink-3);opacity:.55;display:inline-block}
 
@@ -96,64 +95,68 @@
   .stamp{display:flex;gap:7px;align-items:center}
   #dataStamp,#lv-ts{display:none}
   .tag{
-    font-size:11.5px;padding:5px 10px;border-radius:8px;background:var(--card);
-    border:1px solid var(--line);color:var(--ink-2);white-space:nowrap;
-    font-variant-numeric:tabular-nums;box-shadow:var(--shadow);
+    display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 11px;border-radius:10px;background:var(--card);
+    border:1px solid var(--line);color:var(--ink-2);white-space:nowrap;font-size:11.5px;
+    font-variant-numeric:tabular-nums;box-shadow:none;
   }
-  .tag.live{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent);font-weight:500}
+  .tag.live{background:var(--dn-soft);border-color:transparent;color:var(--dn);font-weight:600}
+  /* 深色下 --accent 为浅蓝，主按钮文字改用深色 */
+  [data-theme=dark] .lv-ref,[data-theme=dark] .lv-ref:hover{color:#0d0f13}
   .theme-btn{
-    width:32px;height:32px;border-radius:9px;border:1px solid var(--line);background:var(--card);
+    width:32px;height:32px;border-radius:10px;border:1px solid var(--line);background:var(--card);
     color:var(--ink-2);cursor:pointer;display:flex;align-items:center;justify-content:center;
-    box-shadow:var(--shadow);transition:.16s;
+    box-shadow:none;transition:.16s;
   }
   .theme-btn:hover{color:var(--ink);border-color:var(--ink-3);transform:translateY(-1px)}
   .theme-btn svg{width:15px;height:15px}
 
   /* ---------- KPI ---------- */
-  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+  .kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
   .kpi{
     position:relative;border:1px solid var(--line);border-radius:var(--r);
-    padding:16px 17px 15px;box-shadow:var(--shadow);overflow:hidden;
-    transition:box-shadow .18s, transform .18s;
-    background:
-      radial-gradient(130% 90% at 92% -20%, rgba(var(--tint,120,130,150),.18), transparent 62%),
-      radial-gradient(120% 120% at 0% 130%, rgba(var(--tint,120,130,150),.05), transparent 50%),
-      linear-gradient(180deg,#ffffff 0%,#fcfcfe 100%);
+    padding:15px 17px 14px;box-shadow:var(--shadow);overflow:hidden;
+    transition:box-shadow .18s, transform .18s;background:var(--card);
   }
+  .kpi::after{content:"";position:absolute;right:-28px;top:-42px;width:150px;height:112px;border-radius:50%;
+    background:radial-gradient(closest-side, rgba(var(--tint,120,130,150),.10), transparent 72%);pointer-events:none}
   .kpi:hover{box-shadow:var(--shadow-hi);transform:translateY(-1px)}
-  /* 卡片染色只做身份识别：第 3 张原来用绿色，会和「跌」抢语义，改中性灰 */
-  .kpi:nth-child(1){--tint:51,85,224}
+  /* 卡片染色只做身份识别，不抢涨跌语义 */
+  .kpi:nth-child(1){--tint:47,79,216}
   .kpi:nth-child(2){--tint:217,54,62}
-  .kpi:nth-child(3){--tint:120,128,145}
-  .kpi:nth-child(4){--tint:139,109,214}
-  .kpi .l{font-size:11px;color:var(--ink-3);letter-spacing:.3px;margin-bottom:7px;font-weight:500}
-  .kpi .v{font-size:24px;font-weight:650;letter-spacing:-.7px;font-variant-numeric:tabular-nums;line-height:1.2}
-  .kpi .m{font-size:11px;color:var(--ink-3);margin-top:5px;font-variant-numeric:tabular-nums}
+  .kpi:nth-child(3){--tint:217,54,62}
+  .kpi:nth-child(4){--tint:15,157,88}
+  .kpi .l{font-size:12px;color:var(--ink-3);margin-bottom:7px;font-weight:400}
+  .kpi .v{font-size:29px;font-weight:650;letter-spacing:-.6px;font-variant-numeric:tabular-nums;line-height:1.18}
+  .kpi .m{font-size:11.5px;color:var(--ink-3);margin-top:5px;font-variant-numeric:tabular-nums}
 
-  /* ---------- 指数条 ---------- */
+  /* ---------- 指数条（一张卡内的紧凑行情带） ---------- */
   .strip{
-    display:flex;gap:9px;overflow-x:auto;padding:2px 2px 8px;margin-bottom:20px;
-    scrollbar-width:none;-webkit-overflow-scrolling:touch;
+    display:flex;gap:0;overflow:hidden;margin-bottom:20px;
+    background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);
   }
-  .strip::-webkit-scrollbar{display:none}
   .pill{
-    position:relative;flex:1 1 0;min-width:112px;border:1px solid var(--line);border-radius:11px;
-    padding:10px 14px;box-shadow:var(--shadow);transition:.16s;
-    background:linear-gradient(180deg,#ffffff 0%,#fdfdff 100%);
+    position:relative;flex:1 1 0;min-width:0;padding:10px 9px 11px;border-right:1px solid var(--line-soft);
+    display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"n n" "p c";
+    column-gap:2px;row-gap:5px;align-items:baseline;transition:background .16s;
   }
-  .pill:hover{border-color:var(--ink-3);transform:translateY(-1px)}
-  .pill .n{font-size:11px;color:var(--ink-3);white-space:nowrap;letter-spacing:.2px}
-  .pill.has-lag .n{padding-right:40px}
+  .pill:last-child{border-right:0}
+  .pill:hover{background:var(--card-soft)}
+  .pill .n{grid-area:n;font-size:11px;color:var(--ink-3);white-space:nowrap;letter-spacing:.1px;overflow:hidden;text-overflow:ellipsis}
+  .pill.has-lag .n{padding-right:36px}
   .pill .lag{
-    position:absolute;top:7px;right:7px;padding:0 3px;border:1px solid var(--line);border-radius:4px;
-    font-size:8.5px;line-height:12px;font-weight:500;color:var(--ink-3);letter-spacing:0;
-    background:var(--bg);white-space:nowrap;cursor:default;
+    position:absolute;top:8px;right:8px;padding:0 3px;border:1px solid var(--line);border-radius:4px;
+    font-size:8.5px;line-height:13px;font-weight:500;color:var(--ink-3);letter-spacing:0;
+    background:var(--card-soft);white-space:nowrap;cursor:default;
   }
-  .pill .p{font-size:14.5px;font-weight:600;font-variant-numeric:tabular-nums;margin-top:3px;letter-spacing:-.3px}
-  .pill .c{font-size:11.5px;font-variant-numeric:tabular-nums;margin-top:1px;font-weight:500}
+  .pill .p{grid-area:p;font-size:12.5px;font-weight:650;font-variant-numeric:tabular-nums;letter-spacing:-.3px;white-space:nowrap}
+  .pill .c{
+    grid-area:c;justify-self:end;font-size:9.5px;font-weight:650;padding:1px 3px;border-radius:5px;
+    font-variant-numeric:tabular-nums;white-space:nowrap;
+  }
+  .pill .c.up{background:var(--up-soft)} .pill .c.dn{background:var(--dn-soft)} .pill .c.flat{background:var(--flat-soft)}
   .pill .p,.pill .c{will-change:transform}
-  .pill.flash-up{border-color:var(--up)}
-  .pill.flash-dn{border-color:var(--dn)}
+  .pill.flash-up{background:var(--up-soft)}
+  .pill.flash-dn{background:var(--dn-soft)}
   .pill.flash-up .p,.pill.flash-up .c{animation:pillUp .9s ease-out}
   .pill.flash-dn .p,.pill.flash-dn .c{animation:pillDn .9s ease-out}
   @keyframes pillUp{0%{color:var(--up);transform:translateY(3px)}55%{color:var(--up)}100%{transform:none}}
@@ -164,10 +167,10 @@
 
   /* ---------- 区块标题 ---------- */
   h2{
-    font-size:13.5px;font-weight:600;letter-spacing:-.1px;margin:30px 0 13px;
+    font-size:14.5px;font-weight:650;letter-spacing:.1px;margin:24px 0 10px;
     display:flex;align-items:center;gap:9px;
   }
-  h2::before{content:"";width:3px;height:14px;border-radius:2px;background:var(--ink);opacity:.85}
+  h2::before{content:"";width:3px;height:14px;border-radius:3px;background:var(--accent)}
   h2 .cnt{font-size:11.5px;font-weight:400;color:var(--ink-3);letter-spacing:0}
 
   /* ---------- 分组卡片 ---------- */
@@ -258,7 +261,7 @@
     background:var(--card);color:var(--ink-2);cursor:pointer;transition:.14s;white-space:nowrap;
   }
   .chip:hover{border-color:var(--ink-3);color:var(--ink)}
-  .chip.on{background:var(--ink);border-color:var(--ink);color:var(--card);font-weight:500}
+  .chip.on{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent);font-weight:600}
 
   /* MACD 筛选独占一行：分组 chips 已经占满一行，挤在一起两边都不好点 */
   .chips-macd{
@@ -643,19 +646,32 @@
   @media(max-width:1080px){
     .grid{grid-template-columns:repeat(4,1fr)}
   }
+  /* 指数条 8 格：1280 附近每格变窄，先收紧字号与内边距；再窄则改为可横向滑动，避免价格与涨跌幅互相压字 */
+  @media(max-width:1300px){
+    .pill{padding:10px 8px 11px}
+    .pill .p{font-size:12px}
+    .pill .c{font-size:9px;padding:1px 2.5px}
+  }
+  @media(max-width:1229px){
+    .strip{overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+    .strip::-webkit-scrollbar{display:none}
+    .pill{flex:1 0 132px}
+  }
   @media(max-width:900px){
     .wrap{padding:24px 22px 60px}
     .kpis{grid-template-columns:repeat(2,1fr)}
     .grid{grid-template-columns:repeat(2,1fr)}
-    .strip{flex-wrap:wrap}
-    .pill{flex:1 1 20%}
+    .strip{overflow-x:auto;scrollbar-width:none}
+    .pill{flex:1 0 132px}
+    .shrow{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .bt-cmp{grid-template-columns:repeat(3,minmax(0,1fr))}
     .alert{grid-template-columns:1fr}
     .srow,.saxis{grid-template-columns:82px 1fr 70px;gap:10px}
     .bhead,.brow{grid-template-columns:minmax(0,1.35fr) 60px 60px 60px 100px;gap:8px;padding:10px 13px}
     .bhead div:nth-child(6),.brow .bb{display:none}
     .bhead .bhs{font-size:9.5px;line-height:1.3}
     .dgrid{grid-template-columns:1fr 1fr}
-    h1{font-size:20px}
+    h1{font-size:22px}
     thead th:first-child{position:sticky;left:0;z-index:3;background:var(--card-soft)}
     tbody td:first-child{position:sticky;left:0;background:var(--card);z-index:1}
     tbody tr:hover td:first-child{background:var(--card-soft)}
@@ -664,12 +680,18 @@
   @media(max-width:560px){
     .kpis{grid-template-columns:1fr 1fr;gap:9px}
     .kpi{padding:13px 13px 12px}
-    .kpi .v{font-size:20px}
+    .kpi .v{font-size:22px}
+    .bt-cmp{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+    .bt-chip{padding:11px 13px 10px}
     .grid{grid-template-columns:1fr 1fr;gap:9px}
     .gcard{padding:12px}
     .gcard .gv{font-size:18px}
     .mark{display:none}
-    .pill{flex:1 1 30%}
+    .pill{flex:1 0 132px;padding:10px 10px 11px}
+    .tools{gap:5px}
+    .stamp{gap:5px}
+    .tag{padding:0 9px}
+    .theme-btn{width:30px;height:30px}
     .bhead{top:var(--ptoc-h, 46px)}    .bt-legend{margin:-4px 0 14px;gap:8px}
     .bt-legend .ramp{width:96px}
   }
@@ -737,12 +759,15 @@
     .dv-row{flex:1 1 44%}
   }
 
-  /* 回测中心 Tab */
-  .bt-tabs{display:flex;gap:8px;margin:2px 0 16px;flex-wrap:wrap}
-  .bt-tabs button{padding:7px 20px;border-radius:999px;border:1px solid var(--line);
-    background:var(--card);color:var(--ink-2);font-size:13px;font-weight:600;cursor:pointer;transition:.14s}
-  .bt-tabs button:hover{border-color:var(--ink-3);color:var(--ink)}
-  .bt-tabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  /* 回测中心 Tab：全站统一分段控件 */
+  .bt-tabs{display:inline-flex;gap:2px;flex-wrap:wrap;max-width:100%;margin:2px 0 16px;padding:3px;border-radius:10px;background:#eceef3}
+  .bt-tabs button{height:30px;padding:0 14px;border:0;border-radius:8px;background:transparent;
+    color:var(--ink-2);font-size:12.5px;font-weight:500;cursor:pointer;transition:.14s;white-space:nowrap;font-family:inherit}
+  .bt-tabs button:hover{color:var(--ink)}
+  .bt-tabs button.on{background:var(--card);color:var(--ink);font-weight:600;
+    box-shadow:0 1px 2px rgba(16,24,40,.12),0 0 0 .5px rgba(16,24,40,.04)}
+  [data-theme=dark] .bt-tabs{background:var(--line-soft)}
+  [data-theme=dark] .bt-tabs button.on{background:#2a2f3a}
   .bt-pane[hidden]{display:none}
   .bt-stamp{display:flex;align-items:center;gap:9px;flex-wrap:wrap;font-size:11.5px;line-height:1.7;
     color:var(--ink-3);margin:0 0 12px;padding:7px 11px;border:1px solid var(--line-soft);
@@ -758,26 +783,25 @@
     white-space:nowrap;font-weight:600}
   .bt-stamp .st.ok{color:var(--dn);border-color:rgba(15,157,88,.35);background:var(--dn-soft)}
   .bt-stamp .st.warn{color:var(--warn);border-color:var(--warn-line);background:var(--warn-soft)}
-  .bt-cmp{display:flex;gap:8px;margin:-8px 0 16px;flex-wrap:wrap}
-  .bt-chip{flex:1 1 150px;min-width:140px;border:1px solid var(--line);border-radius:10px;
-    padding:8px 12px 10px;background:var(--card);cursor:pointer;transition:.14s}
+  .bt-cmp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:-8px 0 16px}
+  .bt-chip{position:relative;min-width:0;border:1px solid var(--line);border-radius:var(--r);
+    padding:13px 16px 12px;background:var(--card);cursor:pointer;transition:.14s;box-shadow:var(--shadow)}
   .bt-chip:hover{border-color:var(--ink-3)}
-  .bt-chip.on{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+  .bt-chip.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft),var(--shadow)}
   .bt-chip .t1{display:flex;justify-content:space-between;align-items:baseline;gap:6px}
-  .bt-chip .nm{font-size:12px;font-weight:600;color:var(--ink-2)}
-  .bt-chip .tv{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}
-  .bt-chip .src{font-size:10.5px;color:var(--ink-3);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bt-chip .nm{font-size:12.5px;font-weight:600;color:var(--ink)}
+  .bt-chip .tv{font-size:21px;font-weight:700;font-variant-numeric:tabular-nums}
+  .bt-chip .src{font-size:11px;color:var(--ink-3);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   /* 温度条＝刻度尺：底纹是整条冷→热渐变，指针落在当前位置，不再用「填满多少」的进度条读法 */
-  .bt-chip .bar{position:relative;height:5px;border-radius:3px;margin-top:7px;
-    background:linear-gradient(90deg,#cfe0f7 0%,#cfe9ec 26%,#e2e5ea 50%,#f6e3c9 74%,#f8d6c6 100%)}
-  .bt-chip .bar i{position:absolute;top:-3px;width:2px;height:11px;border-radius:1px;
-    transform:translateX(-1px);box-shadow:0 0 0 1.5px var(--card)}
-  [data-theme=dark] .bt-chip .bar{
-    background:linear-gradient(90deg,#24354e 0%,#1e3a44 26%,#2a2f39 50%,#3e3222 74%,#4a2c23 100%)}
+  .bt-chip .bar{position:relative;height:5px;border-radius:4px;margin-top:11px;
+    background:linear-gradient(90deg,#2f6fd0 0%,#e0a63f 55%,#d9363e 100%)}
+  .bt-chip .bar i{position:absolute;top:-3px;width:11px;height:11px;border-radius:50%;
+    transform:translateX(-50%);background:var(--card);border:2px solid var(--ink);box-shadow:none}
+  [data-theme=dark] .bt-chip .bar{background:linear-gradient(90deg,#3f6fd0 0%,#c9953f 55%,#e05a5a 100%)}
   .bt-legend{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:-6px 0 16px;
     font-size:11px;color:var(--ink-3)}
   .bt-legend .ramp{width:132px;height:6px;border-radius:3px;flex:0 0 auto;
-    background:linear-gradient(90deg,#2f6fd0,#1c7f93,#8b92a1,#9a6512,#c2410c)}
+    background:linear-gradient(90deg,#2f6fd0,#e0a63f,#d9363e)}
   .bt-legend .cap{display:inline-flex;align-items:center;gap:5px}
   .bt-legend .cap em{font-style:normal;color:var(--ink-2);font-weight:600}
   .bt-legend .sep{width:1px;height:11px;background:var(--line);flex:0 0 auto}
@@ -942,19 +966,21 @@
 
   /* ---------- ETF 份额 ---------- */
   /* 浮层要能溢出面板，否则被 .panel 的 overflow:hidden 裁掉 */
-  .panel.shbox{overflow:visible;padding:13px 15px 12px}
-  .shrow{display:flex;flex-wrap:wrap;gap:8px}
-  .schip{position:relative;flex:1 1 148px;min-width:136px;padding:8px 11px 9px;
-    border:1px solid var(--line-soft);border-radius:9px;background:var(--card-soft)}
-  .schip:hover{border-color:var(--line)}
-  .schip .sn{font-size:11px;color:var(--ink-2);white-space:nowrap;overflow:hidden;
+  .panel.shbox{overflow:visible;padding:14px 15px 15px}
+  .shrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+  .schip{position:relative;min-width:0;padding:12px 14px 13px;
+    border:1px solid var(--line);border-radius:12px;background:var(--card);
+    display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:6px;row-gap:5px;align-items:center}
+  .schip:hover{border-color:var(--ink-3)}
+  .schip .sn{grid-column:1;grid-row:1;font-size:11.5px;color:var(--ink-3);white-space:nowrap;overflow:hidden;
     text-overflow:ellipsis}
-  .schip .sv{font-size:18px;font-weight:650;line-height:1.25;margin-top:1px;
+  .schip .sv{grid-column:1/-1;grid-row:2;font-size:19px;font-weight:650;line-height:1.2;
     letter-spacing:-.3px;font-variant-numeric:tabular-nums}
-  .schip .sv span{font-size:10px;font-weight:500;color:var(--ink-3);margin-left:2px;letter-spacing:0}
-  .schip .sd{font-size:10.5px;color:var(--ink-3);font-variant-numeric:tabular-nums;margin-top:1px}
-  .schip .sd.up{color:var(--up)}
-  .schip .sd.dn{color:var(--dn)}
+  .schip .sv span{font-size:11px;font-weight:400;color:var(--ink-3);margin-left:3px;letter-spacing:0}
+  .schip .sd{grid-column:2;grid-row:1;justify-self:end;font-size:10px;font-weight:650;padding:1px 5px;
+    border-radius:5px;background:var(--flat-soft);color:var(--ink-3);font-variant-numeric:tabular-nums}
+  .schip .sd.up{background:var(--up-soft);color:var(--up)}
+  .schip .sd.dn{background:var(--dn-soft);color:var(--dn)}
   .schip .stip{display:none;position:absolute;left:0;top:calc(100% + 5px);z-index:20;
     width:196px;padding:8px 11px;border:1px solid var(--line);border-radius:9px;
     background:var(--card);box-shadow:0 6px 18px rgba(0,0,0,.14);
@@ -1036,8 +1062,8 @@
     h2#sec-bt{flex-wrap:wrap;row-gap:3px;align-items:flex-start}
     h2#sec-bt > .cnt{flex:1 1 100%;margin-left:12px;line-height:1.55;padding-right:2px;text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere}
     /* tab 三等分铺满一行，右端不再剩一截空 */
-    .bt-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:0 0 12px}
-    .bt-tabs button{padding:7px 4px;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .bt-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;margin:0 0 12px}
+    .bt-tabs button{height:32px;padding:0 4px;font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
     /* 数据新鲜度卡：左两行（截至 / 刷新）+ 右侧状态徽标，模块日期另起一行铺满 */
     .bt-stamp{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"hd st" "mods mods";
       align-items:center;gap:7px 8px;padding:9px 11px;margin-bottom:10px}

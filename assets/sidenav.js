@@ -87,4 +87,18 @@
     });
     spy();
   });
+
+  /* ---------- 侧栏底部状态卡：同步顶栏的更新时间 ---------- */
+  var ft = document.getElementById('sbFootTime');
+  if (ft) {
+    var syncFoot = function () {
+      var src = document.getElementById('freshStamp') || document.getElementById('dataStamp');
+      var t = src ? (src.textContent || '').trim() : '';
+      var m = /(\d{1,2}-\d{1,2}\s+\d{1,2}:\d{2})/.exec(t);
+      ft.textContent = m ? (m[1] + ' 已更新') : '';
+    };
+    syncFoot();
+    setTimeout(syncFoot, 900);
+    setTimeout(syncFoot, 3000);
+  }
 })();
