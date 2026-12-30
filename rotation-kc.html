@@ -244,7 +244,7 @@ footer a:hover{color:var(--ink)}
     <span><b>1486</b> 个交易日 · 约 6.09 年</span>
     <span><b>27</b> 段持仓 · <b>26</b> 次切换</span>
     <span>本金 <b>10 万</b>（双创各 5 万）</span>
-    <span>信号日收盘成交口径</span>
+    <span>T 日收盘判定 · 当日收盘价成交</span>
   </div>
 </header>
 <div class="ptoc" id="ptoc">
@@ -262,9 +262,9 @@ footer a:hover{color:var(--ink)}
 
 <section id="logic">
   <h2>① 切换逻辑</h2>
-  <p class="desc">每天收盘后只判定一次，信号只由创业板 159915 的 MA40 规则产生。有信号：总资金按 50% / 50% 同时买入 159915 与 588080（双进攻）；无信号：总资金全部买入 515450（防守）。每次切换都按当时总资金重新 50/50 分配。</p>
+  <p class="desc">每天收盘只判定一次，信号只由创业板 159915 的 MA40 规则产生，并在信号日（T 日）收盘按当日收盘价成交（回测口径），T+1 起计新持仓涨跌。有信号：总资金按 50% / 50% 同时买入 159915 与 588080（双进攻）；无信号：总资金全部买入 515450（防守）。每次切换都按当时总资金重新 50/50 分配。</p>
   <div class="figure"><svg class="fig-d" viewBox="0 0 960 232" width="100%" role="img" xmlns="http://www.w3.org/2000/svg">
-<title>切换逻辑</title><desc>每日收盘后用创业板 159915 的 MA40 规则判定信号：有信号时总资金 50% 买 159915、50% 买 588080，每次切换按 50/50 再平衡；无信号时全部买 515450 红利低波50。</desc>
+<title>切换逻辑</title><desc>每日收盘用创业板 159915 的 MA40 规则判定信号、并按当日收盘价成交（回测口径）：有信号时总资金 50% 买 159915、50% 买 588080，每次切换按 50/50 再平衡；无信号时全部买 515450 红利低波50。</desc>
 <defs>
   <marker id="kcAb" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9z" fill="#2f6fd0"/></marker>
   <marker id="kcAr" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0L9 4.5L0 9z" fill="#d9363e"/></marker>
@@ -274,7 +274,7 @@ footer a:hover{color:var(--ink)}
 <rect x="300" y="10" width="360" height="72" rx="14" style="fill:var(--card-soft);stroke:var(--line)"/>
 <circle cx="338" cy="35" r="9" style="fill:var(--accent)"/>
 <text x="338" y="38.5" font-size="10" font-weight="700" text-anchor="middle" style="fill:#fff">1</text>
-<text x="354" y="39.5" font-size="13.5" font-weight="650" style="fill:var(--ink)">每日收盘后判定一次</text>
+<text x="354" y="39.5" font-size="13.5" font-weight="650" style="fill:var(--ink)">每日收盘判定 · 当日收盘价成交</text>
 <text x="480" y="62" font-size="11.5" text-anchor="middle" style="fill:var(--ink3)">只看 159915：收盘 vs MA40×1.03 / MA40×0.97 / 吊灯线</text>
 <path d="M330 82 C 300 106, 250 112, 222 142" fill="none" stroke="#2f6fd0" stroke-width="1.7" marker-end="url(#kcAb)"/>
 <text x="246" y="106" font-size="10.5" font-weight="600" text-anchor="end" style="fill:var(--blue)">无信号</text>
@@ -297,11 +297,11 @@ footer a:hover{color:var(--ink)}
 <rect x="444" y="176" width="72" height="16" rx="8" style="fill:var(--card)"/>
 <text x="480" y="188" font-size="10.5" text-anchor="middle" style="fill:var(--ink3)">26 次切换</text>
 </svg><svg class="fig-m" viewBox="0 0 360 236" width="100%" role="img" xmlns="http://www.w3.org/2000/svg">
-<title>切换逻辑</title><desc>每日收盘后用创业板 159915 的 MA40 规则判定信号：有信号时总资金 50% 买 159915、50% 买 588080，每次切换按 50/50 再平衡；无信号时全部买 515450 红利低波50。</desc>
+<title>切换逻辑</title><desc>每日收盘用创业板 159915 的 MA40 规则判定信号、并按当日收盘价成交（回测口径）：有信号时总资金 50% 买 159915、50% 买 588080，每次切换按 50/50 再平衡；无信号时全部买 515450 红利低波50。</desc>
 <rect x="8" y="6" width="344" height="64" rx="12" style="fill:var(--card-soft);stroke:var(--line)"/>
 <circle cx="27" cy="27" r="9" style="fill:var(--accent)"/>
 <text x="27" y="30.5" font-size="10" font-weight="700" text-anchor="middle" style="fill:#fff">1</text>
-<text x="44" y="32" font-size="13.5" font-weight="650" style="fill:var(--ink)">每日收盘后判定一次</text>
+<text x="44" y="32" font-size="13.5" font-weight="650" style="fill:var(--ink)">每日收盘判定 · 当日收盘价成交</text>
 <text x="180" y="54.5" font-size="10.5" text-anchor="middle" style="fill:var(--ink3)">只看 159915：收盘 vs MA40×1.03 / ×0.97 / 吊灯线</text>
 <path d="M180 71 L180 82 M92 82 L268 82 M92 82 L92 92 M268 82 L268 92" fill="none" stroke="#9aa2b1" stroke-width="1.4" stroke-linecap="round"/>
 <path d="M87.5 92 L96.5 92 L92 99.5 Z" fill="#9aa2b1"/>
@@ -791,7 +791,7 @@ footer a:hover{color:var(--ink)}
   <div class="note">
     <b>回测口径</b>
     <ul>
-      <li>规则：创业板 159915 收盘 &gt; MA40×1.03 买入；收盘 &lt; MA40×0.97 或跌破吊灯线（持仓期最高收盘 − 3.5×ATR20）卖出。有信号时总资金 50% 买 159915、50% 买 588080；无信号时 100% 买 515450。每次切换（含首次建仓）按信号日收盘价成交，并按当时总资金重新按目标权重分配。</li>
+      <li>规则：创业板 159915 收盘 &gt; MA40×1.03 买入；收盘 &lt; MA40×0.97 或跌破吊灯线（持仓期最高收盘 − 3.5×ATR20）卖出。有信号时总资金 50% 买 159915、50% 买 588080；无信号时 100% 买 515450。每次切换（含首次建仓）按信号日收盘价成交，并按当时总资金重新按目标权重分配；即 T 日收盘判定、当日收盘价成交，T+1 起计新持仓涨跌，实盘可在 T 日尾盘或 T+1 开盘执行。</li>
       <li>成本：单边 0.03%，按成交额（换手）计；一次完整切换买卖双边合计约 0.06%，共 27 次换仓；日线为腾讯前复权口径。</li>
       <li>年化按 244 交易日/年折算（6.08 年，主口径 30.91%）；按自然年 6.12 年为 30.70%，按 250/252 交易日为 31.74%/32.03%。</li>
     </ul>
@@ -806,7 +806,7 @@ footer a:hover{color:var(--ink)}
 </section>
 
 <footer>
-  生成时间 2026-12-30 20:55 ｜ 由 scripts/build_kc_report.py 生成，工作日 19:30 随收盘刷新自动重算 ｜
+  生成时间 2026-12-30 21:28 ｜ 由 scripts/build_kc_report.py 生成，工作日 19:30 随收盘刷新自动重算 ｜
   <a href="index.html">今日页</a> · <a href="research.html">回测研究</a> · <a href="rotation.html">创业红利轮动</a>
 </footer>
 </div>
