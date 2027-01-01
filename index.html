@@ -29,35 +29,47 @@
 </script>
 <style>
 
-  .page-extra{max-width:var(--col-w)}
-  @media (max-width:560px){ .page-extra{padding:20px 14px 44px} }
-  .backrow{margin:0 0 4px}
-  .back{display:inline-flex;align-items:center;min-height:34px;padding:0 11px;border-radius:8px;
-    border:1px solid var(--line);background:var(--card);color:var(--ink-2);text-decoration:none;
-    font-size:12.5px;box-shadow:var(--shadow)}
-  .back:hover{color:var(--ink);border-color:var(--ink-3)}
-  .mgrid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:10px}
-  @media (min-width:640px){ .mgrid{grid-template-columns:repeat(2,1fr);gap:14px} }
-  .mcard{display:flex;flex-direction:column;gap:8px;text-decoration:none;color:inherit;
-    background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 17px 14px;
-    box-shadow:var(--shadow);transition:.16s;position:relative;overflow:hidden}
-  .mcard:hover{border-color:var(--accent-line);transform:translateY(-2px);box-shadow:var(--shadow-hi)}
-  .mtag{align-self:flex-start;font-size:11px;font-weight:500;color:var(--accent);
-    background:var(--accent-soft);border:1px solid var(--accent-line);border-radius:6px;padding:1px 7px}
-  .mcard h3{font-size:17px;font-weight:650;letter-spacing:-.3px;color:var(--ink)}
-  .mcard p{font-size:12.5px;color:var(--ink-2);line-height:1.65;flex:1;margin:0}
-  .mgo{font-size:12.5px;font-weight:550;color:var(--accent)}
-  .mnote{margin-top:18px;font-size:11.5px;color:var(--ink-3);line-height:1.75}
-  .ro .ac .ah{padding-right:0}
-  .ro .alert{padding:14px}
-  @media (max-width:560px){ .ro .alert{grid-template-columns:1fr;padding:12px} }
-  .rofoot{margin-top:14px;font-size:11.5px;color:var(--ink-3);line-height:1.75}
-  .rofoot a{color:var(--accent);text-decoration:none}
-  .rofoot a:hover{text-decoration:underline}
+  :root{--hm-coral:#e05a47;--hm-coral-soft:#fdf0ed;--hm-coral-line:#f7d9d2}
+  [data-theme=dark]{--hm-coral:#ff8f63;--hm-coral-soft:#2c1e1b;--hm-coral-line:#4a3029}
+  body.home-ui{background:#eef3fc}
+  [data-theme=dark] body.home-ui{background:var(--bg)}
+  body.home-ui #sbtop{height:52px;padding:0 16px;background:var(--card)}
+  body.home-ui #sbtop .sbtop-brand{font-size:15.5px}
+  body.home-ui #sbtop .sbtop-cur{font-size:12px}
+  .hm-wrap{max-width:560px;margin:0 auto;padding:14px 14px 26px}
+  .hm-hero{background:var(--accent-soft);border:1px solid var(--accent-line);
+    border-radius:18px;padding:18px 18px 16px}
+  .hm-lbl{font-size:12px;color:var(--accent);line-height:1.4}
+  .hm-main{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:6px}
+  .hm-code{font-size:34px;font-weight:700;letter-spacing:-.8px;line-height:1.12;color:var(--accent)}
+  .hm-code.sm{font-size:26px;letter-spacing:-.3px}
+  .hm-tag{font-size:12px;color:var(--accent)}
+  .hm-rule{height:1px;background:var(--accent-line);border:0;margin:15px 0 12px}
+  .hm-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .hm-row>span{font-size:12px;color:var(--accent)}
+  .hm-ret{font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}
+  .hm-ret small{font-size:12px;font-weight:400;margin-left:4px}
+  .hm-tip{font-size:11px;color:var(--accent);margin-top:8px;line-height:1.5}
+  .hm-list{display:flex;flex-direction:column;gap:11px;margin-top:11px}
+  .hm-entry{display:flex;align-items:center;gap:12px;min-height:70px;padding:12px 14px;
+    background:var(--card);border:1px solid var(--line);border-left:3.5px solid var(--accent);
+    border-radius:16px;text-decoration:none;color:inherit;transition:transform .16s,border-color .16s}
+  .hm-entry:hover{border-color:var(--accent-line);transform:translateY(-1px)}
+  .hm-entry.c{border-left-color:var(--hm-coral)}
+  .hm-ico{width:40px;height:40px;flex:0 0 40px;border-radius:12px;display:flex;
+    align-items:center;justify-content:center}
+  .hm-ico.b{background:var(--accent-soft);border:1px solid var(--accent-line);color:var(--accent)}
+  .hm-ico.c{background:var(--hm-coral-soft);border:1px solid var(--hm-coral-line);color:var(--hm-coral)}
+  .hm-tt{font-size:14px;font-weight:600;line-height:1.3;color:var(--ink)}
+  .hm-dd{font-size:11.5px;color:var(--ink-2);margin-top:3px;line-height:1.35}
+  .hm-ar{margin-left:auto;font-size:20px;color:var(--ink-3);padding-left:4px}
+  .hm-foot{display:flex;align-items:center;gap:6px;padding:16px 4px 0;font-size:11px;color:var(--ink-2)}
+  .hm-dot{width:6px;height:6px;border-radius:50%;background:var(--dn)}
+  @media (min-width:600px){ .hm-wrap{padding:24px 20px 40px} }
 
 </style>
 </head>
-<body class="has-sb">
+<body class="has-sb home-ui">
 <nav id="snav" aria-label="站内导航">
   <div class="sb-head">
     <a class="sb-brand" href="index.html" title="自选监控台 · 回到今日监控"><span class="sb-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16.5l5.2-6.2 4.1 3.1L21 4.5"/><path d="M3 21h18"/></svg></span><span class="sb-brandtxt">自选监控台</span></a>
@@ -83,44 +95,37 @@
   <a class="sbtop-brand" href="index.html">自选监控台</a>
   <span class="sbtop-cur">今日监控</span>
 </header>
-<div class="wrap page-extra">
-  <div class="top">
-    <div class="brand">
-      <div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16.5l5.2-6.2 4.1 3.1L21 4.5"/><path d="M3 21h18"/></svg></div>
-      <div>
-        <h1>自选监控台</h1>
-        <div class="sub"><span>手机版</span><i></i><span>收盘数据 2026-12-31 18:00</span></div>
-      </div>
-    </div>
-    <div class="tools"><span class="tag live">每日 18:00 收盘后更新</span></div>
+<div class="hm-wrap">
+  <div class="hm-hero">
+    <div class="hm-lbl">当前持仓 · 12-31 收盘</div>
+    <div class="hm-main"><div class="hm-code">515450</div><div class="hm-tag">红利低波50 · 防守</div></div>
+    <hr class="hm-rule">
+    <div class="hm-row"><span>今日收益</span><span class="hm-ret" style="color:var(--dn)">-0.64%<small>/ -3,104 元</small></span></div>
+    <div class="hm-tip">两个轮动策略当前均持有 515450</div>
   </div>
-  <div class="mgrid">
-    <a class="mcard" href="rotation.html">
-      <span class="mtag">轮动</span>
-      <h3>创业红利轮动总览</h3>
-      <p>创业板指 × 红利低波 50 切换方案：当前该拿哪一边、买卖点、账户曲线、逐年收益与交易明细。</p>
-      <span class="mgo">查看总览 →</span>
+  <div class="hm-list">
+    <a class="hm-entry b" href="rotation.html">
+      <div class="hm-ico b"><svg width="21" height="21" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7h12l-2.5-2.5M16.5 13h-12l2.5 2.5"/></svg></div>
+      <div><div class="hm-tt">创业红利轮动</div><div class="hm-dd">单腿 159915 ↔ 515450 · 年化 25.95%</div></div>
+      <span class="hm-ar">›</span>
     </a>
-    <a class="mcard" href="rotation-kc.html">
-      <span class="mtag">轮动</span>
-      <h3>创业科创红利轮动总览</h3>
-      <p>创业板 159915 + 科创板50 588080 双进攻（各 50%），无信号切回 515450 红利低波50。含今日收益、账户曲线与交易明细。</p>
-      <span class="mgo">查看总览 →</span>
+    <a class="hm-entry c" href="rotation-kc.html">
+      <div class="hm-ico c"><svg width="21" height="21" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14l4-4 3 2 7-7M13 5h4v4"/></svg></div>
+      <div><div class="hm-tt">创业科创轮动</div><div class="hm-dd">双创 159915 + 588080 · 年化 30.75%</div></div>
+      <span class="hm-ar">›</span>
     </a>
-    <a class="mcard" href="research.html?tab=etf">
-      <span class="mtag">策略</span>
-      <h3>ETF 趋势策略</h3>
-      <p>创业板 ETF 159915 的趋势择时回测：收盘价与三条线、买卖点标记、净值与最新信号。</p>
-      <span class="mgo">查看策略 →</span>
+    <a class="hm-entry b" href="research.html">
+      <div class="hm-ico b"><svg width="21" height="21" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16h14M5 13V9M9.5 13V5M14 13v-3"/></svg></div>
+      <div><div class="hm-tt">回测中心</div><div class="hm-dd">策略曲线、交易明细与全部标的</div></div>
+      <span class="hm-ar">›</span>
     </a>
-    <a class="mcard" href="alerts.html">
-      <span class="mtag">提醒</span>
-      <h3>到价提醒</h3>
-      <p>共 7 条提醒线：收盘价、离触发还差多少、是否已到线，按接近程度排列。</p>
-      <span class="mgo">查看提醒 →</span>
+    <a class="hm-entry c" href="alerts.html">
+      <div class="hm-ico c"><svg width="21" height="21" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3a4.5 4.5 0 0 0-4.5 4.5c0 4-1.5 5.5-1.5 5.5h12s-1.5-1.5-1.5-5.5A4.5 4.5 0 0 0 10 3zM8.5 16a1.5 1.5 0 0 0 3 0"/></svg></div>
+      <div><div class="hm-tt">到价提醒</div><div class="hm-dd">1 条临近触发 · 管理提醒线</div></div>
+      <span class="hm-ar">›</span>
     </a>
   </div>
-  <div class="mnote">页面由电脑上的看板在收盘数据刷新后自动生成并发布，手机上只看不改。实时行情、增删到价提醒线、仓位管理等完整功能仍在电脑上的看板里。<br>生成时间 2026-12-31 18:00</div>
+  <div class="hm-foot"><span class="hm-dot"></span><span>盘后数据 · 2026-12-31 18:00 更新</span></div>
 </div>
 <script src="assets/sidenav.js"></script>
 </body>
