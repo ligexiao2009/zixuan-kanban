@@ -38,33 +38,62 @@
   body.home-ui #sbtop .sbtop-cur{font-size:12px}
   .hm-wrap{max-width:560px;margin:0 auto;padding:14px 14px 26px}
   .hm-hero{background:var(--accent-soft);border:1px solid var(--accent-line);
-    border-radius:18px;padding:18px 18px 16px}
+    border-radius:18px;padding:16px 16px 14px}
+  .hm-hrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
   .hm-lbl{font-size:12px;color:var(--accent);line-height:1.4}
-  .hm-main{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:6px}
-  .hm-code{font-size:34px;font-weight:700;letter-spacing:-.8px;line-height:1.12;color:var(--accent)}
+  .hm-pill{font-size:11px;font-weight:600;color:var(--accent);background:var(--card);
+    border:1px solid var(--accent-line);border-radius:999px;padding:3px 10px;white-space:nowrap}
+  .hm-main{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:5px}
+  .hm-code{font-size:34px;font-weight:700;letter-spacing:-.8px;line-height:1.1;color:var(--accent)}
   .hm-code.sm{font-size:26px;letter-spacing:-.3px}
   .hm-tag{font-size:12px;color:var(--accent)}
-  .hm-rule{height:1px;background:var(--accent-line);border:0;margin:15px 0 12px}
-  .hm-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .hm-row{display:flex;align-items:baseline;justify-content:space-between;gap:10px;
+    flex-wrap:wrap;margin-top:10px}
   .hm-row>span{font-size:12px;color:var(--accent)}
   .hm-ret{font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}
   .hm-ret small{font-size:12px;font-weight:400;margin-left:4px}
-  .hm-tip{font-size:11px;color:var(--accent);margin-top:8px;line-height:1.5}
+  .hm-rule{height:1px;background:var(--accent-line);border:0;margin:12px 0 10px}
+  .hm-navrow{display:flex;align-items:center;justify-content:space-between;gap:8px;
+    flex-wrap:wrap;margin-bottom:4px}
+  .hm-navlbl{font-size:11.5px;color:var(--accent)}
+  .hm-leg{display:flex;gap:9px;flex-wrap:wrap;font-size:11px;color:var(--accent);align-items:center}
+  .hm-leg b{display:inline-block;width:11px;height:2.5px;border-radius:2px;vertical-align:middle;margin-right:4px}
+  .hm-leg .lb{background:var(--accent)}
+  .hm-leg .lc{background:var(--hm-coral)}
+  .hm-chart{display:block;width:100%;height:58px}
+  .hm-tip{font-size:11px;color:var(--accent);margin-top:6px;line-height:1.5}
+  .hm-grp{font-size:11.5px;color:var(--ink-2);margin:2px 2px -2px}
+  .hm-mkt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .hm-mcell{background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:9px 10px;min-width:0}
+  .hm-mn{font-size:11px;color:var(--ink-2);line-height:1.3;white-space:nowrap;
+    overflow:hidden;text-overflow:ellipsis}
+  .hm-mp{font-size:15px;font-weight:600;margin-top:3px;font-variant-numeric:tabular-nums}
+  .hm-mc{font-size:11.5px;font-weight:500;margin-top:2px;font-variant-numeric:tabular-nums}
   .hm-list{display:flex;flex-direction:column;gap:11px;margin-top:11px}
-  .hm-entry{display:flex;align-items:center;gap:12px;min-height:70px;padding:12px 14px;
+  .hm-entry{display:flex;align-items:center;gap:11px;min-height:72px;padding:11px 13px;
     background:var(--card);border:1px solid var(--line);border-left:3.5px solid var(--accent);
     border-radius:16px;text-decoration:none;color:inherit;transition:transform .16s,border-color .16s}
   .hm-entry:hover{border-color:var(--accent-line);transform:translateY(-1px)}
   .hm-entry.c{border-left-color:var(--hm-coral)}
-  .hm-ico{width:40px;height:40px;flex:0 0 40px;border-radius:12px;display:flex;
+  .hm-ico{width:38px;height:38px;flex:0 0 38px;border-radius:12px;display:flex;
     align-items:center;justify-content:center}
   .hm-ico.b{background:var(--accent-soft);border:1px solid var(--accent-line);color:var(--accent)}
   .hm-ico.c{background:var(--hm-coral-soft);border:1px solid var(--hm-coral-line);color:var(--hm-coral)}
+  .hm-mid{min-width:0}
   .hm-tt{font-size:14px;font-weight:600;line-height:1.3;color:var(--ink)}
-  .hm-dd{font-size:11.5px;color:var(--ink-2);margin-top:3px;line-height:1.35}
-  .hm-ar{margin-left:auto;font-size:20px;color:var(--ink-3);padding-left:4px}
-  .hm-foot{display:flex;align-items:center;gap:6px;padding:16px 4px 0;font-size:11px;color:var(--ink-2)}
-  .hm-dot{width:6px;height:6px;border-radius:50%;background:var(--dn)}
+  .hm-dd{font-size:11.5px;color:var(--ink-2);margin-top:3px;line-height:1.45}
+  .hm-spark{margin-left:auto;flex:0 0 52px}
+  .hm-spark svg{display:block;width:52px;height:26px}
+  .hm-side{margin-left:auto;text-align:right;line-height:1.35;flex:0 0 auto}
+  .hm-r1{font-size:11.5px;color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums}
+  .hm-r2{font-size:11px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+  .hm-bar{height:4px;border-radius:99px;background:var(--line);margin-top:5px;
+    margin-left:auto;width:74px;overflow:hidden}
+  .hm-bar i{display:block;height:100%;border-radius:99px;background:var(--hm-coral)}
+  .hm-foot{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:16px 4px 0;
+    font-size:11px;color:var(--ink-2);line-height:1.5}
+  .hm-dot{width:6px;height:6px;border-radius:50%;background:var(--dn);flex:0 0 6px}
   @media (min-width:600px){ .hm-wrap{padding:24px 20px 40px} }
 
 </style>
@@ -97,35 +126,43 @@
 </header>
 <div class="hm-wrap">
   <div class="hm-hero">
-    <div class="hm-lbl">当前持仓 · 12-31 收盘</div>
-    <div class="hm-main"><div class="hm-code">515450</div><div class="hm-tag">红利低波50 · 防守</div></div>
-    <hr class="hm-rule">
+    <div class="hm-hrow"><span class="hm-lbl">当前持仓 · 12-31 收盘</span><span class="hm-pill">防守</span></div>
+    <div class="hm-main"><div class="hm-code">515450</div><div class="hm-tag">红利低波50</div></div>
     <div class="hm-row"><span>今日收益</span><span class="hm-ret" style="color:var(--dn)">-0.64%<small>/ -3,104 元</small></span></div>
+    <div class="hm-rule"></div>
+    <div class="hm-navrow"><span class="hm-navlbl">账户净值 · 10 万本金起</span><div class="hm-leg"><span><b class="lb"></b>单腿 25.95%</span><span><b class="lc"></b>双创 30.75%</span></div></div>
+    <svg class="hm-chart" viewBox="0 0 100 34" preserveAspectRatio="none" aria-hidden="true"><polyline points="0.00,32.47 0.89,34.00 1.88,33.82 2.87,33.47 3.85,33.32 4.72,32.55 5.67,31.63 6.63,31.45 7.52,31.79 8.40,32.11 9.59,32.58 10.57,32.26 11.44,32.18 12.32,31.71 13.24,30.34 14.52,31.05 15.41,30.55 16.31,30.58 17.39,30.32 18.28,29.55 19.27,29.37 20.16,28.66 21.05,29.37 21.91,30.00 22.96,27.97 24.11,28.71 25.00,28.55 25.96,28.66 26.84,29.03 27.77,28.55 28.92,28.47 29.88,29.76 30.83,28.82 31.72,29.32 32.80,29.55 33.79,28.61 34.68,28.63 35.57,28.95 36.44,28.39 37.45,28.50 38.60,28.63 39.49,29.11 40.35,27.87 41.24,28.21 42.23,27.34 43.40,27.37 44.27,26.79 45.16,26.34 46.15,25.13 47.23,25.32 48.12,25.00 49.08,24.97 50.04,24.00 50.92,24.66 51.81,24.45 53.00,24.63 53.95,25.34 54.84,25.29 55.73,25.92 56.63,25.32 57.61,24.42 58.79,23.45 59.68,23.68 60.73,23.53 61.81,23.58 62.71,24.50 63.60,24.39 64.49,24.68 65.44,24.50 66.31,25.55 66.63,25.66 66.68,25.58 66.72,25.55 66.84,25.42 66.88,24.82 66.91,24.55 66.97,23.82 67.00,22.11 67.13,18.45 67.45,14.08 67.48,18.34 67.52,19.03 67.55,20.13 68.53,19.29 69.40,19.66 70.28,18.82 71.21,20.18 72.48,19.89 73.37,20.11 74.24,20.53 75.25,20.45 76.24,20.47 77.23,20.42 78.12,19.53 79.01,17.34 79.88,15.50 80.83,11.55 81.72,8.50 82.93,8.26 83.79,11.61 84.75,12.66 85.73,11.16 86.60,10.74 87.87,11.89 88.76,12.05 89.68,10.53 90.76,8.16 91.63,8.03 92.64,4.89 93.53,6.50 94.40,7.05 95.28,6.42 96.28,6.76 97.45,5.47 98.32,3.39 99.20,3.16 100.00,2.39" fill="none" stroke="var(--accent)" stroke-width="1.7" vector-effect="non-scaling-stroke"/><polyline points="0.00,32.47 0.98,32.37 1.97,32.37 3.00,31.37 4.43,32.00 5.41,31.45 6.44,31.47 7.64,31.37 8.63,30.76 9.75,30.21 10.73,29.74 11.72,30.11 12.70,30.53 13.87,28.61 15.16,29.29 16.15,29.03 17.22,29.21 18.21,29.58 19.24,29.13 20.53,29.05 21.60,30.29 22.68,29.37 23.65,29.87 24.86,30.11 25.98,29.63 26.97,29.84 27.94,29.76 28.94,29.26 30.05,29.37 31.35,29.47 32.34,29.92 33.32,28.79 34.31,29.11 35.43,28.47 36.72,28.34 37.70,27.82 38.69,27.39 39.80,26.29 41.01,26.45 41.99,26.16 43.07,26.13 44.15,25.26 45.12,25.84 46.12,25.66 47.45,25.82 48.53,26.47 49.50,26.45 50.50,27.03 51.52,26.45 52.59,25.63 53.94,24.76 54.91,25.34 56.08,25.37 57.29,25.63 58.32,26.26 59.31,26.16 60.28,26.42 61.37,26.26 62.34,27.18 62.70,27.26 62.75,27.21 62.78,27.18 62.93,27.05 62.96,26.53 63.01,26.29 63.07,25.66 63.10,24.37 63.24,21.16 63.60,17.26 63.63,19.95 63.69,20.76 63.72,21.82 64.80,20.87 65.78,21.05 66.77,20.24 67.80,21.50 69.24,21.26 70.21,20.74 71.21,21.45 72.32,21.37 73.44,21.37 74.56,21.45 75.53,21.00 76.52,19.47 77.50,17.92 78.58,14.47 79.56,10.74 80.90,10.95 81.88,14.26 82.96,15.18 84.04,13.21 85.02,12.50 86.45,14.13 87.43,14.13 88.46,13.03 89.66,9.05 90.66,9.53 91.77,2.79 92.75,4.37 93.74,4.95 94.72,4.26 95.83,4.66 97.15,3.29 98.12,1.08 99.11,0.82 100.00,0.00" fill="none" stroke="var(--hm-coral)" stroke-width="1.7" vector-effect="non-scaling-stroke"/></svg>
     <div class="hm-tip">两个轮动策略当前均持有 515450</div>
+  </div>
+  <div class="hm-grp">策略 ETF · 收盘</div>
+  <div class="hm-mkt">
+    <div class="hm-mcell"><div class="hm-mn">159915 创业板</div><div class="hm-mp">2.243</div><div class="hm-mc" style="color:var(--up)">+1.40%</div></div>
+    <div class="hm-mcell"><div class="hm-mn">588080 科创50</div><div class="hm-mp">1.267</div><div class="hm-mc" style="color:var(--up)">+1.69%</div></div>
+    <div class="hm-mcell"><div class="hm-mn">515450 红利低波</div><div class="hm-mp">1.550</div><div class="hm-mc" style="color:var(--dn)">-0.64%</div></div>
   </div>
   <div class="hm-list">
     <a class="hm-entry b" href="rotation.html">
-      <div class="hm-ico b"><svg width="21" height="21" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7h12l-2.5-2.5M16.5 13h-12l2.5 2.5"/></svg></div>
-      <div><div class="hm-tt">创业红利轮动</div><div class="hm-dd">单腿 159915 ↔ 515450 · 年化 25.95%</div></div>
-      <span class="hm-ar">›</span>
+      <div class="hm-ico b"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 7h12l-2.5-2.5M16.5 13h-12l2.5 2.5"/></svg></div>
+      <div class="hm-mid"><div class="hm-tt">创业红利轮动</div><div class="hm-dd">单腿 159915 ↔ 515450<br>年化 25.95% · 最大回撤 27.39%</div></div>
+      <div class="hm-spark"><svg viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true"><polyline points="0.00,22.00 0.16,21.33 0.27,19.79 0.64,16.49 1.61,12.55 1.71,16.39 1.82,17.01 1.93,18.01 4.88,17.25 7.50,17.58 10.18,16.82 12.97,18.06 16.83,17.80 19.51,17.99 22.13,18.37 25.19,18.29 28.19,18.32 31.19,18.27 33.87,17.46 36.55,15.49 39.17,13.83 42.07,10.27 44.75,7.51 48.39,7.30 51.02,10.31 53.91,11.26 56.86,9.91 59.49,9.53 63.34,10.57 66.02,10.72 68.81,9.34 72.08,7.20 74.71,7.08 77.76,4.26 80.44,5.71 83.07,6.20 85.74,5.63 88.75,5.94 92.28,4.78 94.91,2.90 97.59,2.69 100.00,2.00" fill="none" stroke="var(--accent)" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg></div>
     </a>
     <a class="hm-entry c" href="rotation-kc.html">
-      <div class="hm-ico c"><svg width="21" height="21" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14l4-4 3 2 7-7M13 5h4v4"/></svg></div>
-      <div><div class="hm-tt">创业科创轮动</div><div class="hm-dd">双创 159915 + 588080 · 年化 30.75%</div></div>
-      <span class="hm-ar">›</span>
+      <div class="hm-ico c"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14l4-4 3 2 7-7M13 5h4v4"/></svg></div>
+      <div class="hm-mid"><div class="hm-tt">创业科创轮动</div><div class="hm-dd">双创 159915 + 588080<br>年化 30.75% · 最大回撤 21.94%</div></div>
+      <div class="hm-spark"><svg viewBox="0 0 100 24" preserveAspectRatio="none" aria-hidden="true"><polyline points="0.00,22.00 0.14,21.52 0.24,20.54 0.62,18.10 1.58,15.13 1.68,17.18 1.82,17.80 1.92,18.60 4.84,17.88 7.48,18.02 10.16,17.40 12.94,18.36 16.83,18.18 19.46,17.78 22.15,18.32 25.17,18.26 28.19,18.26 31.21,18.32 33.84,17.98 36.53,16.81 39.17,15.63 42.09,13.01 44.73,10.17 48.37,10.33 51.01,12.85 53.93,13.55 56.86,12.05 59.49,11.51 63.37,12.75 66.01,12.75 68.79,11.91 72.05,8.89 74.74,9.25 77.76,4.12 80.39,5.32 83.08,5.76 85.71,5.24 88.73,5.54 92.28,4.50 94.92,2.82 97.60,2.62 100.00,2.00" fill="none" stroke="var(--hm-coral)" stroke-width="1.5" vector-effect="non-scaling-stroke"/></svg></div>
     </a>
     <a class="hm-entry b" href="research.html">
-      <div class="hm-ico b"><svg width="21" height="21" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16h14M5 13V9M9.5 13V5M14 13v-3"/></svg></div>
-      <div><div class="hm-tt">回测中心</div><div class="hm-dd">策略曲线、交易明细与全部标的</div></div>
-      <span class="hm-ar">›</span>
+      <div class="hm-ico b"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 16h14M5 13V9M9.5 13V5M14 13v-3"/></svg></div>
+      <div class="hm-mid"><div class="hm-tt">回测中心</div><div class="hm-dd">策略曲线、交易明细与全部标的</div></div>
+      <div class="hm-side"><div class="hm-r1">159915 · 2.243</div><div class="hm-r2" style="color:var(--up)">+1.40% 收盘</div></div>
     </a>
     <a class="hm-entry c" href="alerts.html">
-      <div class="hm-ico c"><svg width="21" height="21" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3a4.5 4.5 0 0 0-4.5 4.5c0 4-1.5 5.5-1.5 5.5h12s-1.5-1.5-1.5-5.5A4.5 4.5 0 0 0 10 3zM8.5 16a1.5 1.5 0 0 0 3 0"/></svg></div>
-      <div><div class="hm-tt">到价提醒</div><div class="hm-dd">1 条临近触发 · 管理提醒线</div></div>
-      <span class="hm-ar">›</span>
+      <div class="hm-ico c"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3a4.5 4.5 0 0 0-4.5 4.5c0 4-1.5 5.5-1.5 5.5h12s-1.5-1.5-1.5-5.5A4.5 4.5 0 0 0 10 3zM8.5 16a1.5 1.5 0 0 0 3 0"/></svg></div>
+      <div class="hm-mid"><div class="hm-tt">到价提醒</div><div class="hm-dd">1 条临近触发</div></div>
+      <div class="hm-side"><div class="hm-r1">上证指数 · 距 3300</div><div class="hm-r2" style="color:var(--hm-coral)">仍差 8.6% 触发</div><div class="hm-bar"><i style="width:81%"></i></div></div>
     </a>
   </div>
-  <div class="hm-foot"><span class="hm-dot"></span><span>盘后数据 · 2026-12-31 18:00 更新</span></div>
+  <div class="hm-foot"><span class="hm-dot"></span><span>盘后数据 · 2026-12-31 18:00 更新 · 推送 2027-01-01 12:56</span></div>
 </div>
 <script src="assets/sidenav.js"></script>
 </body>
