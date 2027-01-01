@@ -112,4 +112,4 @@ const ANCHOR={"m":{"sh600900":{"g":"区间榜","t":"股息率 3.8%","lv":26.3},"
 
 const SNAP="2026-12-31";
 
-const HEALTH = {"at":"2026-12-31 18:00","date":"2026-12-31","level":"ok","issues":[],"degraded":[]};
+const HEALTH = {"at":"2027-01-01 18:00","date":"2026-12-31","level":"ok","issues":[],"degraded":[]};
