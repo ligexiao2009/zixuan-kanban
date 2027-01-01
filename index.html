@@ -33,9 +33,12 @@
   [data-theme=dark]{--hm-coral:#ff8f63;--hm-coral-soft:#2c1e1b;--hm-coral-line:#4a3029}
   body.home-ui{background:#eef3fc}
   [data-theme=dark] body.home-ui{background:var(--bg)}
-  body.home-ui #sbtop{height:52px;padding:0 16px;background:var(--card)}
-  body.home-ui #sbtop .sbtop-brand{font-size:15.5px}
-  body.home-ui #sbtop .sbtop-cur{font-size:12px}
+  body.home-ui #sbtop{height:52px;padding:0 14px 0 5px;background:rgba(238,243,252,.86);
+    border-bottom:0;-webkit-backdrop-filter:blur(14px) saturate(1.5);
+    backdrop-filter:blur(14px) saturate(1.5)}
+  [data-theme=dark] body.home-ui #sbtop{background:rgba(13,15,19,.82)}
+  body.home-ui #sbtop .sbtop-brand{font-size:17px;font-weight:700;letter-spacing:-.2px}
+  body.home-ui #sbtop .sbtop-cur{font-size:12px;font-weight:500;color:var(--accent);opacity:.72}
   .hm-wrap{max-width:560px;margin:0 auto;padding:14px 14px 26px}
   .hm-sw{margin-bottom:11px;background:var(--accent);color:#fff;
     border-radius:16px;padding:11px 13px 12px}
@@ -203,7 +206,7 @@
       <span class="he-chev" aria-hidden="true">&#8250;</span>
     </a>
   </div>
-  <div class="hm-foot"><span class="hm-dot"></span><span>盘后数据 · 2026-12-31 18:00 更新 · 推送 2027-01-01 14:03</span></div>
+  <div class="hm-foot"><span class="hm-dot"></span><span>盘后数据 · 2026-12-31 18:00 更新 · 推送 2027-01-01 14:31</span></div>
 </div>
 <script src="assets/sidenav.js"></script>
 </body>
