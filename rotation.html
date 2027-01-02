@@ -678,11 +678,11 @@ footer a:hover{color:var(--ink)}
   </table></div>
 
   <div style="margin-top:28px;padding-top:22px;border-top:1px solid var(--line2)">
-    <h2 style="margin-top:26px">卖点规则切换 · 仅吊灯 3.4ATR</h2>
-    <p class="desc">把创业板 159915 的卖点从「破位线 + 吊灯3.5」换成「仅吊灯3.4（买点不变）」，其余联合框架、区间、成本完全相同。点按钮切换指标卡与曲线高亮。</p>
+    <h2 style="margin-top:26px">卖点规则切换 · 仅吊灯止损 3.4ATR（买入 MA40×1.03）</h2>
+    <p class="desc">买入规则两者相同：收盘站上 MA40×1.03 满仓。只把创业板 159915 的卖出从「MA40 下轨破位线 + 吊灯 3.5ATR」换成「仅吊灯止损 3.4ATR」（收盘跌破持仓期最高收盘 − 3.4×ATR20 即空仓），其余联合框架、区间、成本完全相同。点按钮切换指标卡与曲线高亮。</p>
     <div class="tabs" id="cmpTabs">
       <button type="button" data-k="base">默认 B · 破位+吊灯3.5</button>
-      <button type="button" data-k="ch" class="on">仅吊灯 3.4ATR（买点不变）</button>
+      <button type="button" data-k="ch" class="on">仅吊灯止损 3.4ATR（买入 MA40×1.03）</button>
     </div>
     <div class="cmpcards" id="cmpCards">
       <div class="card"><p class="lbl">复利年化</p><p class="val" id="cmpCagr">–</p><p class="foot">244 交易日 / 年</p></div>
@@ -723,7 +723,7 @@ footer a:hover{color:var(--ink)}
 <circle cx="640.0" cy="95.7" r="3.5" style="fill:var(--ink3)"/>
 <text class="endlab" x="636" y="87.7" text-anchor="end" font-size="12" style="fill:var(--ink3)">默认B 48.11万</text>
 <circle cx="640.0" cy="86.5" r="3.5" style="fill:var(--blue)"/>
-<text class="endlab" x="636" y="78.5" text-anchor="end" font-size="12" font-weight="500" style="fill:var(--blue)">仅吊灯3.4 51.18万</text>
+<text class="endlab" x="636" y="73.7" text-anchor="end" font-size="12" font-weight="500" style="fill:var(--blue)">仅吊灯3.4 51.18万</text>
 <text class="th" x="40" y="30" style="fill:var(--ink)"><tspan class="th-l">同一联合框架 · 两种 159915 卖点规则（2020-02-26 → 2026-12-31）</tspan><tspan class="th-s">同一联合框架 · 两种 159915 卖点规则</tspan></text>
 </svg><div class="fig-notes">期末账户：默认（破位+吊灯3.5）<b>48.11 万</b>　｜　仅吊灯 3.4ATR <b>51.18 万</b></div></div>
     <p class="desc" style="margin:10px 0 0">图中灰色线＝默认 B、蓝色线＝仅吊灯3.4，切换按钮会高亮对应曲线、淡化另一条。回撤两版接近；仅吊灯3.4 换仓更少。对应回测研究页「纯吊灯 3.4」单跑口径为 8.02 倍（2014 起、成本0.03%），此处为联合策略口径。</p>
@@ -798,7 +798,7 @@ footer a:hover{color:var(--ink)}
 </section>
 
 <footer>
-  生成时间 2026-12-31 18:00 ｜ 由 scripts/build_b_report.py 生成，工作日 19:30 随收盘刷新自动重算 ｜
+  生成时间 2027-01-02 12:47 ｜ 由 scripts/build_b_report.py 生成，工作日 19:30 随收盘刷新自动重算 ｜
   <a href="index.html">今日页</a> · <a href="research.html">回测研究</a> · </footer>
 </div>
 <script>
